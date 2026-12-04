@@ -55,9 +55,9 @@ const products = {
     description:
       "میز کنسول آورا با ترکیب خطوط مینیمال، تناسبات ظریف و جزئیات دقیق طراحی شده است؛ محصولی برای ورودی، نشیمن یا فضای پذیرایی.",
     images: [
-      "assets/products/aura-01.webp",
-      "assets/products/aura-02.webp",
-      "assets/products/aura-03.webp"
+      "https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1758957701419-2c6e266f7988?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1758448755952-42b404bc6f39?auto=format&fit=crop&w=1400&q=85"
     ],
     colors: [
       { name: "سبز تیره", value: "#17251F" },
@@ -78,7 +78,7 @@ const products = {
     collection: "Bedroom Collection",
     description:
       "ترکیبی از حجم‌های ساده، خطوط متعادل و بافت گرم چوب؛ طراحی‌شده برای ایجاد فضایی آرام و منظم در اتاق خواب.",
-    images: ["assets/products/arka-01.webp", "assets/products/arka-02.webp"],
+    images: ["https://images.unsplash.com/photo-1793613345082-8397856e363c?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1771888703723-01d85da1dae1?auto=format&fit=crop&w=1400&q=85"],
     colors: [
       { name: "بلوطی", value: "#9A7655" },
       { name: "کرم", value: "#D8CBB5" },
@@ -98,7 +98,7 @@ const products = {
     collection: "Living Collection",
     description:
       "فرمی هندسی با تناسبات دقیق که سادگی را با حضور بصری قدرتمند در فضای نشیمن ترکیب می‌کند.",
-    images: ["assets/products/forma-01.webp", "assets/products/forma-02.webp"],
+    images: ["https://images.unsplash.com/photo-1777997992181-babb8f4b5480?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1684928364941-2158e071cdd6?auto=format&fit=crop&w=1400&q=85"],
     colors: [
       { name: "مشکی", value: "#111111" },
       { name: "گردویی", value: "#5A4030" },
@@ -118,7 +118,7 @@ const products = {
     collection: "Dining Collection",
     description:
       "میز ناهارخوری با طراحی متعادل و سطحی یکپارچه؛ مناسب برای دورهمی‌های روزمره و فضاهای غذاخوری مدرن.",
-    images: ["assets/products/nova-01.webp", "assets/products/nova-02.webp"],
+    images: ["https://images.unsplash.com/photo-1721146378270-1b93839f7ae7?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1759735218086-67f9f853ab8b?auto=format&fit=crop&w=1400&q=85"],
     colors: [
       { name: "بلوطی", value: "#9A7655" },
       { name: "مشکی", value: "#111111" },
@@ -138,7 +138,7 @@ const products = {
     collection: "Workspace Collection",
     description:
       "یک فضای کاری منظم با خطوط کاربردی، سطح کار وسیع و جزئیات ساده و مهندسی‌شده.",
-    images: ["assets/products/atlas-01.webp", "assets/products/atlas-02.webp"],
+    images: ["https://images.unsplash.com/photo-1776763255235-046cd40f3093?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1777997992181-babb8f4b5480?auto=format&fit=crop&w=1400&q=85"],
     colors: [
       { name: "گردویی", value: "#5A4030" },
       { name: "مشکی", value: "#111111" },
@@ -158,7 +158,7 @@ const products = {
     collection: "Storage Collection",
     description:
       "راهکاری برای نظم‌دهی به فضا با سطحی یکپارچه، تقسیم‌بندی کاربردی و طراحی هماهنگ با معماری داخلی.",
-    images: ["assets/products/vetra-01.webp", "assets/products/vetra-02.webp"],
+    images: ["https://images.unsplash.com/photo-1771888703723-01d85da1dae1?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1800&q=85"],
     colors: [
       { name: "کرم", value: "#D8CBB5" },
       { name: "گردویی", value: "#5A4030" },
@@ -178,7 +178,7 @@ const products = {
     collection: "Accent Collection",
     description:
       "یک حجم ساده و شاخص با تأکید بر تناسبات، بافت متریال و جزئیات دقیق ساخت.",
-    images: ["assets/products/kian-01.webp", "assets/products/kian-02.webp"],
+    images: ["https://images.unsplash.com/photo-1684928364941-2158e071cdd6?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1758448755952-42b404bc6f39?auto=format&fit=crop&w=1400&q=85"],
     colors: [
       { name: "مشکی", value: "#111111" },
       { name: "بلوطی", value: "#9A7655" },
@@ -2236,7 +2236,7 @@ try {
             <div class="relative h-52 shrink-0 overflow-hidden rounded-[20px] sm:h-44 sm:w-52">
 
               <img
-                src="${item.image || "assets/products/aura-01.webp"}"
+                src="${item.image || "https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1800&q=85"}"
                 alt="${item.name || ""}"
                 class="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
@@ -2578,7 +2578,7 @@ try {
 
       qty: 1,
 
-      image: "assets/products/aura-01.webp"
+      image: "https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1800&q=85"
 
     };
 
