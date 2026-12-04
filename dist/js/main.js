@@ -44,6 +44,7 @@ function mgConfirmCall(num) {
 document.addEventListener('submit', e => { if (e.target.matches('[data-prevent]')) e.preventDefault(); });
 
 /* داده‌ی محصولات (قبلاً js/products.js) — برای collection / product / cart */
+//
 const products = {
   "aura-console": {
     id: "aura-console",
@@ -51,57 +52,142 @@ const products = {
     englishName: "AURA CONSOLE",
     category: "میز کنسول",
     collection: "Living Collection",
-
     description:
-      "میز کنسول آورا با ترکیب خطوط مینیمال، تناسبات ظریف و جزئیات دقیق طراحی شده است؛ محصولی که می‌تواند به‌عنوان نقطه کانونی ورودی، نشیمن یا فضای پذیرایی استفاده شود.",
-
+      "میز کنسول آورا با ترکیب خطوط مینیمال، تناسبات ظریف و جزئیات دقیق طراحی شده است؛ محصولی برای ورودی، نشیمن یا فضای پذیرایی.",
     images: [
       "assets/products/aura-01.webp",
       "assets/products/aura-02.webp",
-      "assets/products/aura-03.webp",
-      "assets/products/aura-04.webp",
-      "assets/products/aura-05.webp"
+      "assets/products/aura-03.webp"
     ],
-
     colors: [
-      {
-        name: "سبز تیره",
-        value: "#17251F"
-      },
-      {
-        name: "مشکی",
-        value: "#111111"
-      },
-      {
-        name: "گردویی",
-        value: "#5A4030"
-      }
+      { name: "سبز تیره", value: "#17251F" },
+      { name: "مشکی", value: "#111111" },
+      { name: "گردویی", value: "#5A4030" }
     ],
+    dimensions: { width: "180 cm", depth: "42 cm", height: "78 cm" },
+    materials: ["MDF", "روکش چوب طبیعی", "رنگ پلی‌اورتان"],
+    features: ["طراحی اختصاصی", "ساخت سفارشی", "قابلیت انتخاب رنگ", "جزئیات CNC"],
+    related: ["forma-coffee-table", "kian-console"]
+  },
 
-    dimensions: {
-      width: "180 cm",
-      depth: "42 cm",
-      height: "78 cm"
-    },
-
-    materials: [
-      "MDF",
-      "روکش چوب طبیعی",
-      "رنگ پلی‌اورتان"
+  "arka-bedroom": {
+    id: "arka-bedroom",
+    name: "سرویس خواب آرکا",
+    englishName: "ARKA BEDROOM",
+    category: "سرویس خواب",
+    collection: "Bedroom Collection",
+    description:
+      "ترکیبی از حجم‌های ساده، خطوط متعادل و بافت گرم چوب؛ طراحی‌شده برای ایجاد فضایی آرام و منظم در اتاق خواب.",
+    images: ["assets/products/arka-01.webp", "assets/products/arka-02.webp"],
+    colors: [
+      { name: "بلوطی", value: "#9A7655" },
+      { name: "کرم", value: "#D8CBB5" },
+      { name: "گردویی", value: "#5A4030" }
     ],
+    dimensions: { width: "180 cm", depth: "200 cm", height: "110 cm" },
+    materials: ["MDF", "روکش چوب", "یراق‌آلات"],
+    features: ["طراحی مینیمال", "امکان سفارشی‌سازی", "اجزای هماهنگ"],
+    related: ["vetra-storage", "atlas-desk"]
+  },
 
-    features: [
-      "طراحی اختصاصی مرگن",
-      "ساخت سفارشی",
-      "قابلیت انتخاب رنگ",
-      "اجرای دقیق جزئیات CNC"
+  "forma-coffee-table": {
+    id: "forma-coffee-table",
+    name: "میز جلو مبلی فورما",
+    englishName: "FORMA COFFEE TABLE",
+    category: "میز جلو مبلی",
+    collection: "Living Collection",
+    description:
+      "فرمی هندسی با تناسبات دقیق که سادگی را با حضور بصری قدرتمند در فضای نشیمن ترکیب می‌کند.",
+    images: ["assets/products/forma-01.webp", "assets/products/forma-02.webp"],
+    colors: [
+      { name: "مشکی", value: "#111111" },
+      { name: "گردویی", value: "#5A4030" },
+      { name: "طوسی", value: "#858585" }
     ],
+    dimensions: { width: "120 cm", depth: "70 cm", height: "38 cm" },
+    materials: ["MDF", "روکش چوب", "فلز"],
+    features: ["فرم هندسی", "ساخت سفارشی", "قابلیت انتخاب متریال"],
+    related: ["aura-console", "nova-dining"]
+  },
 
-    related: [
-      "aura-coffee-table",
-      "nora-console",
-      "line-side-table"
-    ]
+  "nova-dining": {
+    id: "nova-dining",
+    name: "میز ناهارخوری نوا",
+    englishName: "NOVA DINING TABLE",
+    category: "میز ناهارخوری",
+    collection: "Dining Collection",
+    description:
+      "میز ناهارخوری با طراحی متعادل و سطحی یکپارچه؛ مناسب برای دورهمی‌های روزمره و فضاهای غذاخوری مدرن.",
+    images: ["assets/products/nova-01.webp", "assets/products/nova-02.webp"],
+    colors: [
+      { name: "بلوطی", value: "#9A7655" },
+      { name: "مشکی", value: "#111111" },
+      { name: "کرم", value: "#D8CBB5" }
+    ],
+    dimensions: { width: "200 cm", depth: "100 cm", height: "76 cm" },
+    materials: ["MDF", "روکش چوب طبیعی", "فلز"],
+    features: ["طراحی مدرن", "ابعاد قابل سفارش", "ساخت سفارشی"],
+    related: ["forma-coffee-table", "atlas-desk"]
+  },
+
+  "atlas-desk": {
+    id: "atlas-desk",
+    name: "میز کار اطلس",
+    englishName: "ATLAS WORK DESK",
+    category: "میز کار",
+    collection: "Workspace Collection",
+    description:
+      "یک فضای کاری منظم با خطوط کاربردی، سطح کار وسیع و جزئیات ساده و مهندسی‌شده.",
+    images: ["assets/products/atlas-01.webp", "assets/products/atlas-02.webp"],
+    colors: [
+      { name: "گردویی", value: "#5A4030" },
+      { name: "مشکی", value: "#111111" },
+      { name: "طوسی", value: "#858585" }
+    ],
+    dimensions: { width: "160 cm", depth: "70 cm", height: "75 cm" },
+    materials: ["MDF", "روکش چوب", "فلز"],
+    features: ["طراحی کاربردی", "مدیریت کابل", "امکان سفارشی‌سازی"],
+    related: ["vetra-storage", "arka-bedroom"]
+  },
+
+  "vetra-storage": {
+    id: "vetra-storage",
+    name: "کمد وترا",
+    englishName: "VETRA STORAGE",
+    category: "کمد و ذخیره‌سازی",
+    collection: "Storage Collection",
+    description:
+      "راهکاری برای نظم‌دهی به فضا با سطحی یکپارچه، تقسیم‌بندی کاربردی و طراحی هماهنگ با معماری داخلی.",
+    images: ["assets/products/vetra-01.webp", "assets/products/vetra-02.webp"],
+    colors: [
+      { name: "کرم", value: "#D8CBB5" },
+      { name: "گردویی", value: "#5A4030" },
+      { name: "سبز تیره", value: "#17251F" }
+    ],
+    dimensions: { width: "120 cm", depth: "45 cm", height: "220 cm" },
+    materials: ["MDF", "روکش چوب", "یراق‌آلات"],
+    features: ["فضای ذخیره‌سازی کاربردی", "تقسیم‌بندی داخلی", "ابعاد سفارشی"],
+    related: ["arka-bedroom", "kian-console"]
+  },
+
+  "kian-console": {
+    id: "kian-console",
+    name: "کنسول کیان",
+    englishName: "KIAN CONSOLE",
+    category: "میز کنسول",
+    collection: "Accent Collection",
+    description:
+      "یک حجم ساده و شاخص با تأکید بر تناسبات، بافت متریال و جزئیات دقیق ساخت.",
+    images: ["assets/products/kian-01.webp", "assets/products/kian-02.webp"],
+    colors: [
+      { name: "مشکی", value: "#111111" },
+      { name: "بلوطی", value: "#9A7655" },
+      { name: "کرم", value: "#D8CBB5" }
+    ],
+    dimensions: { width: "150 cm", depth: "40 cm", height: "80 cm" },
+    materials: ["MDF", "روکش چوب طبیعی", "رنگ پلی‌اورتان"],
+    features: ["طراحی مینیمال", "ساخت سفارشی", "جزئیات CNC"],
+    related: ["aura-console", "vetra-storage"]
   }
 };
 
@@ -2877,20 +2963,419 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(async()=>{a
 /* ----------------------------------------------------------------------------
    PAGE · COLLECTION (موقت)  —  فایل: collection.html
    ---------------------------------------------------------------------------- */
+// PAGES['collection'] = function () {
+// try {
+//         const productsGrid =
+//             document.getElementById("productsGrid");
+
+//         const productCount =
+//             document.getElementById("productCount");
+
+
+//         function normalizeCategory(category) {
+
+//             const value =
+//                 category.toLowerCase();
+
+
+//             if (
+//                 value.includes("sofa") ||
+//                 value.includes("مبل")
+//             ) {
+//                 return "sofas";
+//             }
+
+
+//             if (
+//                 value.includes("seat") ||
+//                 value.includes("chair") ||
+//                 value.includes("صندلی")
+//             ) {
+//                 return "seating";
+//             }
+
+
+//             if (
+//                 value.includes("table") ||
+//                 value.includes("میز")
+//             ) {
+//                 return "tables";
+//             }
+
+
+//             if (
+//                 value.includes("storage") ||
+//                 value.includes("console") ||
+//                 value.includes("کنسول")
+//             ) {
+//                 return "storage";
+//             }
+
+
+//             return "all";
+
+//         }
+
+
+
+//         function renderProducts(list) {
+
+//             productsGrid.innerHTML = "";
+
+
+//             productCount.textContent =
+//                 `${String(list.length).padStart(2, "0")} محصول`;
+
+
+//             list.forEach((product, index) => {
+
+//                 const card =
+//                     document.createElement("a");
+
+
+//                 card.href =
+//                     `product.html?id=${product.id}`;
+
+
+//                 let layoutClass = "";
+
+
+//                 if (index % 5 === 0) {
+
+//                     layoutClass =
+//                         "md:col-span-2 md:w-[78%]";
+
+//                 } else if (index % 5 === 1) {
+
+//                     layoutClass =
+//                         "md:w-[82%] md:mr-auto";
+
+//                 } else if (index % 5 === 2) {
+
+//                     layoutClass =
+//                         "md:w-[86%]";
+
+//                 } else if (index % 5 === 3) {
+
+//                     layoutClass =
+//                         "md:w-[78%] md:mr-auto";
+
+//                 } else {
+
+//                     layoutClass =
+//                         "md:col-span-2 md:w-[70%] md:mx-auto";
+
+//                 }
+
+
+//                 card.className =
+//                     `product-card group reveal ${layoutClass}`;
+
+
+//                 card.innerHTML = `
+
+//         <div
+//           class="relative
+//                  aspect-[1.22/1]
+//                  overflow-hidden
+//                  bg-[#101210]"
+//         >
+
+//           <img
+//             src="${product.images[0]}"
+//             alt="${product.name}"
+//             class="product-image
+//                    w-full h-full
+//                    object-cover"
+//           >
+
+//           <div
+//             class="absolute
+//                    inset-0
+//                    bg-gradient-to-t
+//                    from-black/20
+//                    via-transparent
+//                    to-transparent
+//                    opacity-0
+//                    group-hover:opacity-100
+//                    transition duration-500"
+//           ></div>
+
+//         </div>
+
+
+//         <div
+//           class="product-info
+//                  pt-5
+//                  pr-1"
+//         >
+
+//           <div
+//             class="text-[9px]
+//                    text-white/35
+//                    mb-3"
+//           >
+//             ${product.category}
+//           </div>
+
+
+//           <h2
+//             class="product-name
+//                    serif
+//                    text-2xl
+//                    md:text-[28px]
+//                    font-normal"
+//           >
+//             ${product.name}
+//           </h2>
+
+
+//           <div
+//             class="mt-2
+//                    text-[9px]
+//                    tracking-[.12em]
+//                    text-white/35"
+//           >
+//             ${product.englishName}
+//           </div>
+
+
+//           <div
+//             class="mt-4
+//                    text-[10px]
+//                    text-[#c1a96f]"
+//           >
+//             مشاهده محصول ←
+//           </div>
+
+//         </div>
+
+//       `;
+
+
+//                 productsGrid.appendChild(card);
+
+//             });
+
+//         }
+
+
+
+//         const allProducts =
+//             Object.values(products);
+
+
+//         renderProducts(allProducts);
+
+
+
+//         /* فیلتر دسته بندی */
+
+//         document
+//             .querySelectorAll("[data-category]")
+//             .forEach(button => {
+
+//                 button.addEventListener(
+//                     "click",
+//                     () => {
+
+//                         const category =
+//                             button.dataset.category;
+
+
+//                         document
+//                             .querySelectorAll(".filter-item")
+//                             .forEach(item => {
+
+//                                 item.classList.remove("active");
+
+//                             });
+
+
+//                         document
+//                             .querySelectorAll(
+//                                 `.filter-item[data-category="${category}"]`
+//                             )
+//                             .forEach(item => {
+
+//                                 item.classList.add("active");
+
+//                             });
+
+
+//                         if (category === "all") {
+
+//                             renderProducts(allProducts);
+
+//                         } else {
+
+//                             const filtered =
+//                                 allProducts.filter(product =>
+//                                     normalizeCategory(
+//                                         product.category
+//                                     ) === category
+//                                 );
+
+//                             renderProducts(filtered);
+
+//                         }
+
+
+//                         mobileFilter.classList.add("hidden");
+
+//                     }
+//                 );
+
+//             });
+
+
+
+//         /* موبایل */
+
+//         const mobileFilter =
+//             document.getElementById("mobileFilter");
+
+
+//         document
+//             .getElementById("mobileFilterButton")
+//             .addEventListener(
+//                 "click",
+//                 () => {
+
+//                     mobileFilter.classList.remove(
+//                         "hidden"
+//                     );
+
+//                 }
+//             );
+
+
+//         document
+//             .getElementById("closeMobileFilter")
+//             .addEventListener(
+//                 "click",
+//                 () => {
+
+//                     mobileFilter.classList.add(
+//                         "hidden"
+//                     );
+
+//                 }
+//             );
+
+
+
+//         /* فیلتر رنگ */
+
+//         document
+//             .querySelectorAll(".color-filter")
+//             .forEach(button => {
+
+//                 button.addEventListener(
+//                     "click",
+//                     () => {
+
+//                         document
+//                             .querySelectorAll(".color-filter")
+//                             .forEach(item => {
+
+//                                 item.style.boxShadow =
+//                                     "none";
+
+//                             });
+
+
+//                         button.style.boxShadow =
+//                             "0 0 0 1px #e8dfca";
+
+
+//                         const color =
+//                             button.dataset.color;
+
+
+//                         if (color === "all") {
+
+//                             renderProducts(allProducts);
+
+//                             return;
+
+//                         }
+
+
+//                         const filtered =
+//                             allProducts.filter(product => {
+
+//                                 return product.colors?.some(
+//                                     item =>
+//                                         item.name
+//                                             .toLowerCase()
+//                                             .includes(color)
+//                                 );
+//                             });
+//                         renderProducts(filtered);
+//                     }
+//                 );
+//             });
+
+// } catch (e) { console.error('MERGEN JS [PAGE collection]:', e); }
+// };
+
+
+
+
+/* =========================================================
+   PAGE · COLLECTION — EDITORIAL LUXURY
+   Replace the existing PAGES['collection'] block with this.
+========================================================= */
+
 PAGES['collection'] = function () {
-try {
-        const productsGrid =
-            document.getElementById("productsGrid");
 
-        const productCount =
-            document.getElementById("productCount");
+    try {
 
+        /* =========================================
+           ELEMENTS
+        ========================================= */
+
+        const productsGrid = document.getElementById("productsGrid");
+        const productCount = document.getElementById("productCount");
+
+        const mobileFilter = document.getElementById("mobileFilter");
+        const mobileFilterButton = document.getElementById("mobileFilterButton");
+        const closeMobileFilter = document.getElementById("closeMobileFilter");
+
+        const allProducts = Object.values(products);
+
+        let activeCategory = "all";
+        let activeColor = "all";
+        let activeMaterial = "all";
+
+        let heroSwiper = null;
+        let productsSwiper = null;
+
+
+        /* =========================================
+           NORMALIZE TEXT
+        ========================================= */
+
+        function normalizeText(value) {
+
+            return String(value || "")
+                .toLowerCase()
+                .replace(/ي/g, "ی")
+                .replace(/ك/g, "ک")
+                .replace(/[\u200c\s]+/g, " ")
+                .trim();
+
+        }
+
+
+        /* =========================================
+           CATEGORY FILTER
+        ========================================= */
 
         function normalizeCategory(category) {
 
-            const value =
-                category.toLowerCase();
-
+            const value = normalizeText(category);
 
             if (
                 value.includes("sofa") ||
@@ -2898,7 +3383,6 @@ try {
             ) {
                 return "sofas";
             }
-
 
             if (
                 value.includes("seat") ||
@@ -2908,7 +3392,6 @@ try {
                 return "seating";
             }
 
-
             if (
                 value.includes("table") ||
                 value.includes("میز")
@@ -2916,972 +3399,920 @@ try {
                 return "tables";
             }
 
-
             if (
                 value.includes("storage") ||
                 value.includes("console") ||
-                value.includes("کنسول")
+                value.includes("کنسول") ||
+                value.includes("کمد") ||
+                value.includes("ذخیره")
             ) {
                 return "storage";
             }
-
 
             return "all";
 
         }
 
 
+        /* =========================================
+           COLOR FILTER
+        ========================================= */
 
-        function renderProducts(list) {
+        function matchesColor(product, color) {
 
-            productsGrid.innerHTML = "";
+            if (color === "all") {
+                return true;
+            }
 
+            const colors = product.colors || [];
 
-            productCount.textContent =
-                `${String(list.length).padStart(2, "0")} محصول`;
+            const colorWords = {
+                brown: ["قهوه", "گردو", "brown", "walnut"],
+                gray: ["خاکستری", "طوسی", "gray", "grey"],
+                dark: ["مشکی", "تیره", "dark", "black"],
+                gold: ["طلایی", "چوبی", "gold", "wood"]
+            };
 
+            const keywords = colorWords[color] || [];
 
-            list.forEach((product, index) => {
+            return colors.some(item => {
 
-                const card =
-                    document.createElement("a");
+                const name = normalizeText(item.name);
+                const value = normalizeText(item.value);
 
-
-                card.href =
-                    `product.html?id=${product.id}`;
-
-
-                let layoutClass = "";
-
-
-                if (index % 5 === 0) {
-
-                    layoutClass =
-                        "md:col-span-2 md:w-[78%]";
-
-                } else if (index % 5 === 1) {
-
-                    layoutClass =
-                        "md:w-[82%] md:mr-auto";
-
-                } else if (index % 5 === 2) {
-
-                    layoutClass =
-                        "md:w-[86%]";
-
-                } else if (index % 5 === 3) {
-
-                    layoutClass =
-                        "md:w-[78%] md:mr-auto";
-
-                } else {
-
-                    layoutClass =
-                        "md:col-span-2 md:w-[70%] md:mx-auto";
-
-                }
-
-
-                card.className =
-                    `product-card group reveal ${layoutClass}`;
-
-
-                card.innerHTML = `
-
-        <div
-          class="relative
-                 aspect-[1.22/1]
-                 overflow-hidden
-                 bg-[#101210]"
-        >
-
-          <img
-            src="${product.images[0]}"
-            alt="${product.name}"
-            class="product-image
-                   w-full h-full
-                   object-cover"
-          >
-
-          <div
-            class="absolute
-                   inset-0
-                   bg-gradient-to-t
-                   from-black/20
-                   via-transparent
-                   to-transparent
-                   opacity-0
-                   group-hover:opacity-100
-                   transition duration-500"
-          ></div>
-
-        </div>
-
-
-        <div
-          class="product-info
-                 pt-5
-                 pr-1"
-        >
-
-          <div
-            class="text-[9px]
-                   text-white/35
-                   mb-3"
-          >
-            ${product.category}
-          </div>
-
-
-          <h2
-            class="product-name
-                   serif
-                   text-2xl
-                   md:text-[28px]
-                   font-normal"
-          >
-            ${product.name}
-          </h2>
-
-
-          <div
-            class="mt-2
-                   text-[9px]
-                   tracking-[.12em]
-                   text-white/35"
-          >
-            ${product.englishName}
-          </div>
-
-
-          <div
-            class="mt-4
-                   text-[10px]
-                   text-[#c1a96f]"
-          >
-            مشاهده محصول ←
-          </div>
-
-        </div>
-
-      `;
-
-
-                productsGrid.appendChild(card);
-
-            });
-
-        }
-
-
-
-        const allProducts =
-            Object.values(products);
-
-
-        renderProducts(allProducts);
-
-
-
-        /* فیلتر دسته بندی */
-
-        document
-            .querySelectorAll("[data-category]")
-            .forEach(button => {
-
-                button.addEventListener(
-                    "click",
-                    () => {
-
-                        const category =
-                            button.dataset.category;
-
-
-                        document
-                            .querySelectorAll(".filter-item")
-                            .forEach(item => {
-
-                                item.classList.remove("active");
-
-                            });
-
-
-                        document
-                            .querySelectorAll(
-                                `.filter-item[data-category="${category}"]`
-                            )
-                            .forEach(item => {
-
-                                item.classList.add("active");
-
-                            });
-
-
-                        if (category === "all") {
-
-                            renderProducts(allProducts);
-
-                        } else {
-
-                            const filtered =
-                                allProducts.filter(product =>
-                                    normalizeCategory(
-                                        product.category
-                                    ) === category
-                                );
-
-                            renderProducts(filtered);
-
-                        }
-
-
-                        mobileFilter.classList.add("hidden");
-
-                    }
+                return keywords.some(word =>
+                    name.includes(normalizeText(word))
+                ) || (
+                    color === "dark" &&
+                    (value === "#111111" || value === "#18202b")
                 );
 
             });
 
+        }
 
 
-        /* موبایل */
+        /* =========================================
+           MATERIAL FILTER
+        ========================================= */
 
-        const mobileFilter =
-            document.getElementById("mobileFilter");
+        function matchesMaterial(product, material) {
 
+            if (material === "all") {
+                return true;
+            }
 
-        document
-            .getElementById("mobileFilterButton")
-            .addEventListener(
-                "click",
-                () => {
+            const materials = (product.materials || [])
+                .map(item => normalizeText(item));
 
-                    mobileFilter.classList.remove(
-                        "hidden"
-                    );
+            const materialWords = {
 
-                }
+                wood: [
+                    "چوب",
+                    "wood",
+                    "mdf",
+                    "گردو",
+                    "روکش"
+                ],
+
+                marble: [
+                    "سنگ",
+                    "مرمر",
+                    "marble",
+                    "stone"
+                ],
+
+                leather: [
+                    "چرم",
+                    "leather"
+                ]
+
+            };
+
+            const keywords = materialWords[material] || [];
+
+            return materials.some(item =>
+                keywords.some(word => item.includes(normalizeText(word)))
             );
 
-
-        document
-            .getElementById("closeMobileFilter")
-            .addEventListener(
-                "click",
-                () => {
-
-                    mobileFilter.classList.add(
-                        "hidden"
-                    );
-
-                }
-            );
-
-
-
-        /* فیلتر رنگ */
-
-        document
-            .querySelectorAll(".color-filter")
-            .forEach(button => {
-
-                button.addEventListener(
-                    "click",
-                    () => {
-
-                        document
-                            .querySelectorAll(".color-filter")
-                            .forEach(item => {
-
-                                item.style.boxShadow =
-                                    "none";
-
-                            });
-
-
-                        button.style.boxShadow =
-                            "0 0 0 1px #e8dfca";
-
-
-                        const color =
-                            button.dataset.color;
-
-
-                        if (color === "all") {
-
-                            renderProducts(allProducts);
-
-                            return;
-
-                        }
-
-
-                        const filtered =
-                            allProducts.filter(product => {
-
-                                return product.colors?.some(
-                                    item =>
-                                        item.name
-                                            .toLowerCase()
-                                            .includes(color)
-                                );
-                            });
-                        renderProducts(filtered);
-                    }
-                );
-            });
-
-} catch (e) { console.error('MERGEN JS [PAGE collection]:', e); }
-};
-
-/* ----------------------------------------------------------------------------
-   PAGE · PRODUCT (موقت)  —  فایل: product.html
-   ---------------------------------------------------------------------------- */
-PAGES['product'] = function () {
-try {
-document.addEventListener("DOMContentLoaded", () => {
-
-    /* =========================================
-       PRODUCT
-    ========================================= */
-
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id");
-
-    const product =
-        typeof products !== "undefined"
-            ? products[productId]
-            : null;
-
-
-    /* =========================================
-       PRODUCT NOT FOUND
-    ========================================= */
-
-    if (!product) {
-
-        document.title = "MERGEN — Product Not Found";
-
-        const main = document.querySelector("main");
-
-        if (main) {
-            main.innerHTML = `
-                <div class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-
-                    <p class="text-[9px] tracking-[.4em] text-[#c1a96f] mb-6">
-                        MERGEN / 404
-                    </p>
-
-                    <h1 class="serif text-5xl text-[#e8dfca]">
-                        محصول پیدا نشد
-                    </h1>
-
-                    <p class="mt-5 text-sm text-[#77756e]">
-                        این محصول در کالکشن مرگن وجود ندارد.
-                    </p>
-
-                    <a href="collection.html"
-                       class="mt-10 border border-[#8d7950]/60
-                              px-8 py-4
-                              text-[9px] tracking-[.25em]
-                              text-[#c1a96f]
-                              hover:bg-[#c1a96f]
-                              hover:text-[#080908]
-                              transition">
-                        بازگشت به کالکشن
-                    </a>
-
-                </div>
-            `;
-        }
-
-        return;
-    }
-
-
-    /* =========================================
-       BASIC INFO
-    ========================================= */
-
-    document.title =
-        `MERGEN — ${product.englishName || product.name}`;
-
-    const breadcrumb =
-        document.getElementById("breadcrumbName");
-
-    if (breadcrumb)
-        breadcrumb.textContent = product.name;
-
-
-    const name =
-        document.getElementById("productName");
-
-    if (name)
-        name.textContent = product.name;
-
-
-    const englishName =
-        document.getElementById("productEnglishName");
-
-    if (englishName)
-        englishName.textContent = product.englishName;
-
-
-    const description =
-        document.getElementById("productDescription");
-
-    if (description)
-        description.textContent = product.description;
-
-
-    const category =
-        document.getElementById("productCategory");
-
-    if (category)
-        category.textContent = product.category;
-
-
-    const metaCategory =
-        document.getElementById("metaCategory");
-
-    if (metaCategory)
-        metaCategory.textContent = product.category;
-
-
-    const metaMaterial =
-        document.getElementById("metaMaterial");
-
-    if (metaMaterial)
-        metaMaterial.textContent =
-            product.materials?.join(" / ") || "—";
-
-
-    const metaDesigner =
-        document.getElementById("metaDesigner");
-
-    if (metaDesigner)
-        metaDesigner.textContent = "MERGEN";
-
-
-    /* =========================================
-       GALLERY
-    ========================================= */
-
-    const images = Array.isArray(product.images)
-        ? product.images
-        : [];
-
-
-    const mainImage =
-        document.getElementById("mainImage");
-
-    const thumbnails =
-        document.getElementById("thumbnails");
-
-    const counter =
-        document.getElementById("imageCounter");
-
-
-    let currentImage = 0;
-
-
-    function showImage(index) {
-
-        if (!images.length) {
-
-            if (mainImage)
-                mainImage.style.display = "none";
-
-            if (counter)
-                counter.textContent = "NO IMAGE";
-
-            return;
         }
 
 
-        currentImage =
-            (index + images.length) % images.length;
+        /* =========================================
+           FILTER PRODUCTS
+        ========================================= */
 
+        function getFilteredProducts() {
 
-        if (mainImage) {
+            return allProducts.filter(product => {
 
-            mainImage.style.opacity = "0";
+                const categoryMatch =
+                    activeCategory === "all" ||
+                    normalizeCategory(product.category) === activeCategory;
 
+                const colorMatch =
+                    matchesColor(product, activeColor);
 
-            setTimeout(() => {
+                const materialMatch =
+                    matchesMaterial(product, activeMaterial);
 
-                mainImage.src =
-                    images[currentImage];
-
-                mainImage.alt =
-                    product.name;
-
-                mainImage.style.opacity = "1";
-
-            }, 120);
-
-        }
-
-
-        if (counter) {
-
-            counter.textContent =
-                `${String(currentImage + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
-
-        }
-
-
-        document
-            .querySelectorAll(".thumb")
-            .forEach((thumb, i) => {
-
-                thumb.classList.toggle(
-                    "active",
-                    i === currentImage
-                );
-
-            });
-
-    }
-
-
-    if (thumbnails) {
-
-        thumbnails.innerHTML = "";
-
-
-        images.forEach((image, index) => {
-
-            const button =
-                document.createElement("button");
-
-            button.type = "button";
-
-            button.className =
-                "thumb aspect-square overflow-hidden border border-[#8d7950]/20 opacity-60";
-
-
-            button.innerHTML = `
-                <img
-                    src="${image}"
-                    alt="${product.name}"
-                    class="w-full h-full object-cover"
-                >
-            `;
-
-
-            button.addEventListener(
-                "click",
-                () => showImage(index)
-            );
-
-
-            thumbnails.appendChild(button);
-
-        });
-
-    }
-
-
-    const prev =
-        document.getElementById("prevImage");
-
-    if (prev) {
-
-        prev.addEventListener(
-            "click",
-            () => showImage(currentImage - 1)
-        );
-
-    }
-
-
-    const next =
-        document.getElementById("nextImage");
-
-    if (next) {
-
-        next.addEventListener(
-            "click",
-            () => showImage(currentImage + 1)
-        );
-
-    }
-
-
-    showImage(0);
-
-
-    /* =========================================
-       SPECIFICATIONS
-    ========================================= */
-
-    const specifications =
-        document.getElementById("specifications");
-
-
-    if (specifications) {
-
-        specifications.innerHTML = "";
-
-
-        /* Dimensions */
-
-        if (product.dimensions) {
-
-            Object.entries(product.dimensions)
-                .forEach(([key, value]) => {
-
-                    const labels = {
-                        width: "عرض",
-                        depth: "عمق",
-                        height: "ارتفاع"
-                    };
-
-
-                    const row =
-                        document.createElement("div");
-
-                    row.className =
-                        "border-b border-[#8d7950]/20 py-6 px-1 flex items-center justify-between gap-6";
-
-
-                    row.innerHTML = `
-                        <span class="text-[9px] tracking-[.2em] text-[#77756e]">
-                            ${labels[key] || key}
-                        </span>
-
-                        <span class="text-sm text-[#b6b1a5]">
-                            ${value}
-                        </span>
-                    `;
-
-
-                    specifications.appendChild(row);
-
-                });
-
-        }
-
-
-        /* Materials */
-
-        if (product.materials?.length) {
-
-            const row =
-                document.createElement("div");
-
-            row.className =
-                "border-b border-[#8d7950]/20 py-6 px-1 flex items-center justify-between gap-6";
-
-
-            row.innerHTML = `
-                <span class="text-[9px] tracking-[.2em] text-[#77756e]">
-                    متریال
-                </span>
-
-                <span class="text-sm text-[#b6b1a5] text-left">
-                    ${product.materials.join(" / ")}
-                </span>
-            `;
-
-
-            specifications.appendChild(row);
-
-        }
-
-
-        /* Features */
-
-        if (product.features?.length) {
-
-            const row =
-                document.createElement("div");
-
-            row.className =
-                "border-b border-[#8d7950]/20 py-6 px-1 flex items-start justify-between gap-6";
-
-
-            row.innerHTML = `
-                <span class="text-[9px] tracking-[.2em] text-[#77756e]">
-                    ویژگی‌ها
-                </span>
-
-                <div class="text-sm text-[#b6b1a5] text-left leading-7">
-                    ${product.features.join("<br>")}
-                </div>
-            `;
-
-
-            specifications.appendChild(row);
-
-        }
-
-    }
-
-
-    /* =========================================
-       COLORS
-    ========================================= */
-
-    const colorOptions =
-        document.getElementById("colorOptions");
-
-
-    if (colorOptions) {
-
-        colorOptions.innerHTML = "";
-
-
-        if (!product.colors?.length) {
-
-            colorOptions.innerHTML = `
-                <div class="col-span-full
-                            border border-[#8d7950]/20
-                            p-8 text-center">
-
-                    <p class="text-[10px] text-[#77756e]">
-                        امکان انتخاب رنگ بر اساس سفارش
-                    </p>
-
-                </div>
-            `;
-
-        } else {
-
-            product.colors.forEach(color => {
-
-                const item =
-                    document.createElement("div");
-
-                item.className =
-                    "border border-[#8d7950]/20 p-4";
-
-
-                item.innerHTML = `
-                    <div class="flex items-center gap-4">
-
-                        <span
-                            class="w-8 h-8 rounded-full border border-white/10"
-                            style="background:${color.value}">
-                        </span>
-
-                        <span class="text-xs text-[#a8a398]">
-                            ${color.name}
-                        </span>
-
-                    </div>
-                `;
-
-
-                colorOptions.appendChild(item);
+                return categoryMatch && colorMatch && materialMatch;
 
             });
 
         }
 
-    }
 
+        /* =========================================
+           PRODUCT CARD
+        ========================================= */
 
-    /* =========================================
-       WHATSAPP
-    ========================================= */
+        function createProductCard(product, index) {
 
-    const whatsappButton =
-        document.getElementById("whatsappButton");
+            const card = document.createElement("a");
 
-
-    if (whatsappButton) {
-
-        const message =
-            encodeURIComponent(
-                `سلام، برای محصول ${product.name} از کالکشن مرگن قیمت می‌خواستم.`
-            );
-
-
-        /*
-          شماره واقعی واتساپ مرگن را اینجا قرار بده.
-          مثال:
-          989121234567
-        */
-
-        const whatsappNumber =
-            "YOUR_WHATSAPP_NUMBER";
-
-
-        whatsappButton.href =
-            `https://wa.me/${whatsappNumber}?text=${message}`;
-
-    }
-
-
-    /* =========================================
-       STORY
-    ========================================= */
-
-    const storyText =
-        document.getElementById("storyText");
-
-
-    if (storyText) {
-
-        storyText.textContent =
-            product.description;
-
-    }
-
-
-    /* =========================================
-       MATERIAL TEXT
-    ========================================= */
-
-    const materialText =
-        document.getElementById("materialText");
-
-
-    if (materialText && product.materials?.length) {
-
-        materialText.textContent =
-            `در ساخت ${product.name} از ${product.materials.join("، ")} استفاده شده است. انتخاب متریال در کنار اجرای دقیق جزئیات، بخشی از شخصیت این محصول را شکل می‌دهد.`;
-
-    }
-
-
-    /* =========================================
-       RELATED PRODUCTS
-    ========================================= */
-
-    const relatedContainer =
-        document.getElementById("relatedProducts");
-
-
-    if (relatedContainer) {
-
-        relatedContainer.innerHTML = "";
-
-
-        const relatedProducts =
-            (product.related || [])
-                .map(id => products[id])
-                .filter(Boolean)
-                .slice(0, 3);
-
-
-        relatedProducts.forEach(item => {
-
-            const image =
-                item.images?.[0] || "";
-
-
-            const card =
-                document.createElement("a");
-
-
-            card.href =
-                `product.html?id=${item.id}`;
-
+            card.href = `product.html?id=${encodeURIComponent(product.id)}`;
 
             card.className =
-                "related-card group block";
+                "swiper-slide product-card group block";
+
+
+            const image =
+                product.images?.[0] || "";
 
 
             card.innerHTML = `
 
-                <div class="relative
-                            aspect-[4/5]
-                            overflow-hidden
-                            bg-[#0d0f0e]
-                            border border-[#8d7950]/20">
+                <div class="relative aspect-[1.05/1]
+                            overflow-hidden bg-[#101210]">
 
                     <img
                         src="${image}"
-                        alt="${item.name}"
-                        class="w-full h-full object-cover"
+                        alt="${product.name}"
+                        loading="${index === 0 ? "eager" : "lazy"}"
+                        class="product-image w-full h-full object-cover
+                               transition-transform duration-1000
+                               group-hover:scale-105"
                     >
 
                     <div class="absolute inset-0
                                 bg-gradient-to-t
-                                from-black/50
+                                from-black/30
                                 via-transparent
                                 to-transparent
-                                opacity-60
-                                group-hover:opacity-30
-                                transition">
+                                opacity-0
+                                group-hover:opacity-100
+                                transition duration-500">
+                    </div>
+
+                    <div class="absolute top-5 left-5
+                                text-[9px] tracking-[.2em]
+                                text-white/60">
+                        ${String(index + 1).padStart(2, "0")}
                     </div>
 
                 </div>
 
 
-                <div class="mt-5 flex items-start justify-between gap-5">
+                <div class="product-info pt-6 pr-1">
 
-                    <div>
+                    <div class="flex items-center justify-between gap-4">
 
-                        <h3 class="serif text-xl text-[#e8dfca]">
-                            ${item.name}
-                        </h3>
+                        <span class="text-[9px] text-white/40">
+                            ${product.category || "MERGEN"}
+                        </span>
 
-                        <p class="mt-2 text-[8px]
-                                  tracking-[.25em]
-                                  text-[#77756e]">
-                            ${item.englishName || "MERGEN"}
-                        </p>
+                        <span class="text-[8px] tracking-[.15em]
+                                     text-[#c1a96f]">
+                            ${product.id}
+                        </span>
 
                     </div>
 
-                    <span class="text-[#c1a96f] text-sm">
-                        →
-                    </span>
+
+                    <h3 class="product-name serif
+                               text-2xl md:text-3xl
+                               font-normal mt-4">
+                        ${product.name}
+                    </h3>
+
+
+                    <p class="mt-2 text-[9px]
+                              tracking-[.2em]
+                              text-white/35">
+                        ${product.englishName || ""}
+                    </p>
+
+
+                    <div class="mt-7 flex items-center justify-between
+                                border-t border-white/10 pt-5">
+
+                        <span class="text-[10px] text-[#c1a96f]">
+                            مشاهده محصول
+                        </span>
+
+                        <span class="text-[#c1a96f]">
+                            ←
+                        </span>
+
+                    </div>
 
                 </div>
 
             `;
 
+            return card;
 
-            relatedContainer.appendChild(card);
+        }
+
+
+        /* =========================================
+           RENDER PRODUCTS
+        ========================================= */
+
+        function renderProducts(list) {
+
+            if (!productsGrid) return;
+
+            productsGrid.innerHTML = "";
+
+
+            if (productCount) {
+
+                productCount.textContent =
+                    `${String(list.length).padStart(2, "0")} محصول`;
+
+            }
+
+
+            if (!list.length) {
+
+                productsGrid.innerHTML = `
+
+                    <div class="swiper-slide w-full py-20 text-center">
+
+                        <p class="text-[10px] tracking-[.2em]
+                                  text-[#c1a96f]">
+                            NO PRODUCTS FOUND
+                        </p>
+
+                        <p class="mt-5 text-sm text-white/40">
+                            محصولی با این فیلترها پیدا نشد.
+                        </p>
+
+                        <button id="resetCollectionFilters"
+                                type="button"
+                                class="mt-8 border border-[#8d7950]/50
+                                       px-6 py-3 text-[10px]
+                                       text-[#c1a96f]">
+                            حذف فیلترها
+                        </button>
+
+                    </div>
+
+                `;
+
+                const resetButton =
+                    document.getElementById("resetCollectionFilters");
+
+                if (resetButton) {
+
+                    resetButton.addEventListener("click", resetFilters);
+
+                }
+
+            } else {
+
+                list.forEach((product, index) => {
+
+                    productsGrid.appendChild(
+                        createProductCard(product, index)
+                    );
+
+                });
+
+            }
+
+
+            /* Update Swiper after changing slides */
+
+            if (productsSwiper) {
+
+                productsSwiper.update();
+
+                productsSwiper.slideTo(0, 0);
+
+                productsSwiper.allowTouchMove = list.length > 1;
+
+            }
+
+        }
+
+
+        /* =========================================
+           RESET FILTERS
+        ========================================= */
+
+        function resetFilters() {
+
+            activeCategory = "all";
+            activeColor = "all";
+            activeMaterial = "all";
+
+            updateFilterButtons();
+
+            renderProducts(allProducts);
+
+        }
+
+
+        /* =========================================
+           FILTER BUTTON STATES
+        ========================================= */
+
+        function updateFilterButtons() {
+
+            document.querySelectorAll("[data-category]").forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.category === activeCategory
+                );
+
+            });
+
+
+            document.querySelectorAll(".color-filter").forEach(button => {
+
+                const active =
+                    button.dataset.color === activeColor;
+
+                button.style.boxShadow = active
+                    ? "0 0 0 1px #e8dfca"
+                    : "none";
+
+            });
+
+
+            document.querySelectorAll(".material-filter").forEach(button => {
+
+                const active =
+                    button.dataset.material === activeMaterial;
+
+                button.style.opacity = active ? "1" : ".55";
+
+            });
+
+        }
+
+
+        /* =========================================
+           CATEGORY EVENTS
+        ========================================= */
+
+        document.querySelectorAll("[data-category]").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                activeCategory = button.dataset.category;
+
+                updateFilterButtons();
+
+                renderProducts(getFilteredProducts());
+
+                if (mobileFilter) {
+                    mobileFilter.classList.add("hidden");
+                }
+
+            });
 
         });
 
 
-        /* اگر محصول مرتبط هنوز در products.js وجود ندارد */
+        /* =========================================
+           COLOR EVENTS
+        ========================================= */
 
-        if (!relatedProducts.length) {
+        document.querySelectorAll(".color-filter").forEach(button => {
 
-            relatedContainer.innerHTML = `
-                <div class="col-span-full
-                            border border-[#8d7950]/20
-                            py-16 text-center">
+            button.addEventListener("click", () => {
 
-                    <p class="text-[9px] tracking-[.25em]
-                              text-[#66655f]">
-                        MORE PRODUCTS COMING SOON
-                    </p>
+                activeColor = button.dataset.color;
 
-                </div>
-            `;
+                updateFilterButtons();
+
+                renderProducts(getFilteredProducts());
+
+            });
+
+        });
+
+
+        /* =========================================
+           MATERIAL EVENTS
+        ========================================= */
+
+        document.querySelectorAll(".material-filter").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                activeMaterial =
+                    activeMaterial === button.dataset.material
+                        ? "all"
+                        : button.dataset.material;
+
+                updateFilterButtons();
+
+                renderProducts(getFilteredProducts());
+
+            });
+
+        });
+
+
+        /* =========================================
+           MOBILE FILTER
+        ========================================= */
+
+        if (mobileFilterButton && mobileFilter) {
+
+            mobileFilterButton.addEventListener("click", () => {
+
+                mobileFilter.classList.remove("hidden");
+
+            });
 
         }
+
+
+        if (closeMobileFilter && mobileFilter) {
+
+            closeMobileFilter.addEventListener("click", () => {
+
+                mobileFilter.classList.add("hidden");
+
+            });
+
+        }
+
+
+        /* =========================================
+           HERO SWIPER
+        ========================================= */
+
+        if (typeof Swiper !== "undefined") {
+
+            const heroElement =
+                document.querySelector(".design-hero-swiper");
+
+            if (heroElement) {
+
+                heroSwiper = new Swiper(heroElement, {
+
+                    slidesPerView: 1,
+
+                    loop: true,
+
+                    speed: 1100,
+
+                    effect: "creative",
+
+                    creativeEffect: {
+
+                        prev: {
+                            shadow: true,
+                            translate: ["-20%", 0, -1]
+                        },
+
+                        next: {
+                            translate: ["100%", 0, 0]
+                        }
+
+                    },
+
+                    autoplay: {
+
+                        delay: 6500,
+
+                        disableOnInteraction: false
+
+                    },
+
+                    pagination: {
+
+                        el: ".hero-pagination",
+
+                        clickable: true
+
+                    },
+
+                    keyboard: {
+
+                        enabled: true
+
+                    },
+
+                    observer: true,
+
+                    observeParents: true
+
+                });
+
+            }
+
+
+            /* =====================================
+               PRODUCT SWIPER
+            ===================================== */
+
+            const productElement =
+                document.querySelector(".product-showcase-swiper");
+
+            if (productElement) {
+
+                productsSwiper = new Swiper(productElement, {
+
+                    slidesPerView: 1.15,
+
+                    spaceBetween: 18,
+
+                    speed: 850,
+
+                    grabCursor: true,
+
+                    watchOverflow: true,
+
+                    navigation: {
+
+                        nextEl: "#productsNext",
+
+                        prevEl: "#productsPrev"
+
+                    },
+
+                    breakpoints: {
+
+                        640: {
+
+                            slidesPerView: 1.7,
+
+                            spaceBetween: 24
+
+                        },
+
+                        1024: {
+
+                            slidesPerView: 2.3,
+
+                            spaceBetween: 30
+
+                        },
+
+                        1400: {
+
+                            slidesPerView: 2.6,
+
+                            spaceBetween: 36
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+        } else {
+
+            console.warn(
+                "MERGEN: Swiper is not loaded. Product cards will be displayed without slider."
+            );
+
+        }
+
+
+        /* =========================================
+           INITIAL RENDER
+        ========================================= */
+
+        updateFilterButtons();
+
+        renderProducts(allProducts);
+
+
+    } catch (error) {
+
+        console.error(
+            "MERGEN JS [PAGE collection]:",
+            error
+        );
 
     }
 
+};
 
-    /* =========================================
-       KEYBOARD GALLERY
-    ========================================= */
 
+/* ----------------------------------------------------------------------------
+   PAGE · PRODUCT (موقت)  —  فایل: product.html
+   ---------------------------------------------------------------------------- */
+//
+PAGES['product'] = function () {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
+    const product = products[productId];
+
+    // PRODUCT NOT FOUND
+    if (!product) {
+      document.title = "MERGEN — Product Not Found";
+
+      const main = document.querySelector("main");
+      if (main) {
+        main.innerHTML = `
+          <div class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+            <p class="text-[9px] tracking-[.4em] text-[#c1a96f] mb-6">
+              MERGEN / 404
+            </p>
+            <h1 class="serif text-5xl text-[#e8dfca]">
+              محصول پیدا نشد
+            </h1>
+            <p class="mt-5 text-sm text-[#77756e]">
+              این محصول در کالکشن مرگن وجود ندارد.
+            </p>
+            <a href="collection.html"
+              class="mt-10 border border-[#8d7950]/60 px-8 py-4
+              text-[9px] tracking-[.25em] text-[#c1a96f]">
+              بازگشت به کالکشن
+            </a>
+          </div>`;
+      }
+      return;
+    }
+
+    // BASIC INFORMATION
+    document.title = `MERGEN — ${product.englishName || product.name}`;
+
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value || "—";
+    };
+
+    setText("breadcrumbName", product.name);
+    setText("productName", product.name);
+    setText("productEnglishName", product.englishName);
+    setText("productDescription", product.description);
+    setText("productCategory", product.category);
+    setText("metaCategory", product.category);
+    setText("metaMaterial", product.materials?.join(" / "));
+    setText("metaDesigner", "MERGEN");
+
+    // GALLERY
+    const images = Array.isArray(product.images) ? product.images : [];
+    const mainImage = document.getElementById("mainImage");
+    const thumbnails = document.getElementById("thumbnails");
+    const counter = document.getElementById("imageCounter");
+
+    let currentImage = 0;
+
+    function showImage(index) {
+      if (!images.length) {
+        if (mainImage) mainImage.style.display = "none";
+        setText("imageCounter", "NO IMAGE");
+        return;
+      }
+
+      currentImage = (index + images.length) % images.length;
+
+      if (mainImage) {
+        mainImage.style.display = "block";
+        mainImage.src = images[currentImage];
+        mainImage.alt = product.name;
+      }
+
+      if (counter) {
+        counter.textContent =
+          `${String(currentImage + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
+      }
+
+      document.querySelectorAll(".thumb").forEach((thumb, i) => {
+        thumb.classList.toggle("active", i === currentImage);
+        thumb.classList.toggle("opacity-100", i === currentImage);
+        thumb.classList.toggle("opacity-60", i !== currentImage);
+      });
+    }
+
+    if (thumbnails) {
+      thumbnails.innerHTML = "";
+
+      images.forEach((image, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className =
+          "thumb aspect-square overflow-hidden border border-[#8d7950]/20 opacity-60 transition";
+
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = `${product.name} - ${index + 1}`;
+        img.className = "w-full h-full object-cover";
+
+        button.appendChild(img);
+        button.addEventListener("click", () => showImage(index));
+        thumbnails.appendChild(button);
+      });
+    }
+
+    document.getElementById("prevImage")?.addEventListener(
+      "click",
+      () => showImage(currentImage - 1)
+    );
+
+    document.getElementById("nextImage")?.addEventListener(
+      "click",
+      () => showImage(currentImage + 1)
+    );
+
+    showImage(0);
+
+    // SPECIFICATIONS
+    const specifications = document.getElementById("specifications");
+
+    if (specifications) {
+      specifications.innerHTML = "";
+
+      const labels = {
+        width: "عرض",
+        depth: "عمق",
+        height: "ارتفاع"
+      };
+
+      const addSpec = (label, value) => {
+        const row = document.createElement("div");
+        row.className =
+          "border-b border-[#8d7950]/20 py-6 px-1 flex items-center justify-between gap-6";
+
+        const title = document.createElement("span");
+        title.className = "text-[9px] tracking-[.2em] text-[#77756e]";
+        title.textContent = label;
+
+        const content = document.createElement("span");
+        content.className = "text-sm text-[#b6b1a5] text-left";
+        content.textContent = value;
+
+        row.append(title, content);
+        specifications.appendChild(row);
+      };
+
+      if (product.dimensions) {
+        Object.entries(product.dimensions).forEach(([key, value]) => {
+          addSpec(labels[key] || key, value);
+        });
+      }
+
+      if (product.materials?.length) {
+        addSpec("متریال", product.materials.join(" / "));
+      }
+
+      if (product.features?.length) {
+        addSpec("ویژگی‌ها", product.features.join(" / "));
+      }
+    }
+
+    // COLORS
+    const colorOptions = document.getElementById("colorOptions");
+
+    if (colorOptions) {
+      colorOptions.innerHTML = "";
+
+      if (product.colors?.length) {
+        product.colors.forEach(color => {
+          const item = document.createElement("div");
+          item.className = "border border-[#8d7950]/20 p-4";
+
+          item.innerHTML = `
+            <div class="flex items-center gap-4">
+              <span class="w-8 h-8 rounded-full border border-white/10"
+                style="background:${color.value}">
+              </span>
+              <span class="text-xs text-[#a8a398]"></span>
+            </div>`;
+
+          item.querySelector("span:last-child").textContent = color.name;
+          colorOptions.appendChild(item);
+        });
+      } else {
+        colorOptions.textContent =
+          "امکان انتخاب رنگ بر اساس سفارش وجود دارد.";
+      }
+    }
+
+    // PRODUCT STORY
+    setText("storyText", product.description);
+
+    const materialText = document.getElementById("materialText");
+    if (materialText) {
+      materialText.textContent = product.materials?.length
+        ? `در ساخت ${product.name} از ${product.materials.join("، ")} استفاده می‌شود. انتخاب متریال و اجرای دقیق جزئیات، بخشی از شخصیت این محصول است.`
+        : "متریال این محصول بر اساس سفارش و انتخاب نهایی مشخص می‌شود.";
+    }
+
+    // WHATSAPP
+    const whatsappButton = document.getElementById("whatsappButton");
+
+    if (whatsappButton) {
+      const whatsappNumber = "YOUR_WHATSAPP_NUMBER";
+
+      const message = encodeURIComponent(
+        `سلام، برای محصول ${product.name} از کالکشن مرگن اطلاعات و قیمت می‌خواستم.`
+      );
+
+      if (whatsappNumber !== "YOUR_WHATSAPP_NUMBER") {
+        whatsappButton.href =
+          `https://wa.me/${whatsappNumber}?text=${message}`;
+      } else {
+        whatsappButton.href = "collection.html";
+        whatsappButton.removeAttribute("target");
+        whatsappButton.addEventListener("click", event => {
+          event.preventDefault();
+          alert("شماره واتساپ مرگن هنوز تنظیم نشده است.");
+        });
+      }
+    }
+
+    // RELATED PRODUCTS
+    const relatedContainer = document.getElementById("relatedProducts");
+
+    if (relatedContainer) {
+      relatedContainer.innerHTML = "";
+
+      const relatedProducts = (product.related || [])
+        .map(id => products[id])
+        .filter(Boolean)
+        .filter(item => item.id !== product.id)
+        .slice(0, 3);
+
+      relatedProducts.forEach(item => {
+        const card = document.createElement("a");
+        card.href = `product.html?id=${encodeURIComponent(item.id)}`;
+        card.className = "related-card group block";
+
+        const imageBox = document.createElement("div");
+        imageBox.className =
+          "relative aspect-[4/5] overflow-hidden bg-[#0d0f0e] border border-[#8d7950]/20";
+
+        if (item.images?.[0]) {
+          const img = document.createElement("img");
+          img.src = item.images[0];
+          img.alt = item.name;
+          img.loading = "lazy";
+          img.className =
+            "w-full h-full object-cover transition duration-700 group-hover:scale-105";
+          imageBox.appendChild(img);
+        }
+
+        const info = document.createElement("div");
+        info.className = "mt-5 flex items-start justify-between gap-5";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.className = "serif text-xl text-[#e8dfca]";
+        title.textContent = item.name;
+
+        const subtitle = document.createElement("p");
+        subtitle.className =
+          "mt-2 text-[8px] tracking-[.25em] text-[#77756e]";
+        subtitle.textContent = item.englishName || "MERGEN";
+
+        details.append(title, subtitle);
+
+        const arrow = document.createElement("span");
+        arrow.className = "text-[#c1a96f] text-sm";
+        arrow.textContent = "→";
+
+        info.append(details, arrow);
+        card.append(imageBox, info);
+        relatedContainer.appendChild(card);
+      });
+
+      if (!relatedProducts.length) {
+        relatedContainer.innerHTML = `
+          <div class="col-span-full border border-[#8d7950]/20 py-16 text-center">
+            <p class="text-[9px] tracking-[.25em] text-[#66655f]">
+              MORE PRODUCTS COMING SOON
+            </p>
+          </div>`;
+      }
+    }
+
+    // KEYBOARD GALLERY
     document.addEventListener("keydown", event => {
-
-        if (event.key === "ArrowLeft") {
-            showImage(currentImage + 1);
-        }
-
-        if (event.key === "ArrowRight") {
-            showImage(currentImage - 1);
-        }
-
+      if (event.key === "ArrowLeft") showImage(currentImage + 1);
+      if (event.key === "ArrowRight") showImage(currentImage - 1);
     });
 
-});
-} catch (e) { console.error('MERGEN JS [PAGE product]:', e); }
+  } catch (error) {
+    console.error("MERGEN PRODUCT PAGE:", error);
+  }
 };
 
 /* ----------------------------------------------------------------------------
