@@ -1,281 +1,879 @@
+
 <!DOCTYPE html>
 <html data-page="collection" lang="fa" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مرگن | کالکشن</title>
+
+    <title>MERGEN — Design Beyond Furniture</title>
+
     <link href="./css/style.css" rel="stylesheet">
-<link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
-<script src="./js/main.js"></script>
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+
+    <!-- Swiper CSS - نسخه محلی -->
+    <link href="./css/swiper-bundle.min.css" rel="stylesheet">
+    
+    <meta name="description"
+          content="MERGEN — Design Beyond Furniture. از طراحی دیجیتال تا ساخت واقعی مبلمان.">
+
 </head>
-<body>
-    <!-- =========================================================
-        هدر موقت
-    ========================================================= -->
-    <header class="lg:hidden px-6 py-6 border-b border-white/10">
-        <div class="flex items-center justify-between">
-            <a href="index.html" class="text-xl tracking-[.35em]">MERGEN</a>
-            <button id="mobileFilterButton" class="text-[10px] tracking-[.2em] text-white/60">فیلتر</button>
-        </div>
+
+<body class="bg-[#080908] text-[#e8dfca]">
+
+    <!-- =====================================================
+         MOBILE HEADER
+    ====================================================== -->
+
+    <header class="lg:hidden flex items-center justify-between px-6 py-5 border-b border-white/10">
+
+        <a href="index.html"
+           class="text-xl tracking-[.3em]">
+            MERGEN
+        </a>
+
+        <button id="mobileFilterButton"
+                type="button"
+                class="text-xs tracking-wider text-[#c1a96f]">
+            فیلتر محصولات
+        </button>
+
     </header>
-    <!-- =========================================================
-        LAYOUT
-    ========================================================= -->
+
+
+    <!-- =====================================================
+         PAGE LAYOUT
+    ====================================================== -->
+
     <div class="min-h-screen">
-    <!-- =======================================================
-        SIDEBAR
-    ======================================================== -->
-        <aside id="sidebar" class="fixed left-5 top-5 bottom-5 w-[145px] hidden lg:flex flex-col border border-[#8d7950]/70 bg-[#080908]/95 z-40">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside id="sidebar"
+               class="fixed left-5 top-5 bottom-5 w-[155px]
+                      hidden lg:flex flex-col
+                      border border-[#8d7950]/50
+                      bg-[#080908]/95 z-40">
+
             <!-- LOGO -->
-            <div class="px-5 pt-5 pb-6">
-                <a href="index.html" class="text-[17px] tracking-[.32em] serif"> MERGEN </a>
-                <div class="h-px bg-[#8d7950]/50 mt-5"></div>
+
+            <div class="px-5 pt-6 pb-7">
+
+                <a href="index.html"
+                   class="text-[17px] tracking-[.32em]">
+                    MERGEN
+                </a>
+
+                <p class="mt-2 text-[8px] tracking-[.2em] text-white/30">
+                    DESIGN BEYOND FURNITURE
+                </p>
+
+                <div class="h-px bg-[#8d7950]/40 mt-6"></div>
+
             </div>
-            <!-- دسته بندی -->
+
+
+            <!-- CATEGORIES -->
+
             <div class="px-5">
-                <div class="text-[9px] tracking-[.2em] text-white/35 mb-5">کالکشن‌ها</div>
-                <nav class="space-y-4">
-                    <button data-category="all" class="filter-item active block text-right text-[11px]"> همه محصولات </button>
-                    <button data-category="sofas" class="filter-item block text-right text-[11px] text-white/45"> مبلمان </button>
-                    <button data-category="seating" class="filter-item block text-right text-[11px] text-white/45"> صندلی و نشیمن </button>
-                    <button data-category="tables" class="filter-item block text-right text-[11px] text-white/45"> میزها </button>
-                    <button data-category="storage" class="filter-item block text-right text-[11px] text-white/45"> کنسول و کمد </button>
+
+                <p class="text-[9px] tracking-[.2em] text-white/35 mb-6">
+                    دسته‌بندی محصولات
+                </p>
+
+                <nav class="space-y-5">
+
+                    <button data-category="all"
+                            class="filter-item active block text-right text-[11px]">
+                        همه محصولات
+                    </button>
+
+                    <button data-category="sofas"
+                            class="filter-item block text-right text-[11px] text-white/45">
+                        مبلمان
+                    </button>
+
+                    <button data-category="seating"
+                            class="filter-item block text-right text-[11px] text-white/45">
+                        صندلی و نشیمن
+                    </button>
+
+                    <button data-category="tables"
+                            class="filter-item block text-right text-[11px] text-white/45">
+                        میزها
+                    </button>
+
+                    <button data-category="storage"
+                            class="filter-item block text-right text-[11px] text-white/45">
+                        کنسول و کمد
+                    </button>
+
                 </nav>
+
             </div>
-            <!-- رنگ -->
+
+
+            <!-- COLOR FILTER -->
+
             <div class="px-5 mt-12">
-                <div class="text-[9px] tracking-[.2em] text-white/35 mb-5"> رنگ </div>
+
+                <p class="text-[9px] tracking-[.2em] text-white/35 mb-5">
+                    رنگ
+                </p>
+
                 <div class="w-7 h-px bg-[#8d7950] mb-5"></div>
+
                 <div id="colorFilters" class="space-y-4">
-                    <button data-color="all" title="همه رنگ‌ها" class="color-filter color-dot active w-4 h-4 rounded-full bg-[#eee4ce] block"></button>
-                    <button data-color="brown" title="قهوه‌ای" class="color-filter color-dot w-4 h-4 rounded-full bg-[#725946] block"></button>
-                    <button data-color="gray" title="خاکستری" class="color-filter color-dot w-4 h-4 rounded-full bg-[#444444] block"></button>
-                    <button data-color="dark" title="تیره" class="color-filter color-dot w-4 h-4 rounded-full bg-[#18202b] block"></button>
-                    <button data-color="gold" title="طلایی / چوبی" class="color-filter color-dot w-4 h-4 rounded-full bg-[#a67c43] block"></button>
+
+                    <button data-color="all"
+                            title="همه رنگ‌ها"
+                            class="color-filter color-dot active w-4 h-4 rounded-full bg-[#eee4ce] block">
+                    </button>
+
+                    <button data-color="brown"
+                            title="قهوه‌ای"
+                            class="color-filter color-dot w-4 h-4 rounded-full bg-[#725946] block">
+                    </button>
+
+                    <button data-color="gray"
+                            title="خاکستری"
+                            class="color-filter color-dot w-4 h-4 rounded-full bg-[#777777] block">
+                    </button>
+
+                    <button data-color="dark"
+                            title="تیره"
+                            class="color-filter color-dot w-4 h-4 rounded-full bg-[#18202b] block">
+                    </button>
+
+                    <button data-color="gold"
+                            title="طلایی / چوبی"
+                            class="color-filter color-dot w-4 h-4 rounded-full bg-[#a67c43] block">
+                    </button>
+
                 </div>
+
             </div>
-            <!-- متریال -->
-            <div class="px-5 mt-auto pb-6">
-                <div class="text-[9px] tracking-[.2em] text-white/35 mb-5"> متریال </div>
+
+
+            <!-- MATERIAL FILTER -->
+
+            <div class="px-5 mt-auto pb-7">
+
+                <p class="text-[9px] tracking-[.2em] text-white/35 mb-5">
+                    متریال
+                </p>
+
                 <div class="space-y-4">
-                    <!-- چوب -->
-                    <button data-material="wood" title="چوب" class="material-filter w-8 h-8 text-[#bda36d] hover:text-white transition">
-                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
-                            <path d="M4 14 C10 7 18 20 24 11 S34 8 37 15" />
-                            <path d="M4 21 C10 14 18 27 24 18 S34 15 37 22" />
-                            <path d="M4 28 C10 21 18 34 24 25 S34 22 37 29" />
+
+                    <button data-material="wood"
+                            title="چوب"
+                            class="material-filter w-8 h-8 text-[#bda36d]">
+                        <svg viewBox="0 0 40 40"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1">
+                            <path d="M4 14 C10 7 18 20 24 11 S34 8 37 15"/>
+                            <path d="M4 21 C10 14 18 27 24 18 S34 15 37 22"/>
+                            <path d="M4 28 C10 21 18 34 24 25 S34 22 37 29"/>
                         </svg>
                     </button>
-                    <!-- سنگ -->
-                    <button data-material="marble" title="سنگ" class="material-filter w-8 h-8 text-[#bda36d] hover:text-white transition">
-                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
-                            <path d="M8 4 C14 12 10 19 20 24 S26 34 32 36" />
-                            <path d="M18 4 C14 11 23 16 19 22 S25 28 20 36" />
-                            <path d="M30 6 C24 12 32 16 28 23 S33 29 28 35" />
+
+                    <button data-material="marble"
+                            title="سنگ"
+                            class="material-filter w-8 h-8 text-[#bda36d]">
+                        <svg viewBox="0 0 40 40"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1">
+                            <path d="M8 4 C14 12 10 19 20 24 S26 34 32 36"/>
+                            <path d="M18 4 C14 11 23 16 19 22 S25 28 20 36"/>
+                            <path d="M30 6 C24 12 32 16 28 23 S33 29 28 35"/>
                         </svg>
                     </button>
-                    <!-- چرم -->
-                    <button data-material="leather" title="چرم" class="material-filter w-8 h-8 text-[#bda36d] hover:text-white transition">
-                        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1">
-                            <path d="M8 8 L14 4 L31 8 L35 18 L30 32 L17 36 L7 27 Z" />
-                            <path d="M13 10 L22 8 L29 12 L30 22 L24 30 L14 27 L11 18 Z" />
+
+                    <button data-material="leather"
+                            title="چرم"
+                            class="material-filter w-8 h-8 text-[#bda36d]">
+                        <svg viewBox="0 0 40 40"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1">
+                            <path d="M8 8 L14 4 L31 8 L35 18 L30 32 L17 36 L7 27 Z"/>
+                            <path d="M13 10 L22 8 L29 12 L30 22 L24 30 L14 27 L11 18 Z"/>
                         </svg>
                     </button>
+
                 </div>
+
             </div>
+
         </aside>
-    <!-- =======================================================
-        CONTENT
-    ======================================================== -->
-        <main class="lg:ml-[190px] px-6 md:px-10 lg:px-10 py-8 lg:py-10">
-            <!-- نوار بالا -->
-            <div class="hidden lg:flex items-center justify-between border-b border-white/10 pb-5 mb-12">
-                <div class="text-[10px] tracking-[.18em] text-white/35"> مرگن / کالکشن </div>
-                <div id="productCount" class="text-[10px] tracking-[.15em] text-white/35"> 00 محصول  </div>
-            </div>
-    <!-- =====================================================
-        TITLE
-    ====================================================== -->
-            <section class="mb-14 reveal">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
-                    <div>
-                        <div class="text-[9px] tracking-[.2em] gold mb-5"> کالکشن مرگن </div>
-                        <h1 class="serif text-4xl md:text-6xl font-normal leading-none"> برای زندگی طراحی شده. </h1>
-                    </div>
-                    <p class="max-w-[390px] text-[12px] leading-7  text-white/40">
-                        مجموعه‌ای از مبلمان مرگن؛
-                        ترکیبی از فرم، متریال و جزئیات
-                        برای فضاهایی که قرار است شخصیت داشته باشند.
-                    </p>
+
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="lg:ml-[190px] px-5 md:px-10 lg:px-12 py-8 lg:py-10">
+
+
+            <!-- TOP BAR -->
+
+            <div class="hidden lg:flex items-center justify-between
+                        border-b border-white/10 pb-5 mb-10">
+
+                <div class="text-[9px] tracking-[.2em] text-white/35">
+                    MERGEN / COLLECTION
                 </div>
-            </section>
-    <!-- =====================================================
-         PRODUCTS
-    ====================================================== -->
-            <section id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20 items-start">
-            </section>
-    <!-- =========================================================
-     MATERIAL / CRAFT / SPACE
-    ========================================================= -->
-            <section class="relative mt-32 mb-32 px-6 md:px-10 lg:px-16">
-                <!-- Section Header -->
-                <div class="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-                    <!-- Number -->
-                    <div class="lg:col-span-2">
-                        <span class="text-[11px] tracking-[0.35em] text-[#c1a96f]"> 03 </span>
+
+                <div class="flex items-center gap-8">
+
+                    <a href="index.html"
+                       class="text-[9px] tracking-[.15em] text-white/40 hover:text-[#c1a96f] transition">
+                        خانه
+                    </a>
+
+                    <span id="productCount"
+                          class="text-[9px] tracking-[.15em] text-white/35">
+                        00 محصول
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 HERO / DESIGN ENGINE
+            ================================================== -->
+
+            <section id="designHero"
+                     class="relative min-h-[570px] md:min-h-[650px]
+                            overflow-hidden mb-28">
+
+                <div class="swiper design-hero-swiper h-full min-h-[570px] md:min-h-[650px]">
+
+                    <div class="swiper-wrapper">
+
+
+                        <!-- SLIDE 01 -->
+
+                        <div class="swiper-slide relative overflow-hidden">
+
+                            <img src="./assets/collection/hero-design.webp"
+                                 alt="طراحی دیجیتال مبلمان"
+                                 class="absolute inset-0 w-full h-full object-cover opacity-50">
+
+                            <div class="absolute inset-0 bg-gradient-to-l
+                                        from-[#080908] via-[#080908]/65 to-transparent">
+                            </div>
+
+                            <div class="absolute inset-0 bg-gradient-to-t
+                                        from-[#080908] via-transparent to-[#080908]/20">
+                            </div>
+
+
+                            <div class="relative z-10 h-full min-h-[570px] md:min-h-[650px]
+                                        flex flex-col justify-center
+                                        px-7 md:px-16 lg:px-20">
+
+                                <div class="text-[9px] tracking-[.4em] text-[#c1a96f] mb-8">
+                                    MERGEN / DESIGN ENGINE
+                                </div>
+
+                                <h1 class="serif text-5xl md:text-7xl lg:text-[90px]
+                                           leading-[1.15] font-normal max-w-4xl">
+
+                                    از یک خط
+                                    <br>
+
+                                    تا یک
+                                    <span class="italic text-[#c1a96f]">
+                                        فرم واقعی.
+                                    </span>
+
+                                </h1>
+
+                                <p class="mt-8 max-w-md text-xs md:text-sm
+                                          leading-8 text-white/55">
+                                    هر محصول از یک ایده آغاز می‌شود؛
+                                    در فضای دیجیتال شکل می‌گیرد،
+                                    مهندسی می‌شود و در نهایت به یک شیء واقعی تبدیل می‌شود.
+                                </p>
+
+                                <a href="#product-showcase"
+                                   class="hero-link mt-10 inline-flex items-center gap-5
+                                          text-[10px] tracking-[.2em] text-[#c1a96f]">
+
+                                    <span class="w-12 h-px bg-[#c1a96f]"></span>
+
+                                    کشف محصولات
+
+                                    <span>←</span>
+
+                                </a>
+
+                            </div>
+
+                            <div class="absolute bottom-10 left-8 md:left-16
+                                        text-[9px] tracking-[.3em] text-white/35">
+                                01 / 03
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- SLIDE 02 -->
+
+                        <div class="swiper-slide relative overflow-hidden">
+
+                            <img src="./assets/collection/hero-cnc.webp"
+                                 alt="فرآیند ساخت CNC"
+                                 class="absolute inset-0 w-full h-full object-cover opacity-50">
+
+                            <div class="absolute inset-0 bg-gradient-to-l
+                                        from-[#080908] via-[#080908]/65 to-transparent">
+                            </div>
+
+                            <div class="absolute inset-0 bg-gradient-to-t
+                                        from-[#080908] to-transparent">
+                            </div>
+
+
+                            <div class="relative z-10 h-full min-h-[570px] md:min-h-[650px]
+                                        flex flex-col justify-center
+                                        px-7 md:px-16 lg:px-20">
+
+                                <div class="text-[9px] tracking-[.4em] text-[#c1a96f] mb-8">
+                                    DIGITAL / ENGINEERING / CNC
+                                </div>
+
+                                <h2 class="serif text-5xl md:text-7xl lg:text-[90px]
+                                           leading-[1.15] font-normal">
+
+                                    طراحی
+                                    <br>
+
+                                    با منطق
+                                    <span class="italic text-[#c1a96f]">
+                                        مهندسی.
+                                    </span>
+
+                                </h2>
+
+                                <p class="mt-8 max-w-md text-xs md:text-sm
+                                          leading-8 text-white/55">
+                                    مسیر ساخت از جزئیات آغاز می‌شود؛
+                                    از طراحی و آماده‌سازی فایل تا برش دقیق
+                                    و تبدیل قطعات به یک محصول کامل.
+                                </p>
+
+                                <div class="mt-10 flex items-center gap-5
+                                            text-[10px] tracking-[.2em] text-[#c1a96f]">
+
+                                    <span class="w-12 h-px bg-[#c1a96f]"></span>
+
+                                    FROM CODE TO CRAFT
+
+                                </div>
+
+                            </div>
+
+                            <div class="absolute bottom-10 left-8 md:left-16
+                                        text-[9px] tracking-[.3em] text-white/35">
+                                02 / 03
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- SLIDE 03 -->
+
+                        <div class="swiper-slide relative overflow-hidden">
+
+                            <img src="./assets/collection/hero-object.webp"
+                                 alt="محصول نهایی مبلمان"
+                                 class="absolute inset-0 w-full h-full object-cover opacity-50">
+
+                            <div class="absolute inset-0 bg-gradient-to-l
+                                        from-[#080908] via-[#080908]/65 to-transparent">
+                            </div>
+
+                            <div class="absolute inset-0 bg-gradient-to-t
+                                        from-[#080908] to-transparent">
+                            </div>
+
+
+                            <div class="relative z-10 h-full min-h-[570px] md:min-h-[650px]
+                                        flex flex-col justify-center
+                                        px-7 md:px-16 lg:px-20">
+
+                                <div class="text-[9px] tracking-[.4em] text-[#c1a96f] mb-8">
+                                    THE FINAL OBJECT
+                                </div>
+
+                                <h2 class="serif text-5xl md:text-7xl lg:text-[90px]
+                                           leading-[1.15] font-normal">
+
+                                    نتیجه،
+                                    <br>
+
+                                    فراتر از
+                                    <span class="italic text-[#c1a96f]">
+                                        مبلمان.
+                                    </span>
+
+                                </h2>
+
+                                <p class="mt-8 max-w-md text-xs md:text-sm
+                                          leading-8 text-white/55">
+                                    محصول نهایی فقط یک وسیله نیست؛
+                                    نتیجه تصمیم‌هایی است که در طراحی،
+                                    متریال و فرآیند ساخت گرفته شده‌اند.
+                                </p>
+
+                                <a href="#product-showcase"
+                                   class="hero-link mt-10 inline-flex items-center gap-5
+                                          text-[10px] tracking-[.2em] text-[#c1a96f]">
+
+                                    <span class="w-12 h-px bg-[#c1a96f]"></span>
+
+                                    مشاهده مجموعه
+
+                                    <span>←</span>
+
+                                </a>
+
+                            </div>
+
+                            <div class="absolute bottom-10 left-8 md:left-16
+                                        text-[9px] tracking-[.3em] text-white/35">
+                                03 / 03
+                            </div>
+
+                        </div>
+
                     </div>
-                    <!-- Main Title -->
+
+
+                    <!-- HERO PAGINATION -->
+
+                    <div class="hero-pagination absolute z-20
+                                left-7 md:left-12 top-1/2
+                                -translate-y-1/2
+                                flex flex-col gap-3">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 COLLECTION INTRO
+            ================================================== -->
+
+            <section class="mb-16 reveal">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
                     <div class="lg:col-span-7">
-                        <p class="mb-5 text-[10px] tracking-[0.45em] text-[#8d7950] uppercase">
+
+                        <p class="text-[9px] tracking-[.35em] text-[#c1a96f] mb-6">
+                            THE MERGEN COLLECTION
+                        </p>
+
+                        <h2 class="serif text-4xl md:text-6xl font-normal leading-tight">
+                            اشیایی برای
+                            <span class="italic text-[#c1a96f]">
+                                زندگی.
+                            </span>
+                        </h2>
+
+                    </div>
+
+
+                    <div class="lg:col-span-5">
+
+                        <p class="max-w-md text-xs md:text-sm leading-8 text-white/45">
+                            مجموعه‌ای از فرم‌ها و ایده‌ها که با نگاه طراحی،
+                            انتخاب متریال و فرآیند ساخت شکل گرفته‌اند.
+                            هر محصول بخشی از زبان طراحی مرگن است.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PRODUCT SHOWCASE
+            ================================================== -->
+
+            <section id="product-showcase" class="relative mb-32">
+
+                <!-- SECTION HEADER -->
+
+                <div class="flex items-center justify-between
+                            border-t border-white/10 pt-6 mb-10">
+
+                    <div>
+
+                        <p class="text-[9px] tracking-[.3em] text-[#c1a96f] mb-3">
+                            OBJECTS / 001 — 006
+                        </p>
+
+                        <h2 class="serif text-3xl md:text-4xl font-normal">
+                            محصولات
+                        </h2>
+
+                    </div>
+
+
+                    <div class="flex items-center gap-4">
+
+                        <button id="productsPrev"
+                                type="button"
+                                aria-label="محصول قبلی"
+                                class="w-10 h-10 border border-white/15
+                                       text-white/60 hover:border-[#c1a96f]
+                                       hover:text-[#c1a96f] transition">
+                            ←
+                        </button>
+
+                        <button id="productsNext"
+                                type="button"
+                                aria-label="محصول بعدی"
+                                class="w-10 h-10 border border-white/15
+                                       text-white/60 hover:border-[#c1a96f]
+                                       hover:text-[#c1a96f] transition">
+                            →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT SWIPER -->
+
+                <div class="swiper product-showcase-swiper overflow-visible">
+
+                    <div id="productsGrid"
+                         class="swiper-wrapper">
+
+                        <!--
+                            محصولات از طریق main.js
+                            در این قسمت ساخته می‌شوند.
+                        -->
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SHOWCASE FOOTER -->
+
+                <div class="flex items-center justify-between
+                            mt-10 border-t border-white/10 pt-5">
+
+                    <p class="text-[9px] tracking-[.2em] text-white/30">
+                        MERGEN / OBJECT INDEX
+                    </p>
+
+                    <p class="text-[9px] tracking-[.2em] text-white/30">
+                        DRAG TO EXPLORE
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 DIGITAL TO PHYSICAL
+            ================================================== -->
+
+            <section class="relative py-20 md:py-28
+                            border-y border-[#8d7950]/30 mb-32">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                    <div class="lg:col-span-5">
+
+                        <p class="text-[9px] tracking-[.35em] text-[#c1a96f] mb-6">
+                            FROM CODE TO CRAFT
+                        </p>
+
+                        <h2 class="serif text-4xl md:text-6xl leading-tight font-normal">
+
+                            از فضای
+                            <span class="italic text-[#c1a96f]">
+                                دیجیتال
+                            </span>
+
+                            <br>
+
+                            به جهان واقعی.
+
+                        </h2>
+
+                        <p class="mt-8 text-xs md:text-sm leading-8 text-white/45 max-w-md">
+                            هر محصول مسیری را طی می‌کند:
+                            ایده، طراحی، آماده‌سازی فایل،
+                            ماشین‌کاری و در نهایت مونتاژ.
+                            این مسیر بخشی از هویت ساخت مرگن است.
+                        </p>
+
+                    </div>
+
+
+                    <div class="lg:col-span-7">
+
+                        <div class="grid grid-cols-2 gap-3">
+
+                            <div class="relative aspect-[4/5] overflow-hidden bg-[#111]">
+
+                                <img src="./assets/collection/process-design.webp"
+                                     alt="طراحی دیجیتال"
+                                     class="w-full h-full object-cover opacity-75">
+
+                                <div class="absolute bottom-5 right-5">
+                                    <p class="text-[8px] tracking-[.25em] text-[#c1a96f]">
+                                        STEP 01
+                                    </p>
+                                    <p class="text-sm mt-2">
+                                        طراحی
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="relative aspect-[4/5] overflow-hidden bg-[#111]">
+
+                                <img src="./assets/collection/process-cnc.webp"
+                                     alt="ماشین کاری CNC"
+                                     class="w-full h-full object-cover opacity-75">
+
+                                <div class="absolute bottom-5 right-5">
+                                    <p class="text-[8px] tracking-[.25em] text-[#c1a96f]">
+                                        STEP 02
+                                    </p>
+                                    <p class="text-sm mt-2">
+                                        ساخت
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="flex items-center justify-between
+                                    mt-6 text-[8px] tracking-[.2em] text-white/35">
+
+                            <span>DIGITAL DESIGN</span>
+
+                            <span class="text-[#c1a96f]">→</span>
+
+                            <span>ENGINEERING</span>
+
+                            <span class="text-[#c1a96f]">→</span>
+
+                            <span>PHYSICAL OBJECT</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 MATERIAL / CRAFT / SPACE
+            ================================================== -->
+
+            <section class="mb-32">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+
+                    <div class="lg:col-span-2">
+                        <span class="text-[11px] tracking-[.35em] text-[#c1a96f]">
+                            03
+                        </span>
+                    </div>
+
+                    <div class="lg:col-span-7">
+
+                        <p class="text-[9px] tracking-[.35em] text-[#8d7950] mb-5">
                             MATERIAL / CRAFT / SPACE
                         </p>
-                        <h2 class="serif text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-[#e8dfca]">
+
+                        <h2 class="serif text-4xl md:text-6xl leading-tight">
                             هر فرم، از یک
-                            <span class="italic text-[#c1a96f]">متریال</span>
+                            <span class="italic text-[#c1a96f]">
+                                متریال
+                            </span>
                             شروع می‌شود.
                         </h2>
+
                     </div>
-                    <!-- Description -->
+
                     <div class="lg:col-span-3">
-                        <p class="text-sm leading-7 text-[#9d9a91] max-w-sm">
-                            ما متریال را فقط به عنوان یک سطح نمی‌بینیم.
-                            انتخاب متریال، آغاز شکل‌گیری فرم، حس و شخصیت هر قطعه است.
+
+                        <p class="text-xs leading-8 text-white/40">
+                            انتخاب متریال، آغاز شکل‌گیری فرم،
+                            حس و شخصیت هر قطعه است.
                         </p>
+
                     </div>
+
                 </div>
-    <!-- =====================================================
-         MATERIAL CARDS
-    ====================================================== -->
+
+
+
+                <!-- MATERIAL CARDS -->
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[#8d7950]/30">
+
+
                     <!-- WOOD -->
-                    <div class="group relative h-[500px] md:h-[560px] overflow-hidden bg-[#0b0c0b]">
-                        <!-- Image -->
-                        <img src="assets/materials/wood.webp" alt="چوب" class="absolute inset-0 w-full h-full object-cover opacity-60 transition-all duration-1000 ease-out group-hover:scale-110 group-hover:opacity-85">
-                        <!-- Dark Overlay -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-transparent">
+
+                    <div class="group relative h-[450px] md:h-[540px]
+                                overflow-hidden bg-[#0b0c0b]">
+
+                        <img src="./assets/materials/wood.webp"
+                             alt="چوب"
+                             class="absolute inset-0 w-full h-full object-cover
+                                    opacity-60 transition duration-1000
+                                    group-hover:scale-110 group-hover:opacity-85">
+
+                        <div class="absolute inset-0 bg-gradient-to-t
+                                    from-black via-black/35 to-transparent">
                         </div>
-                        <!-- Number -->
+
                         <div class="absolute top-7 left-7">
-                            <span class="serif text-5xl text-[#c1a96f]/70">  01 </span>
+                            <span class="serif text-5xl text-[#c1a96f]/70">
+                                01
+                            </span>
                         </div>
-                        <!-- Content -->
-                        <div class="absolute inset-x-0 bottom-0 p-8">
-                            <p class="mb-3 text-[9px] tracking-[0.4em] text-[#c1a96f]"> MATERIAL </p>
-                            <h3 class="serif text-3xl text-[#e8dfca] mb-4">
+
+                        <div class="absolute bottom-0 inset-x-0 p-8">
+
+                            <p class="text-[9px] tracking-[.35em] text-[#c1a96f] mb-3">
+                                MATERIAL
+                            </p>
+
+                            <h3 class="serif text-3xl mb-4">
                                 چوب
                             </h3>
-                            <div class="max-w-xs opacity-0 translate-y-4 transition-all duration-700 group-hover:opacity-100 group-hover:translate-y-0">
-                                <p class="text-sm leading-7 text-[#c9c4b8]">
-                                    گرما، بافت و اصالت؛
-                                    چوب به هر فرم شخصیت و عمق می‌دهد.
-                                </p>
-                            </div>
+
+                            <p class="max-w-xs text-xs leading-7 text-white/60">
+                                گرما، بافت و اصالت؛
+                                چوب به هر فرم شخصیت و عمق می‌دهد.
+                            </p>
+
                         </div>
+
                     </div>
-                    <!-- FABRIC -->
-                    <div class="group relative h-[500px] md:h-[560px] overflow-hidden bg-[#0b0c0b]">
-                        <!-- Image -->
-                        <img src="assets/materials/fabric.webp" alt="پارچه" class="absolute inset-0 w-full h-full object-cover
-                       opacity-60
-                       transition-all duration-1000 ease-out
-                       group-hover:scale-110
-                       group-hover:opacity-85">
 
-                        <!-- Dark Overlay -->
-                        <div class="absolute inset-0
-                        bg-gradient-to-t
-                        from-[#050505]
-                        via-[#050505]/45
-                        to-transparent">
+
+
+                    <!-- FABRIC -->
+
+                    <div class="group relative h-[450px] md:h-[540px]
+                                overflow-hidden bg-[#0b0c0b]">
+
+                        <img src="./assets/materials/fabric.webp"
+                             alt="پارچه"
+                             class="absolute inset-0 w-full h-full object-cover
+                                    opacity-60 transition duration-1000
+                                    group-hover:scale-110 group-hover:opacity-85">
+
+                        <div class="absolute inset-0 bg-gradient-to-t
+                                    from-black via-black/35 to-transparent">
                         </div>
 
-                        <!-- Number -->
                         <div class="absolute top-7 left-7">
                             <span class="serif text-5xl text-[#c1a96f]/70">
                                 02
                             </span>
                         </div>
 
-                        <!-- Content -->
-                        <div class="absolute inset-x-0 bottom-0 p-8">
+                        <div class="absolute bottom-0 inset-x-0 p-8">
 
-                            <p class="mb-3 text-[9px] tracking-[0.4em] text-[#c1a96f]">
+                            <p class="text-[9px] tracking-[.35em] text-[#c1a96f] mb-3">
                                 MATERIAL
                             </p>
 
-                            <h3 class="serif text-3xl text-[#e8dfca] mb-4">
+                            <h3 class="serif text-3xl mb-4">
                                 پارچه
                             </h3>
 
-                            <div class="max-w-xs
-                            opacity-0
-                            translate-y-4
-                            transition-all duration-700
-                            group-hover:opacity-100
-                            group-hover:translate-y-0">
-
-                                <p class="text-sm leading-7 text-[#c9c4b8]">
-                                    لمس و راحتی؛
-                                    پارچه به فرم، حس انسانی و زندگی می‌بخشد.
-                                </p>
-
-                            </div>
+                            <p class="max-w-xs text-xs leading-7 text-white/60">
+                                لمس و راحتی؛
+                                پارچه به فرم، حس انسانی و زندگی می‌بخشد.
+                            </p>
 
                         </div>
 
                     </div>
 
 
+
                     <!-- STONE -->
-                    <div class="group relative h-[500px] md:h-[560px] overflow-hidden bg-[#0b0c0b]">
 
-                        <!-- Image -->
-                        <img src="assets/materials/stone.webp" alt="سنگ" class="absolute inset-0 w-full h-full object-cover
-                       opacity-60
-                       transition-all duration-1000 ease-out
-                       group-hover:scale-110
-                       group-hover:opacity-85">
+                    <div class="group relative h-[450px] md:h-[540px]
+                                overflow-hidden bg-[#0b0c0b]">
 
-                        <!-- Dark Overlay -->
-                        <div class="absolute inset-0
-                        bg-gradient-to-t
-                        from-[#050505]
-                        via-[#050505]/45
-                        to-transparent">
+                        <img src="./assets/materials/stone.webp"
+                             alt="سنگ"
+                             class="absolute inset-0 w-full h-full object-cover
+                                    opacity-60 transition duration-1000
+                                    group-hover:scale-110 group-hover:opacity-85">
+
+                        <div class="absolute inset-0 bg-gradient-to-t
+                                    from-black via-black/35 to-transparent">
                         </div>
 
-                        <!-- Number -->
                         <div class="absolute top-7 left-7">
                             <span class="serif text-5xl text-[#c1a96f]/70">
                                 03
                             </span>
                         </div>
 
-                        <!-- Content -->
-                        <div class="absolute inset-x-0 bottom-0 p-8">
+                        <div class="absolute bottom-0 inset-x-0 p-8">
 
-                            <p class="mb-3 text-[9px] tracking-[0.4em] text-[#c1a96f]">
+                            <p class="text-[9px] tracking-[.35em] text-[#c1a96f] mb-3">
                                 MATERIAL
                             </p>
 
-                            <h3 class="serif text-3xl text-[#e8dfca] mb-4">
+                            <h3 class="serif text-3xl mb-4">
                                 سنگ
                             </h3>
 
-                            <div class="max-w-xs
-                            opacity-0
-                            translate-y-4
-                            transition-all duration-700
-                            group-hover:opacity-100
-                            group-hover:translate-y-0">
-
-                                <p class="text-sm leading-7 text-[#c9c4b8]">
-                                    استحکام و سکوت؛
-                                    سنگ به فضا حس ماندگاری و وقار می‌دهد.
-                                </p>
-
-                            </div>
+                            <p class="max-w-xs text-xs leading-7 text-white/60">
+                                استحکام و سکوت؛
+                                سنگ به فضا حس ماندگاری و وقار می‌دهد.
+                            </p>
 
                         </div>
 
@@ -284,31 +882,29 @@
                 </div>
 
 
-                <!-- =====================================================
-         MATERIAL TRANSITION
-    ====================================================== -->
 
-                <div class="relative mt-14 overflow-hidden border-y border-[#8d7950]/30 py-5">
+                <!-- MATERIAL MARQUEE -->
 
-                    <div class="flex w-max
-                    animate-[materialMarquee_28s_linear_infinite]
-                    whitespace-nowrap">
+                <div class="mt-14 overflow-hidden border-y border-[#8d7950]/30 py-6">
 
-                        <div class="flex items-center gap-10 pr-10">
+                    <div class="flex w-max animate-[materialMarquee_28s_linear_infinite]
+                                whitespace-nowrap">
 
-                            <span class="text-[10px] tracking-[0.45em] text-[#8d7950]">
+                        <div class="flex items-center gap-10 px-10">
+
+                            <span class="text-[10px] tracking-[.4em] text-[#8d7950]">
                                 WOOD
                             </span>
 
                             <span class="text-[#c1a96f]">•</span>
 
-                            <span class="text-[10px] tracking-[0.45em] text-[#8d7950]">
+                            <span class="text-[10px] tracking-[.4em] text-[#8d7950]">
                                 FABRIC
                             </span>
 
                             <span class="text-[#c1a96f]">•</span>
 
-                            <span class="text-[10px] tracking-[0.45em] text-[#8d7950]">
+                            <span class="text-[10px] tracking-[.4em] text-[#8d7950]">
                                 STONE
                             </span>
 
@@ -318,26 +914,24 @@
                                 MATERIAL BECOMES FORM
                             </span>
 
-                            <span class="text-[#c1a96f]">•</span>
-
                         </div>
 
-                        <!-- Duplicate for seamless loop -->
-                        <div class="flex items-center gap-10 pr-10">
 
-                            <span class="text-[10px] tracking-[0.45em] text-[#8d7950]">
+                        <div class="flex items-center gap-10 px-10">
+
+                            <span class="text-[10px] tracking-[.4em] text-[#8d7950]">
                                 WOOD
                             </span>
 
                             <span class="text-[#c1a96f]">•</span>
 
-                            <span class="text-[10px] tracking-[0.45em] text-[#8d7950]">
+                            <span class="text-[10px] tracking-[.4em] text-[#8d7950]">
                                 FABRIC
                             </span>
 
                             <span class="text-[#c1a96f]">•</span>
 
-                            <span class="text-[10px] tracking-[0.45em] text-[#8d7950]">
+                            <span class="text-[10px] tracking-[.4em] text-[#8d7950]">
                                 STONE
                             </span>
 
@@ -347,8 +941,6 @@
                                 MATERIAL BECOMES FORM
                             </span>
 
-                            <span class="text-[#c1a96f]">•</span>
-
                         </div>
 
                     </div>
@@ -356,24 +948,26 @@
                 </div>
 
 
-                <!-- Closing Statement -->
-                <div class="mt-16 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                <div class="mt-14 flex flex-col md:flex-row
+                            md:items-end md:justify-between gap-8">
 
                     <div>
-                        <p class="text-[9px] tracking-[0.4em] text-[#8d7950] mb-4">
+
+                        <p class="text-[9px] tracking-[.35em] text-[#8d7950] mb-4">
                             FROM MATERIAL TO SPACE
                         </p>
 
-                        <p class="serif text-2xl md:text-3xl text-[#e8dfca]">
+                        <p class="serif text-2xl md:text-3xl">
                             متریال
                             <span class="text-[#c1a96f]">→</span>
                             فرم
                             <span class="text-[#c1a96f]">→</span>
                             فضا
                         </p>
+
                     </div>
 
-                    <p class="max-w-md text-sm leading-7 text-[#77756e]">
+                    <p class="max-w-md text-xs leading-8 text-white/35">
                         جزئیات زمانی معنا پیدا می‌کنند که در کنار هم،
                         یک تجربه کامل از فضا بسازند.
                     </p>
@@ -383,149 +977,95 @@
             </section>
 
 
-            <!-- =========================================================
-     MATERIAL MARQUEE ANIMATION
-     این قسمت را فقط یک بار در فایل HTML قرار بده.
-========================================================= -->
 
-            <!-- =====================================================
-         ROOM WALK
-    ====================================================== -->
+            <!-- =================================================
+                 ROOM WALK
+            ================================================== -->
 
-            <section class="mt-32 lg:mt-44">
+            <section class="mb-32">
 
+                <div class="flex items-center gap-5 mb-10">
 
-                <!-- عنوان -->
+                    <div class="h-px bg-[#8d7950]/60 flex-1"></div>
 
-                <div class="flex items-center gap-5 mb-7">
-
-                    <div class="h-px bg-[#8d7950] flex-1"></div>
-
-                    <div class="serif
-                 text-[14px]
-                 tracking-[.18em]
-                 whitespace-nowrap">
+                    <h2 class="serif text-xl md:text-2xl whitespace-nowrap">
                         فضاهای مرگن
-                    </div>
+                    </h2>
 
-                    <div class="h-px bg-[#8d7950] flex-1"></div>
-
-                </div>
-
-
-
-                <!-- فضاها -->
-
-                <div id="roomWalk" class="grid
-               grid-cols-2
-               lg:grid-cols-4
-               gap-3">
-
-
-                    <a href="#" class="room-card block">
-
-                        <div class="aspect-[1.15/1]
-                   overflow-hidden
-                   bg-[#111]">
-
-                            <img src="assets/rooms/room-01.webp" alt="فضای مرگن" class="room-image
-                     w-full h-full
-                     object-cover">
-
-                        </div>
-
-                        <div class="mt-4
-                   text-[9px]
-                   tracking-[.12em]
-                   text-white/50">
-                            لافت کپنهاگ
-                        </div>
-
-                    </a>
-
-
-
-                    <a href="#" class="room-card block">
-
-                        <div class="aspect-[1.15/1]
-                   overflow-hidden
-                   bg-[#111]">
-
-                            <img src="assets/rooms/room-02.webp" alt="فضای مرگن" class="room-image
-                     w-full h-full
-                     object-cover">
-
-                        </div>
-
-                        <div class="mt-4
-                   text-[9px]
-                   tracking-[.12em]
-                   text-white/50">
-                            آپارتمان میلان
-                        </div>
-
-                    </a>
-
-
-
-                    <a href="#" class="room-card block">
-
-                        <div class="aspect-[1.15/1]
-                   overflow-hidden
-                   bg-[#111]">
-
-                            <img src="assets/rooms/room-03.webp" alt="فضای مرگن" class="room-image
-                     w-full h-full
-                     object-cover">
-
-                        </div>
-
-                        <div class="mt-4
-                   text-[9px]
-                   tracking-[.12em]
-                   text-white/50">
-                            خانه پاریسی
-                        </div>
-
-                    </a>
-
-
-
-                    <a href="#" class="room-card block">
-
-                        <div class="aspect-[1.15/1]
-                   overflow-hidden
-                   bg-[#111]">
-
-                            <img src="assets/rooms/room-04.webp" alt="فضای مرگن" class="room-image
-                     w-full h-full
-                     object-cover">
-
-                        </div>
-
-                        <div class="mt-4
-                   text-[9px]
-                   tracking-[.12em]
-                   text-white/50">
-                            اقامتگاه استکهلم
-                        </div>
-
-                    </a>
+                    <div class="h-px bg-[#8d7950]/60 flex-1"></div>
 
                 </div>
 
 
+                <div id="roomWalk"
+                     class="grid grid-cols-2 lg:grid-cols-4 gap-3">
 
-                <!-- لینک -->
 
-                <div class="text-center mt-12">
+                    <a href="#" class="room-card block">
 
-                    <a href="#" class="text-[10px]
-                 tracking-[.18em]
-                 gold
-                 hover:text-white
-                 transition">
-                        مشاهده کالکشن در فضا ←
+                        <div class="aspect-[1.15/1] overflow-hidden bg-[#111]">
+
+                            <img src="./assets/rooms/room-01.webp"
+                                 alt="فضای داخلی"
+                                 class="room-image w-full h-full object-cover">
+
+                        </div>
+
+                        <p class="mt-4 text-[9px] tracking-[.12em] text-white/50">
+                            فضای نشیمن
+                        </p>
+
+                    </a>
+
+
+                    <a href="#" class="room-card block">
+
+                        <div class="aspect-[1.15/1] overflow-hidden bg-[#111]">
+
+                            <img src="./assets/rooms/room-02.webp"
+                                 alt="فضای داخلی"
+                                 class="room-image w-full h-full object-cover">
+
+                        </div>
+
+                        <p class="mt-4 text-[9px] tracking-[.12em] text-white/50">
+                            فضای خواب
+                        </p>
+
+                    </a>
+
+
+                    <a href="#" class="room-card block">
+
+                        <div class="aspect-[1.15/1] overflow-hidden bg-[#111]">
+
+                            <img src="./assets/rooms/room-03.webp"
+                                 alt="فضای داخلی"
+                                 class="room-image w-full h-full object-cover">
+
+                        </div>
+
+                        <p class="mt-4 text-[9px] tracking-[.12em] text-white/50">
+                            فضای کار
+                        </p>
+
+                    </a>
+
+
+                    <a href="#" class="room-card block">
+
+                        <div class="aspect-[1.15/1] overflow-hidden bg-[#111]">
+
+                            <img src="./assets/rooms/room-04.webp"
+                                 alt="فضای داخلی"
+                                 class="room-image w-full h-full object-cover">
+
+                        </div>
+
+                        <p class="mt-4 text-[9px] tracking-[.12em] text-white/50">
+                            فضای غذاخوری
+                        </p>
+
                     </a>
 
                 </div>
@@ -534,31 +1074,32 @@
 
 
 
-            <!-- FOOTER موقت -->
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
 
-            <footer class="border-t border-white/10
-             mt-32
-             py-10">
+            <footer class="border-t border-white/10 mt-20 py-10">
 
-                <div class="flex flex-col
-               md:flex-row
-               justify-between
-               gap-4
-               text-[9px]
-               tracking-[.15em]
-               text-white/25">
+                <div class="flex flex-col md:flex-row
+                            justify-between gap-6
+                            text-[9px] tracking-[.15em] text-white/30">
 
                     <div>
-                        © مرگن
+                        © MERGEN
                     </div>
 
                     <div>
                         مبلمان · دکوراسیون · طراحی
                     </div>
 
+                    <div>
+                        DESIGN BEYOND FURNITURE
+                    </div>
+
                 </div>
 
             </footer>
+
 
         </main>
 
@@ -566,55 +1107,82 @@
 
 
 
-    <!-- =========================================================
-     MOBILE FILTER
-========================================================= -->
+    <!-- =====================================================
+         MOBILE FILTER PANEL
+    ====================================================== -->
 
-    <div id="mobileFilter" class="fixed inset-0
-         bg-[#080908]
-         z-50
-         hidden
-         p-8">
+    <div id="mobileFilter"
+         class="fixed inset-0 bg-[#080908] z-50 hidden p-8 overflow-y-auto">
 
-        <button id="closeMobileFilter" class="absolute top-7 right-7
-           text-white/50">
+        <button id="closeMobileFilter"
+                type="button"
+                class="absolute top-7 left-7 text-white/50 text-xl"
+                aria-label="بستن فیلتر">
             ✕
         </button>
 
 
-        <div class="pt-20">
+        <div class="pt-16">
 
-            <div class="text-[10px]
-             tracking-[.2em]
-             gold
-             mb-7">
-                کالکشن‌ها
-            </div>
+            <p class="text-[10px] tracking-[.2em] text-[#c1a96f] mb-8">
+                فیلتر محصولات
+            </p>
 
 
-            <div class="space-y-7
-             text-2xl
-             serif">
+            <div class="space-y-7 text-xl serif">
 
-                <button data-category="all">
+                <button data-category="all" class="block">
                     همه محصولات
                 </button>
 
-                <button data-category="sofas">
+                <button data-category="sofas" class="block">
                     مبلمان
                 </button>
 
-                <button data-category="seating">
+                <button data-category="seating" class="block">
                     صندلی و نشیمن
                 </button>
 
-                <button data-category="tables">
+                <button data-category="tables" class="block">
                     میزها
                 </button>
 
-                <button data-category="storage">
+                <button data-category="storage" class="block">
                     کنسول و کمد
                 </button>
+
+            </div>
+
+
+            <div class="mt-14">
+
+                <p class="text-[10px] tracking-[.2em] text-white/40 mb-6">
+                    رنگ
+                </p>
+
+                <div class="flex items-center gap-5">
+
+                    <button data-color="all"
+                            class="color-filter w-5 h-5 rounded-full bg-[#eee4ce]">
+                    </button>
+
+                    <button data-color="brown"
+                            class="color-filter w-5 h-5 rounded-full bg-[#725946]">
+                    </button>
+
+                    <button data-color="gray"
+                            class="color-filter w-5 h-5 rounded-full bg-[#777777]">
+                    </button>
+
+                    <button data-color="dark"
+                            class="color-filter w-5 h-5 rounded-full bg-[#18202b]">
+                    </button>
+
+                    <button data-color="gold"
+                            class="color-filter w-5 h-5 rounded-full bg-[#a67c43]">
+                    </button>
+
+                </div>
 
             </div>
 
@@ -624,14 +1192,16 @@
 
 
 
-    <!-- =========================================================
-     PRODUCTS DATA
-========================================================= -->
+    <!-- =====================================================
+         SCRIPTS
+    ====================================================== -->
 
-    <!-- =========================================================
-     LOGIC
-========================================================= -->
+    <!-- Swiper JavaScript - نسخه محلی -->
+    <script src="./js/vendor/swiper-bundle.min.js"></script>
 
-    </body>
+    <!-- Main JavaScript -->
+    <script src="./js/main.js"></script>
+
+</body>
 
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html data-page="product" lang="fa" dir="rtl">
 
@@ -5,144 +6,368 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MERGEN — Product</title>
+    <title>MERGEN — Design Beyond Furniture</title>
+    <meta name="description" content="Discover the design, materials and craftsmanship behind MERGEN furniture.">
 
-    <!-- Tailwind -->
     <link href="./css/style.css" rel="stylesheet">
-<link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
-<script src="./js/main.js"></script>
-</head>
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
 
+    <style>
+        /* PRODUCT PAGE */
+
+        :root {
+            --mergen-bg: #080b09;
+            --mergen-panel: #101511;
+            --mergen-cream: #e8dfca;
+            --mergen-gold: #c1a96f;
+            --mergen-muted: #929087;
+            --mergen-line: rgba(193, 169, 111, .24);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--mergen-bg);
+            color: var(--mergen-cream);
+        }
+
+        .serif {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .product-sidebar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            bottom: 20px;
+            width: 145px;
+            z-index: 40;
+            border: 1px solid var(--mergen-line);
+            background: rgba(8, 11, 9, .96);
+        }
+
+        .desktop-main {
+            min-height: 100vh;
+        }
+
+        .product-image-frame {
+            position: relative;
+            overflow: hidden;
+            background: #111713;
+            border: 1px solid var(--mergen-line);
+        }
+
+        .product-image-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, .12),
+                transparent 30%,
+                transparent 70%,
+                rgba(0, 0, 0, .2)
+            );
+        }
+
+        .main-image {
+            transition: transform 1s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .product-image-frame:hover .main-image {
+            transform: scale(1.025);
+        }
+
+        .detail-line {
+            border-bottom: 1px solid var(--mergen-line);
+        }
+
+        .luxury-button {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--mergen-gold);
+            transition: color .35s ease, background .35s ease;
+        }
+
+        .luxury-button:hover {
+            background: var(--mergen-gold);
+            color: var(--mergen-bg);
+        }
+
+        .section-rule {
+            height: 1px;
+            background: var(--mergen-line);
+        }
+
+        .story-image {
+            overflow: hidden;
+            background: #111713;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .story-image:hover img {
+            transform: scale(1.04);
+        }
+
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--mergen-line);
+            border-bottom: 1px solid var(--mergen-line);
+        }
+
+        .process-step {
+            min-width: 0;
+            border-right: 1px solid var(--mergen-line);
+        }
+
+        .process-step:first-child {
+            border-right: 0;
+        }
+
+        .process-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #17251f;
+        }
+
+        .process-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            opacity: .82;
+            transition: transform .9s ease, opacity .5s ease;
+        }
+
+        .process-step:hover .process-image img {
+            transform: scale(1.055);
+            opacity: 1;
+        }
+
+        .process-number {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            font-family: Georgia, serif;
+            font-size: 34px;
+            color: var(--mergen-cream);
+        }
+
+        .process-label {
+            position: absolute;
+            bottom: 18px;
+            right: 20px;
+            font-size: 8px;
+            letter-spacing: .25em;
+            color: var(--mergen-cream);
+        }
+
+        .process-content {
+            padding: 32px 28px 38px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--mergen-line);
+        }
+
+        .spec-item span:first-child {
+            color: #77756e;
+            font-size: 10px;
+        }
+
+        .spec-item span:last-child {
+            color: #c8c2b5;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(232, 223, 202, .3);
+            border-radius: 50%;
+            transition: transform .3s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.12);
+        }
+
+        .related-card {
+            display: block;
+            overflow: hidden;
+        }
+
+        .related-card img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            transition: transform .8s ease;
+        }
+
+        .related-card:hover img {
+            transform: scale(1.045);
+        }
+
+        @media (max-width: 767px) {
+            .process-timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step,
+            .process-step:first-child {
+                border-right: 0;
+                border-bottom: 1px solid var(--mergen-line);
+            }
+
+            .process-image {
+                aspect-ratio: 16 / 10;
+            }
+
+            .process-content {
+                padding: 25px 20px 32px;
+            }
+
+            .mobile-header {
+                display: flex;
+            }
+        }
+    </style>
+</head>
 
 <body>
 
-    <!-- =====================================================
-     MOBILE HEADER
-====================================================== -->
+    <!-- ================================================
+         MOBILE HEADER
+    ================================================= -->
 
     <header class="mobile-header hidden fixed top-0 left-0 right-0 z-50
-               h-[68px] px-6
-               items-center justify-between
-               border-b border-[#8d7950]/30
-               bg-[#080908]/95 backdrop-blur-md">
+                   h-[68px] px-6 items-center justify-between
+                   border-b border-[#8d7950]/30
+                   bg-[#080b09]/95 backdrop-blur-md">
 
-        <a href="collection.html" class="serif text-xl tracking-[.15em] text-[#e8dfca]">
+        <a href="collection.html"
+           class="serif text-xl tracking-[.15em] text-[#e8dfca]">
             MERGEN
         </a>
 
-        <a href="collection.html" class="text-[9px] tracking-[.3em] text-[#c1a96f]">
+        <a href="collection.html"
+           class="text-[9px] tracking-[.3em] text-[#c1a96f]">
             COLLECTION
         </a>
 
     </header>
 
 
-    <!-- =====================================================
-     DESKTOP SIDEBAR
-====================================================== -->
+    <!-- ================================================
+         DESKTOP SIDEBAR
+    ================================================= -->
 
     <aside class="product-sidebar hidden lg:flex flex-col justify-between p-5">
 
-        <!-- Logo -->
-
         <div>
-
-            <a href="collection.html" class="block serif text-2xl tracking-[.12em] text-[#e8dfca]">
+            <a href="index.html"
+               class="block serif text-2xl tracking-[.12em] text-[#e8dfca]">
                 MERGEN
             </a>
 
             <div class="mt-2 h-px w-7 bg-[#c1a96f]"></div>
 
             <p class="mt-3 text-[7px] tracking-[.32em] text-[#77756e]">
-                FURNITURE / INTERIOR
+                DESIGN BEYOND FURNITURE
             </p>
-
         </div>
 
+        <nav class="flex flex-col gap-6 text-[9px] tracking-[.22em] text-[#9a978d]">
 
-        <!-- Navigation -->
-
-        <nav class="flex flex-col gap-5 text-[9px] tracking-[.22em] text-[#9a978d]">
-
-            <a href="collection.html" class="sidebar-link w-fit">
+            <a href="collection.html" class="hover:text-[#c1a96f] transition">
                 COLLECTIONS
             </a>
 
-            <a href="collection.html" class="sidebar-link w-fit">
-                SOFAS
+            <a href="collection.html" class="hover:text-[#c1a96f] transition">
+                BEDROOM
             </a>
 
-            <a href="collection.html" class="sidebar-link w-fit">
-                SEATING
+            <a href="collection.html" class="hover:text-[#c1a96f] transition">
+                LIVING
             </a>
 
-            <a href="collection.html" class="sidebar-link w-fit">
-                TABLES
+            <a href="collection.html" class="hover:text-[#c1a96f] transition">
+                DINING
             </a>
 
-            <a href="collection.html" class="sidebar-link w-fit">
-                STORAGE
+            <a href="collection.html" class="hover:text-[#c1a96f] transition">
+                OBJECTS
             </a>
 
         </nav>
 
-
-        <!-- Bottom -->
-
         <div>
-
             <div class="mb-5 flex items-center gap-2">
-
                 <span class="w-2 h-2 rounded-full border border-[#c1a96f]"></span>
-
                 <span class="text-[8px] tracking-[.2em] text-[#77756e]">
-                    2026
+                    EST. MERGEN
                 </span>
-
             </div>
 
             <p class="text-[8px] leading-5 text-[#686760]">
-                Designed for living.
+                From code to craft.
             </p>
-
         </div>
 
     </aside>
 
 
-    <!-- =====================================================
-     MAIN
-====================================================== -->
+    <!-- ================================================
+         MAIN CONTENT
+    ================================================= -->
 
-    <main class="desktop-main lg:ml-[190px]">
+    <main class="desktop-main lg:ml-[190px] pb-20">
 
 
-        <!-- =================================================
-         TOP BAR
-    ================================================== -->
+        <!-- ============================================
+             TOP BAR
+        ============================================= -->
 
-        <div class="px-6 md:px-10 lg:px-14 pt-8 lg:pt-10">
+        <div class="px-6 md:px-10 lg:px-14 pt-24 md:pt-8 lg:pt-10">
 
             <div class="flex items-center justify-between
-                    border-b border-[#8d7950]/30 pb-5">
+                        border-b border-[#8d7950]/30 pb-5">
 
                 <div class="flex items-center gap-3">
 
-                    <a href="collection.html" class="text-[9px] tracking-[.25em] text-[#77756e]
-                          hover:text-[#c1a96f] transition">
+                    <a href="collection.html"
+                       class="text-[9px] tracking-[.25em] text-[#77756e]
+                              hover:text-[#c1a96f] transition">
                         COLLECTION
                     </a>
 
                     <span class="text-[#c1a96f] text-xs">/</span>
 
-                    <span id="breadcrumbName" class="text-[9px] tracking-[.2em] text-[#aaa79e]">
+                    <span id="breadcrumbName"
+                          class="text-[9px] tracking-[.2em] text-[#aaa79e]">
                         PRODUCT
                     </span>
 
                 </div>
 
-
-                <span class="text-[8px] tracking-[.3em] text-[#686760]">
+                <span class="hidden sm:block text-[8px] tracking-[.3em] text-[#686760]">
                     MERGEN / OBJECT
                 </span>
 
@@ -151,84 +376,70 @@
         </div>
 
 
-
-        <!-- =================================================
-         PRODUCT HERO
-    ================================================== -->
+        <!-- ============================================
+             PRODUCT HERO
+        ============================================= -->
 
         <section class="px-6 md:px-10 lg:px-14 pt-10 lg:pt-14">
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
 
-
-                <!-- =============================================
-                 GALLERY
-            ============================================== -->
+                <!-- PRODUCT GALLERY -->
 
                 <div class="lg:col-span-7">
 
-                    <!-- Main Image -->
+                    <div class="product-image-frame aspect-[4/5]">
 
-                    <div class="image-frame relative
-                            aspect-[4/5]
-                            overflow-hidden
-                            bg-[#0d0f0e]
-                            border border-[#8d7950]/30">
-
-                        <img id="mainImage" src="" alt="" class="main-image absolute inset-0
-                               w-full h-full object-cover">
-
-                        <!-- Image number -->
+                        <img
+                            id="mainImage"
+                            src=""
+                            alt=""
+                            class="main-image absolute inset-0 w-full h-full object-cover"
+                        >
 
                         <div class="absolute top-5 left-5 z-10">
-
-                            <span id="imageCounter" class="text-[9px] tracking-[.25em]
-                                     text-[#c1a96f]">
+                            <span id="imageCounter"
+                                  class="text-[9px] tracking-[.25em] text-[#c1a96f]">
                                 01 / 05
                             </span>
-
                         </div>
 
+                        <div class="absolute bottom-5 right-5 z-10">
+                            <span class="text-[8px] tracking-[.3em] text-[#e8dfca]/70">
+                                MERGEN DESIGN OBJECT
+                            </span>
+                        </div>
 
-                        <!-- Previous -->
-
-                        <button id="prevImage" type="button" aria-label="Previous image" class="absolute bottom-5 left-5 z-10
-                               w-10 h-10
-                               flex items-center justify-center
-                               border border-[#8d7950]/50
-                               bg-[#080908]/60
-                               text-[#c1a96f]
-                               hover:bg-[#c1a96f]
-                               hover:text-[#080908]
-                               transition">
+                        <button
+                            id="prevImage"
+                            type="button"
+                            aria-label="Previous image"
+                            class="absolute bottom-5 left-5 z-10 w-10 h-10
+                                   flex items-center justify-center
+                                   border border-[#8d7950]/50
+                                   bg-[#080908]/60 text-[#c1a96f]
+                                   hover:bg-[#c1a96f] hover:text-[#080908] transition">
                             ←
                         </button>
 
-
-                        <!-- Next -->
-
-                        <button id="nextImage" type="button" aria-label="Next image" class="absolute bottom-5 left-16 z-10
-                               w-10 h-10
-                               flex items-center justify-center
-                               border border-[#8d7950]/50
-                               bg-[#080908]/60
-                               text-[#c1a96f]
-                               hover:bg-[#c1a96f]
-                               hover:text-[#080908]
-                               transition">
+                        <button
+                            id="nextImage"
+                            type="button"
+                            aria-label="Next image"
+                            class="absolute bottom-5 left-16 z-10 w-10 h-10
+                                   flex items-center justify-center
+                                   border border-[#8d7950]/50
+                                   bg-[#080908]/60 text-[#c1a96f]
+                                   hover:bg-[#c1a96f] hover:text-[#080908] transition">
                             →
                         </button>
 
                     </div>
 
-
-                    <!-- Thumbnails -->
+                    <!-- THUMBNAILS -->
 
                     <div id="thumbnails" class="grid grid-cols-5 gap-2 mt-3">
                     </div>
-
-
-                    <!-- Gallery Caption -->
 
                     <div class="mt-5 flex items-center justify-between">
 
@@ -245,65 +456,46 @@
                 </div>
 
 
-
-                <!-- =============================================
-                 PRODUCT INFORMATION
-            ============================================== -->
+                <!-- PRODUCT INFORMATION -->
 
                 <div class="lg:col-span-5 flex flex-col justify-between">
 
                     <div>
 
-                        <!-- Category -->
-
                         <div class="flex items-center gap-3 mb-7">
 
                             <span class="w-8 h-px bg-[#c1a96f]"></span>
 
-                            <span id="productCategory" class="text-[9px] tracking-[.35em]
-                                     text-[#c1a96f] uppercase">
+                            <span id="productCategory"
+                                  class="text-[9px] tracking-[.35em] text-[#c1a96f] uppercase">
                                 COLLECTION
                             </span>
 
                         </div>
 
-
-                        <!-- Product Name -->
-
-                        <h1 id="productName" class="serif text-5xl md:text-6xl lg:text-7xl
-                               leading-[.95]
-                               text-[#e8dfca]">
+                        <h1 id="productName"
+                            class="serif text-5xl md:text-6xl lg:text-7xl
+                                   leading-[.95] text-[#e8dfca]">
                             —
                         </h1>
 
-
-                        <!-- English Name -->
-
-                        <p id="productEnglishName" class="mt-5 text-[10px]
-                              tracking-[.45em]
-                              text-[#77756e] uppercase">
+                        <p id="productEnglishName"
+                           class="mt-5 text-[10px] tracking-[.45em]
+                                  text-[#77756e] uppercase">
                             —
                         </p>
 
-
-                        <!-- Description -->
-
-                        <p id="productDescription" class="mt-10 max-w-lg
-                              text-sm md:text-[15px]
-                              leading-8
-                              text-[#a5a299]">
+                        <p id="productDescription"
+                           class="mt-10 max-w-lg text-sm md:text-[15px]
+                                  leading-8 text-[#a5a299]">
                             —
                         </p>
 
+                        <!-- PRICE -->
 
-                        <!-- Price -->
+                        <div class="mt-10 border-y border-[#8d7950]/30 py-7">
 
-                        <div class="mt-10
-                                border-y border-[#8d7950]/30
-                                py-7">
-
-                            <p class="text-[8px] tracking-[.35em]
-                                  text-[#77756e] mb-3">
+                            <p class="text-[8px] tracking-[.35em] text-[#77756e] mb-3">
                                 PRICE
                             </p>
 
@@ -313,16 +505,17 @@
 
                         </div>
 
+                        <!-- CONTACT -->
 
-                        <!-- CTA -->
-
-                        <a id="whatsappButton" href="#" target="_blank" class="luxury-button mt-8
-                              relative z-10
-                              flex items-center justify-center
-                              h-14 w-full
-                              text-[10px]
-                              tracking-[.3em]
-                              text-[#c1a96f]">
+                        <a
+                            id="whatsappButton"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="luxury-button mt-8 relative z-10
+                                   flex items-center justify-center
+                                   h-14 w-full text-[10px] tracking-[.3em]
+                                   text-[#c1a96f]">
 
                             <span class="relative z-10">
                                 استعلام قیمت در واتساپ
@@ -330,26 +523,21 @@
 
                         </a>
 
-
-                        <!-- Small note -->
-
-                        <p class="mt-4 text-[8px] leading-5 text-[#62615b]">
-                            برای اطلاع از قیمت، رنگ‌بندی، متریال و زمان تحویل
+                        <p class="mt-4 text-[8px] leading-5 text-[#77756e]">
+                            برای اطلاع از قیمت، رنگ‌بندی، متریال و جزئیات سفارش
                             با مرگن در ارتباط باشید.
                         </p>
 
                     </div>
 
 
-                    <!-- Product Meta -->
+                    <!-- PRODUCT META -->
 
                     <div class="mt-14">
 
-                        <div class="detail-line py-5
-                                flex items-center justify-between">
+                        <div class="detail-line py-5 flex items-center justify-between">
 
-                            <span class="text-[9px] tracking-[.25em]
-                                     text-[#77756e]">
+                            <span class="text-[9px] tracking-[.25em] text-[#77756e]">
                                 CATEGORY
                             </span>
 
@@ -359,12 +547,9 @@
 
                         </div>
 
+                        <div class="detail-line py-5 flex items-center justify-between">
 
-                        <div class="detail-line py-5
-                                flex items-center justify-between">
-
-                            <span class="text-[9px] tracking-[.25em]
-                                     text-[#77756e]">
+                            <span class="text-[9px] tracking-[.25em] text-[#77756e]">
                                 MATERIAL
                             </span>
 
@@ -374,12 +559,9 @@
 
                         </div>
 
+                        <div class="detail-line py-5 flex items-center justify-between">
 
-                        <div class="detail-line py-5
-                                flex items-center justify-between">
-
-                            <span class="text-[9px] tracking-[.25em]
-                                     text-[#77756e]">
+                            <span class="text-[9px] tracking-[.25em] text-[#77756e]">
                                 DESIGN
                             </span>
 
@@ -398,61 +580,44 @@
         </section>
 
 
-
-        <!-- =================================================
-         PRODUCT STORY
-    ================================================== -->
+        <!-- ============================================
+             PRODUCT STORY
+        ============================================= -->
 
         <section class="px-6 md:px-10 lg:px-14 mt-36">
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-                <!-- Number -->
-
                 <div class="lg:col-span-2">
-
-                    <span class="text-[10px] tracking-[.35em]
-                             text-[#c1a96f]">
+                    <span class="text-[10px] tracking-[.35em] text-[#c1a96f]">
                         01
                     </span>
-
                 </div>
-
-
-                <!-- Text -->
 
                 <div class="lg:col-span-7">
 
-                    <p class="text-[9px] tracking-[.4em]
-                          text-[#8d7950] mb-6">
+                    <p class="text-[9px] tracking-[.4em] text-[#8d7950] mb-6">
                         THE OBJECT
                     </p>
 
-                    <h2 class="serif text-4xl md:text-5xl
-                           leading-[1.1] text-[#e8dfca]">
+                    <h2 class="serif text-4xl md:text-5xl leading-[1.1] text-[#e8dfca]">
                         یک قطعه برای
-                        <span class="italic text-[#c1a96f]">
-                            ماندن
-                        </span>.
+                        <span class="italic text-[#c1a96f]">ماندن</span>.
                     </h2>
 
-                    <p id="storyText" class="mt-8 text-sm md:text-[15px]
-                          leading-8 text-[#929087] max-w-2xl">
-                        هر قطعه از مرگن با نگاه به فرم،
-                        عملکرد و تجربه‌ی زندگی طراحی می‌شود.
+                    <p id="storyText"
+                       class="mt-8 text-sm md:text-[15px] leading-8
+                              text-[#929087] max-w-2xl">
+                        هر قطعه از مرگن با نگاه به فرم، عملکرد و تجربه زندگی طراحی می‌شود.
                         هدف، ساختن محصولی نیست که فقط زیبا باشد؛
                         هدف خلق بخشی از فضای زندگی است.
                     </p>
 
                 </div>
 
-
-                <!-- Side statement -->
-
                 <div class="lg:col-span-3 flex items-end">
 
-                    <p class="serif italic text-xl leading-8
-                          text-[#77756e]">
+                    <p class="serif italic text-xl leading-8 text-[#77756e]">
                         Form follows feeling.
                     </p>
 
@@ -463,133 +628,192 @@
         </section>
 
 
+        <!-- ============================================
+             PRODUCT STORY IMAGE
+        ============================================= -->
 
-        <!-- =================================================
-         SPECS
-    ================================================== -->
+        <section class="px-6 md:px-10 lg:px-14 mt-20">
 
-        <section class="px-6 md:px-10 lg:px-14 mt-28">
+            <div class="story-image aspect-[16/8]">
 
-            <div class="border-t border-[#8d7950]/30 pt-8">
+                <img
+                    src="assets/products/story-detail.webp"
+                    alt="MERGEN product design detail"
+                    loading="lazy"
+                >
 
-                <div class="flex items-center justify-between mb-10">
+            </div>
 
-                    <div>
+            <div class="mt-4 flex justify-between">
 
-                        <p class="text-[9px] tracking-[.4em]
-                              text-[#c1a96f]">
-                            SPECIFICATIONS
-                        </p>
+                <span class="text-[8px] tracking-[.3em] text-[#77756e]">
+                    FORM STUDY
+                </span>
 
-                        <h2 class="serif mt-3 text-3xl text-[#e8dfca]">
-                            جزئیات محصول
-                        </h2>
-
-                    </div>
-
-                    <span class="text-[8px] tracking-[.25em]
-                             text-[#66655f]">
-                        02 / DETAILS
-                    </span>
-
-                </div>
-
-
-                <div id="specifications" class="grid grid-cols-1 md:grid-cols-2
-                        border-t border-[#8d7950]/20">
-                </div>
+                <span class="text-[8px] tracking-[.2em] text-[#77756e]">
+                    DESIGN DETAIL / MERGEN
+                </span>
 
             </div>
 
         </section>
 
 
-
-        <!-- =================================================
-         COLORS
-    ================================================== -->
-
-        <section class="px-6 md:px-10 lg:px-14 mt-28">
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-
-                <div class="lg:col-span-4">
-
-                    <p class="text-[9px] tracking-[.4em]
-                          text-[#c1a96f]">
-                        PALETTE
-                    </p>
-
-                    <h2 class="serif mt-4 text-3xl md:text-4xl
-                           text-[#e8dfca]">
-                        رنگ و متریال
-                    </h2>
-
-                    <p class="mt-5 text-sm leading-7 text-[#77756e]">
-                        هر رنگ بخشی از شخصیت محصول است.
-                        انتخاب نهایی می‌تواند بر اساس فضای شما انجام شود.
-                    </p>
-
-                </div>
-
-
-                <div class="lg:col-span-8">
-
-                    <div id="colorOptions" class="grid grid-cols-2 md:grid-cols-4
-                            gap-3">
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-         MATERIAL / CRAFT
-    ================================================== -->
+        <!-- ============================================
+             SPECIFICATIONS
+        ============================================= -->
 
         <section class="px-6 md:px-10 lg:px-14 mt-36">
 
-            <div class="relative border-t border-[#8d7950]/30 pt-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-2">
+                    <span class="text-[10px] tracking-[.35em] text-[#c1a96f]">
+                        02
+                    </span>
+                </div>
+
+                <div class="lg:col-span-4">
+
+                    <p class="text-[9px] tracking-[.4em] text-[#8d7950] mb-6">
+                        PRODUCT PASSPORT
+                    </p>
+
+                    <h2 class="serif text-4xl md:text-5xl leading-tight text-[#e8dfca]">
+                        شناسنامه
+                        <span class="italic text-[#c1a96f]">محصول</span>
+                    </h2>
+
+                    <p class="mt-7 text-sm leading-8 text-[#929087] max-w-sm">
+                        هر محصول، مجموعه‌ای از تصمیم‌های طراحی و جزئیات ساخت است.
+                        مشخصات این بخش با توجه به مدل انتخاب‌شده نمایش داده می‌شود.
+                    </p>
+
+                </div>
+
+                <div class="lg:col-span-6">
+
+                    <div id="specifications" class="border-t border-[#8d7950]/30">
+
+                        <div class="spec-item">
+                            <span>PRODUCT</span>
+                            <span>—</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>CATEGORY</span>
+                            <span>—</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>DIMENSIONS</span>
+                            <span>—</span>
+                        </div>
+
+                        <div class="spec-item">
+                            <span>MATERIAL</span>
+                            <span>—</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================================
+             COLORS
+        ============================================= -->
+
+        <section class="px-6 md:px-10 lg:px-14 mt-36">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+                <div class="lg:col-span-2">
+                    <span class="text-[10px] tracking-[.35em] text-[#c1a96f]">
+                        03
+                    </span>
+                </div>
+
+                <div class="lg:col-span-5">
+
+                    <p class="text-[9px] tracking-[.4em] text-[#8d7950] mb-6">
+                        COLOR PALETTE
+                    </p>
+
+                    <h2 class="serif text-4xl md:text-5xl leading-tight text-[#e8dfca]">
+                        رنگ، بخشی از
+                        <span class="italic text-[#c1a96f]">هویت فرم</span>.
+                    </h2>
+
+                    <p class="mt-7 text-sm leading-8 text-[#929087] max-w-md">
+                        رنگ و پرداخت سطح، شخصیت نهایی محصول را شکل می‌دهند.
+                        انتخاب نهایی رنگ و متریال با توجه به شرایط سفارش مشخص می‌شود.
+                    </p>
+
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col justify-center">
+
+                    <div id="colorOptions" class="flex flex-wrap items-center gap-4">
+
+                        <span class="color-option" style="background:#725946"></span>
+                        <span class="color-option" style="background:#444444"></span>
+                        <span class="color-option" style="background:#18202b"></span>
+
+                    </div>
+
+                    <p class="mt-6 text-[9px] leading-6 text-[#77756e]">
+                        نمایش رنگ‌ها جنبه معرفی دارد؛ رنگ نهایی باید پیش از ثبت سفارش تأیید شود.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================================
+             FROM DIGITAL TO PHYSICAL
+        ============================================= -->
+
+        <section class="mt-40">
+
+            <div class="px-6 md:px-10 lg:px-14 mb-16">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
 
                     <div class="lg:col-span-2">
 
-                        <span class="text-[10px] tracking-[.35em]
-                                 text-[#c1a96f]">
-                            03
+                        <span class="text-[10px] tracking-[.35em] text-[#c1a96f]">
+                            04
                         </span>
 
                     </div>
 
+                    <div class="lg:col-span-7">
 
-                    <div class="lg:col-span-5">
-
-                        <p class="text-[9px] tracking-[.4em]
-                              text-[#8d7950] mb-6">
-                            MATERIAL / CRAFT
+                        <p class="text-[9px] tracking-[.4em] text-[#8d7950] mb-6">
+                            FROM DIGITAL TO PHYSICAL
                         </p>
 
-                        <h2 class="serif text-4xl md:text-5xl
-                               leading-[1.1] text-[#e8dfca]">
-                            متریال،
-                            <br>
-                            آغاز داستان است.
+                        <h2 class="serif text-4xl md:text-6xl leading-[1.05] text-[#e8dfca]">
+                            از یک خط،
+                            <span class="italic text-[#c1a96f]">تا یک زندگی.</span>
                         </h2>
 
                     </div>
 
+                    <div class="lg:col-span-3">
 
-                    <div class="lg:col-span-5">
-
-                        <p id="materialText" class="text-sm leading-8 text-[#85847c]">
-                            انتخاب متریال در مرگن بخشی از فرآیند طراحی است.
-                            بافت، رنگ، لمس و نحوه‌ی قرار گرفتن متریال
-                            در کنار فرم، شخصیت نهایی محصول را شکل می‌دهد.
+                        <p class="text-sm leading-8 text-[#929087]">
+                            در مرگن، طراحی فقط روی صفحه باقی نمی‌ماند.
+                            ایده به نقشه تبدیل می‌شود، نقشه وارد فرآیند ساخت می‌شود
+                            و در نهایت به یک شیء واقعی می‌رسد.
                         </p>
 
                     </div>
@@ -598,134 +822,380 @@
 
             </div>
 
+
+            <!-- PROCESS STEPS -->
+
+            <div class="process-timeline">
+
+                <!-- STEP 01 -->
+
+                <article class="process-step group">
+
+                    <div class="process-image">
+
+                        <img
+                            src="assets/process/digital-design.webp"
+                            alt="Digital furniture design"
+                            loading="lazy"
+                        >
+
+                        <span class="process-number">01</span>
+
+                        <span class="process-label">
+                            DIGITAL DESIGN
+                        </span>
+
+                    </div>
+
+                    <div class="process-content">
+
+                        <p class="text-[8px] tracking-[.35em] text-[#8d7950] mb-5">
+                            THE BEGINNING
+                        </p>
+
+                        <h3 class="serif text-2xl text-[#e8dfca] mb-5">
+                            طراحی دیجیتال
+                        </h3>
+
+                        <p class="text-sm leading-8 text-[#929087]">
+                            فرم، تناسبات و جزئیات محصول در فضای دیجیتال شکل می‌گیرند.
+                            هر تصمیم طراحی، بخشی از مسیر رسیدن به محصول نهایی است.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- STEP 02 -->
+
+                <article class="process-step group">
+
+                    <div class="process-image">
+
+                        <img
+                            src="assets/process/cnc-production.webp"
+                            alt="CNC furniture manufacturing"
+                            loading="lazy"
+                        >
+
+                        <span class="process-number">02</span>
+
+                        <span class="process-label">
+                            CNC PRECISION
+                        </span>
+
+                    </div>
+
+                    <div class="process-content">
+
+                        <p class="text-[8px] tracking-[.35em] text-[#8d7950] mb-5">
+                            THE TRANSFORMATION
+                        </p>
+
+                        <h3 class="serif text-2xl text-[#e8dfca] mb-5">
+                            مهندسی و ساخت
+                        </h3>
+
+                        <p class="text-sm leading-8 text-[#929087]">
+                            فایل‌های طراحی برای تولید آماده می‌شوند.
+                            مسیر ابزار، چیدمان قطعات و عملیات CNC
+                            ایده را به قطعات قابل ساخت تبدیل می‌کنند.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- STEP 03 -->
+
+                <article class="process-step group">
+
+                    <div class="process-image">
+
+                        <img
+                            src="assets/process/final-object.webp"
+                            alt="Finished MERGEN furniture"
+                            loading="lazy"
+                        >
+
+                        <span class="process-number">03</span>
+
+                        <span class="process-label">
+                            THE FINAL OBJECT
+                        </span>
+
+                    </div>
+
+                    <div class="process-content">
+
+                        <p class="text-[8px] tracking-[.35em] text-[#8d7950] mb-5">
+                            THE RESULT
+                        </p>
+
+                        <h3 class="serif text-2xl text-[#e8dfca] mb-5">
+                            محصول نهایی
+                        </h3>
+
+                        <p class="text-sm leading-8 text-[#929087]">
+                            قطعات آماده‌شده وارد مرحله مونتاژ و تکمیل می‌شوند.
+                            نتیجه، تبدیل یک طرح دیجیتال به بخشی واقعی از فضای زندگی است.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
         </section>
 
 
+        <!-- ============================================
+             MATERIAL / CRAFT
+        ============================================= -->
 
-        <!-- =================================================
-         RELATED PRODUCTS
-    ================================================== -->
+        <section class="px-6 md:px-10 lg:px-14 mt-40">
 
-        <section class="px-6 md:px-10 lg:px-14 mt-36 mb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
 
-            <div class="flex items-end justify-between
-                    border-b border-[#8d7950]/30 pb-6 mb-10">
+                <div class="lg:col-span-2">
 
-                <div>
+                    <span class="text-[10px] tracking-[.35em] text-[#c1a96f]">
+                        05
+                    </span>
 
-                    <p class="text-[9px] tracking-[.4em]
-                          text-[#c1a96f]">
-                        YOU MAY ALSO LIKE
+                </div>
+
+                <div class="lg:col-span-7">
+
+                    <p class="text-[9px] tracking-[.4em] text-[#8d7950] mb-6">
+                        MATERIAL / CRAFT
                     </p>
 
-                    <h2 class="serif mt-3 text-3xl md:text-4xl
-                           text-[#e8dfca]">
-                        از کالکشن مرگن
+                    <h2 class="serif text-4xl md:text-5xl leading-tight text-[#e8dfca]">
+                        شخصیت محصول،
+                        <span class="italic text-[#c1a96f]">در جزئیات آن است.</span>
                     </h2>
 
                 </div>
 
+                <div class="lg:col-span-3">
 
-                <a href="collection.html" class="hidden md:block
-                      text-[9px] tracking-[.25em]
-                      text-[#77756e]
-                      hover:text-[#c1a96f]
-                      transition">
-                    VIEW ALL →
+                    <p class="text-sm leading-8 text-[#929087]">
+                        انتخاب متریال، نوع پرداخت و کیفیت اجرای جزئیات
+                        در تجربه نهایی محصول نقش دارند.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+                <div class="story-image aspect-[5/4]">
+
+                    <img
+                        src="assets/products/material-detail.webp"
+                        alt="Furniture material detail"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="flex flex-col justify-center">
+
+                    <p class="text-[9px] tracking-[.35em] text-[#8d7950] mb-6">
+                        MATERIAL SELECTION
+                    </p>
+
+                    <h3 class="serif text-3xl md:text-4xl text-[#e8dfca]">
+                        متریال، بافت و پرداخت
+                    </h3>
+
+                    <p id="materialText"
+                       class="mt-7 text-sm leading-8 text-[#929087]">
+                        متریال و جزئیات ساخت هر محصول بر اساس طراحی و نیازهای آن انتخاب می‌شوند.
+                        برای اطلاع از گزینه‌های قابل سفارش، با مجموعه مرگن در ارتباط باشید.
+                    </p>
+
+                    <div class="section-rule mt-10"></div>
+
+                    <p class="mt-5 text-[8px] tracking-[.3em] text-[#77756e]">
+                        MATERIAL DEFINES CHARACTER
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================================
+             RELATED PRODUCTS
+        ============================================= -->
+
+        <section class="px-6 md:px-10 lg:px-14 mt-40">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+
+                <div>
+
+                    <p class="text-[9px] tracking-[.4em] text-[#8d7950] mb-6">
+                        DISCOVER MORE
+                    </p>
+
+                    <h2 class="serif text-4xl md:text-5xl text-[#e8dfca]">
+                        ادامه‌ی
+                        <span class="italic text-[#c1a96f]">کشف.</span>
+                    </h2>
+
+                </div>
+
+                <a href="collection.html"
+                   class="text-[9px] tracking-[.25em] text-[#c1a96f]
+                          border-b border-[#8d7950]/50 pb-3
+                          hover:text-[#e8dfca] transition">
+                    VIEW ALL COLLECTION
                 </a>
 
             </div>
 
 
-            <div id="relatedProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
-                    gap-5">
+            <div id="relatedProducts"
+                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
             </div>
 
         </section>
 
 
+        <!-- ============================================
+             FINAL CTA
+        ============================================= -->
 
-        <!-- =================================================
-         FOOTER
-    ================================================== -->
+        <section class="px-6 md:px-10 lg:px-14 mt-40">
 
-        <footer class="border-t border-[#8d7950]/30
-                   px-6 md:px-10 lg:px-14
-                   py-12">
+            <div class="relative overflow-hidden border border-[#8d7950]/30
+                        px-7 py-20 md:px-16 md:py-28 text-center">
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-
-                <div>
-
-                    <div class="serif text-2xl tracking-[.12em]">
-                        MERGEN
-                    </div>
-
-                    <p class="mt-3 text-[9px] tracking-[.25em]
-                          text-[#66655f]">
-                        FURNITURE / INTERIOR
-                    </p>
-
+                <div class="absolute inset-0 pointer-events-none
+                            bg-gradient-to-br from-[#17251f]/70
+                            via-transparent to-transparent">
                 </div>
 
+                <div class="relative z-10">
 
-                <div>
-
-                    <p class="text-[9px] tracking-[.3em]
-                          text-[#c1a96f] mb-4">
-                        NAVIGATION
+                    <p class="text-[9px] tracking-[.45em] text-[#8d7950] mb-8">
+                        YOUR SPACE / YOUR STORY
                     </p>
 
-                    <div class="flex flex-col gap-3
-                            text-[10px] text-[#77756e]">
+                    <h2 class="serif text-4xl md:text-6xl leading-tight text-[#e8dfca]">
+                        یک ایده را
+                        <span class="italic text-[#c1a96f]">واقعی کنیم.</span>
+                    </h2>
 
-                        <a href="collection.html" class="hover:text-[#e8dfca] transition">
-                            Collections
-                        </a>
-
-                        <a href="collection.html" class="hover:text-[#e8dfca] transition">
-                            Furniture
-                        </a>
-
-                        <a href="collection.html" class="hover:text-[#e8dfca] transition">
-                            Interior
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="md:text-left">
-
-                    <p class="text-[9px] tracking-[.3em]
-                          text-[#c1a96f] mb-4">
-                        MERGEN
+                    <p class="max-w-lg mx-auto mt-7 text-sm leading-8 text-[#929087]">
+                        برای بررسی جزئیات محصول، انتخاب متریال یا ثبت درخواست ساخت،
+                        با مرگن در ارتباط باشید.
                     </p>
 
-                    <p class="text-[10px] leading-6 text-[#66655f]">
-                        Designed for living.
-                        <br>
-                        Made with intention.
-                    </p>
+                    <a
+                        href="#"
+                        id="whatsappButtonBottom"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="luxury-button inline-flex items-center justify-center
+                               mt-10 px-12 h-14 text-[9px] tracking-[.3em]
+                               text-[#c1a96f]">
+
+                        <span class="relative z-10">
+                            START A CONVERSATION
+                        </span>
+
+                    </a>
 
                 </div>
 
             </div>
 
+        </section>
 
-            <div class="mt-12 pt-6
-                    border-t border-[#8d7950]/20
-                    flex flex-col md:flex-row
-                    gap-3 justify-between">
 
-                <span class="text-[8px] tracking-[.2em] text-[#55544f]">
-                    © MERGEN 2026
-                </span>
+        <!-- ============================================
+             FOOTER
+        ============================================= -->
 
-                <span class="text-[8px] tracking-[.2em] text-[#55544f]">
-                    FURNITURE · INTERIOR · DESIGN
-                </span>
+        <footer class="px-6 md:px-10 lg:px-14 mt-32">
+
+            <div class="border-t border-[#8d7950]/30 pt-10">
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+                    <div>
+
+                        <a href="index.html"
+                           class="serif text-3xl tracking-[.15em] text-[#e8dfca]">
+                            MERGEN
+                        </a>
+
+                        <p class="mt-5 text-[9px] tracking-[.3em] text-[#8d7950]">
+                            DESIGN BEYOND FURNITURE
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <p class="text-[9px] tracking-[.3em] text-[#77756e] mb-5">
+                            EXPLORE
+                        </p>
+
+                        <div class="flex flex-col gap-4 text-xs text-[#aaa79e]">
+
+                            <a href="index.html" class="hover:text-[#c1a96f] transition">
+                                Home
+                            </a>
+
+                            <a href="collection.html" class="hover:text-[#c1a96f] transition">
+                                Collection
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <p class="text-[9px] tracking-[.3em] text-[#77756e] mb-5">
+                            CONTACT
+                        </p>
+
+                        <p class="text-xs leading-7 text-[#aaa79e]">
+                            برای ارتباط و دریافت اطلاعات بیشتر،
+                            از طریق واتساپ با مرگن در تماس باشید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-16 pt-6 pb-8 border-t border-[#8d7950]/20
+                            flex flex-col sm:flex-row justify-between gap-4">
+
+                    <p class="text-[8px] tracking-[.2em] text-[#686760]">
+                        © MERGEN — ALL RIGHTS RESERVED
+                    </p>
+
+                    <p class="text-[8px] tracking-[.2em] text-[#686760]">
+                        FROM CODE TO CRAFT
+                    </p>
+
+                </div>
 
             </div>
 
@@ -734,15 +1204,11 @@
     </main>
 
 
+    <!-- ================================================
+         JAVASCRIPT
+    ================================================= -->
 
-    <!-- =====================================================
-     PRODUCT DATA
-====================================================== -->
+    <script src="./js/main.js"></script>
 
-    <!-- =====================================================
-     PRODUCT PAGE LOGIC
-====================================================== -->
-
-   </body>
-
+</body>
 </html>
