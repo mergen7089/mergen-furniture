@@ -5,16 +5,22 @@
   "main": "index.js",
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify"
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify",
+    "build:luxe": "esbuild src/luxe/index.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/luxe.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
     "@tailwindcss/cli": "^4.3.3",
     "owl.carousel2": "^2.2.2",
     "tailwindcss": "^4.3.3",
+    "three": "^0.170.0",
     "vazirmatn": "^33.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
   }
 }

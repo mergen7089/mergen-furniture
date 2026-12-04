@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>محصول | مرگن</title>
+  <meta name="description" content="هر قطعه‌ی مرگن با یک نقشه آغاز می‌شود. ببینید چطور ساخته می‌شود.">
+  <link href="./css/style.css" rel="stylesheet">
+  <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
+</head>
+<body class="bg-[#050a08] font-[Vazirmatn] text-[#f1ece0] antialiased">
+
+  <header class="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-10">
+    <a href="index.html" class="font-[Cormorant_Garamond] text-2xl font-semibold tracking-[.32em] text-[#e8c987]">MERGEN</a>
+    <nav class="flex items-center gap-2 text-sm text-white/80">
+      <a href="collection.html" class="rounded-full px-4 py-2 transition hover:bg-white/10">کالکشن</a>
+      <a href="cart.html" class="relative rounded-full border border-white/15 px-4 py-2 transition hover:border-[#e8c987]">
+        سبد خرید
+        <span data-cart-badge hidden class="absolute -top-1.5 -end-1.5 grid size-5 place-items-center rounded-full bg-[#e8c987] text-[11px] font-bold text-[#16100a]"></span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="film" class="relative">
+    <!-- صحنه‌ی ثابت: سه‌بعدی پشت متن‌ها می‌ماند و با اسکرول عوض می‌شود -->
+    <div id="pin" class="top-0 h-svh w-full overflow-hidden [position:sticky]">
+      <div id="sky" class="absolute inset-0 bg-[#0b1a1f] transition-colors duration-500"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(rgba(232,201,135,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(232,201,135,.07)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(70%_60%_at_35%_55%,#000,transparent)]"></div>
+      <img id="fb" alt="" class="absolute inset-0 hidden size-full object-contain p-10 opacity-90">
+      <canvas id="pvCanvas" class="absolute inset-0 size-full touch-pan-y cursor-grab active:cursor-grabbing" aria-label="نمای سه‌بعدی محصول؛ برای چرخاندن بکشید"></canvas>
+      <div id="pvDims" class="pointer-events-none absolute inset-0"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050a08] to-transparent"></div>
+
+      <!-- ریل فصل‌ها -->
+      <nav aria-label="فصل‌ها" class="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-5">
+        <button data-go="0" type="button" aria-label="نقشه" class="group flex items-center gap-2 text-[11px] text-white/40 aria-[current=true]:text-[#e8c987]"><span class="hidden group-hover:inline md:inline">نقشه</span><i class="size-2 rounded-full bg-current"></i></button>
+        <button data-go="1" type="button" aria-label="ساخت" class="group flex items-center gap-2 text-[11px] text-white/40 aria-[current=true]:text-[#e8c987]"><span class="hidden group-hover:inline md:inline">ساخت</span><i class="size-2 rounded-full bg-current"></i></button>
+        <button data-go="2" type="button" aria-label="کالبدشکافی" class="group flex items-center gap-2 text-[11px] text-white/40 aria-[current=true]:text-[#e8c987]"><span class="hidden group-hover:inline md:inline">کالبدشکافی</span><i class="size-2 rounded-full bg-current"></i></button>
+        <button data-go="3" type="button" aria-label="متریال" class="group flex items-center gap-2 text-[11px] text-white/40 aria-[current=true]:text-[#e8c987]"><span class="hidden group-hover:inline md:inline">متریال</span><i class="size-2 rounded-full bg-current"></i></button>
+        <button data-go="4" type="button" aria-label="نور" class="group flex items-center gap-2 text-[11px] text-white/40 aria-[current=true]:text-[#e8c987]"><span class="hidden group-hover:inline md:inline">نور</span><i class="size-2 rounded-full bg-current"></i></button>
+        <button data-go="5" type="button" aria-label="سفارش" class="group flex items-center gap-2 text-[11px] text-white/40 aria-[current=true]:text-[#e8c987]"><span class="hidden group-hover:inline md:inline">سفارش</span><i class="size-2 rounded-full bg-current"></i></button>
+      </nav>
+    </div>
+
+    <!-- فصل‌ها: روی صحنه‌ی ثابت می‌لغزند -->
+    <div class="pointer-events-none relative z-10 -mt-[100svh]">
+
+      <section class="flex h-svh items-end px-5 pb-10 md:items-center md:px-[7vw] md:pb-0">
+        <div data-panel class="pointer-events-auto w-full max-w-lg">
+          <p class="mb-4 text-xs tracking-[.25em] text-[#e8c987]">۰۱ · نقشه · <span id="pCat"></span></p>
+          <h1 id="pName" class="text-4xl font-light leading-tight md:text-7xl"></h1>
+          <p id="pEn" class="mt-2 font-[Cormorant_Garamond] text-2xl italic text-white/60 md:text-3xl"></p>
+          <p id="pLine" class="mt-6 text-lg text-white/80"></p>
+          <p class="mt-10 flex items-center gap-3 text-sm text-white/50"><i class="inline-block h-10 w-px animate-pulse bg-[#e8c987]"></i>اسکرول کنید تا ساخته شود</p>
+        </div>
+      </section>
+
+      <section class="flex h-svh items-end px-5 pb-10 md:items-center md:px-[7vw] md:pb-0">
+        <div data-panel class="pointer-events-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#050a08]/70 p-6 backdrop-blur-md">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#e8c987]">۰۲ · ساخت</p>
+          <h2 class="text-3xl font-light md:text-4xl">از کف بالا می‌آید.</h2>
+          <p id="pDesc" class="mt-4 text-sm leading-8 text-white/75"></p>
+          <div id="pDims" class="mt-6 grid grid-cols-3 gap-2"></div>
+        </div>
+      </section>
+
+      <section class="flex h-svh items-end px-5 pb-10 md:items-center md:px-[7vw] md:pb-0">
+        <div data-panel class="pointer-events-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#050a08]/70 p-6 backdrop-blur-md">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#e8c987]">۰۳ · کالبدشکافی</p>
+          <h2 class="text-3xl font-light md:text-4xl">زیر پوستش را ببینید.</h2>
+          <ul id="pMats" class="mt-5 space-y-3 text-sm leading-7 text-white/80"></ul>
+        </div>
+      </section>
+
+      <section class="flex h-svh items-end px-5 pb-10 md:items-center md:px-[7vw] md:pb-0">
+        <div data-panel class="pointer-events-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#050a08]/70 p-6 backdrop-blur-md">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#e8c987]">۰۴ · متریال</p>
+          <h2 class="text-3xl font-light md:text-4xl">جنس و رنگ را شما انتخاب می‌کنید.</h2>
+          <div id="finishes" role="radiogroup" aria-label="رنگ و متریال" class="mt-6 flex flex-wrap gap-4"></div>
+          <p class="mt-4 text-sm text-white/60">انتخاب شما: <b id="finName" class="font-medium text-[#e8c987]" aria-live="polite"></b></p>
+        </div>
+      </section>
+
+      <section class="flex h-svh items-end px-5 pb-10 md:items-center md:px-[7vw] md:pb-0">
+        <div data-panel class="pointer-events-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#050a08]/70 p-6 backdrop-blur-md">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#e8c987]">۰۵ · نور</p>
+          <h2 class="text-3xl font-light md:text-4xl">در ساعت‌های مختلف روز.</h2>
+          <label for="time" class="mt-6 flex items-center justify-between text-sm text-white/70">زمان روز <b id="timeName" class="text-[#e8c987]" aria-live="polite"></b></label>
+          <input id="time" type="range" min="0" max="100" value="55" class="mt-3 w-full accent-[#e8c987]">
+        </div>
+      </section>
+
+      <section class="flex h-svh items-end px-5 pb-10 md:items-center md:px-[7vw] md:pb-0">
+        <div data-panel class="pointer-events-auto w-full max-w-md rounded-3xl border border-[#e8c987]/30 bg-[#050a08]/80 p-6 backdrop-blur-md">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#e8c987]">۰۶ · سفارش</p>
+          <h2 class="text-3xl font-light md:text-4xl">برای شما ساخته می‌شود.</h2>
+          <p id="pPrice" class="mt-5 text-2xl text-[#e8c987]"></p>
+          <button id="add" type="button" class="mt-6 w-full rounded-full bg-[#e8c987] px-6 py-4 font-semibold text-[#16100a] transition hover:bg-[#f3dca4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]"><span>افزودن به سبد</span></button>
+          <a id="wa" target="_blank" rel="noopener" class="mt-3 block rounded-full border border-white/20 px-6 py-4 text-center text-sm transition hover:border-[#e8c987]">مشاوره و سفارش سفارشی · <span id="phone"></span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="mx-auto max-w-6xl px-5 py-24">
+    <h2 class="mb-8 text-2xl font-light text-white/80">نمونه‌های اجراشده در کارگاه</h2>
+    <div id="photos" class="grid gap-4 md:grid-cols-3"></div>
+    <h2 class="mb-6 mt-20 text-2xl font-light text-white/80">قطعه‌های دیگر</h2>
+    <div id="more" class="flex flex-wrap gap-3"></div>
+  </section>
+
+  <script src="./js/luxe.js"></script>
+</body>
+</html>
