@@ -6,6 +6,7 @@
   <title>محصول | مرگن</title>
   <meta name="description" content="هر قطعه‌ی مرگن با یک نقشه آغاز می‌شود. ببینید چطور ساخته می‌شود.">
   <link href="./css/luxe.css" rel="stylesheet">
+  <link href="./css/wishlist-sync.css" rel="stylesheet">
   <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
   <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
   <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
@@ -124,6 +125,7 @@
           <h1 id="pName" class="text-4xl font-light leading-tight md:text-7xl"></h1>
           <p id="pEn" class="mt-2 font-[Cormorant_Garamond] text-2xl italic text-white/60 md:text-3xl"></p>
           <p id="pLine" class="mt-6 text-lg text-white/80"></p>
+          <button type="button" data-wishlist-toggle aria-pressed="false" class="mt-5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.4 5.4 0 0 0-7.6 0L12 6l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.4 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-wishlist-label>افزودن به علاقه‌مندی‌ها</span></button>
           <p class="mt-10 flex items-center gap-3 text-sm text-white/50"><i class="inline-block h-10 w-px animate-pulse bg-[#e8c987]"></i>اسکرول کنید تا ساخته شود</p>
         </div>
       </section>
@@ -401,5 +403,6 @@
 <!--/chrome:footer-->
 
   <script src="./js/luxe.js"></script>
+  <script src="./js/wishlist-sync.js" defer></script>
 </body>
 </html>
