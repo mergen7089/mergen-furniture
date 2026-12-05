@@ -1,5 +1,5 @@
 import { PRODUCTS, CATEGORIES } from './data.js';
-import { $, $, ls, sv, FAV_KEY, CART_KEY, favs, toggleFav, addToCart, updateBadge, toast } from './shared.js';
+import { $, $$, ls, sv, FAV_KEY, CART_KEY, favs, toggleFav, addToCart, updateBadge, toast } from './shared.js';
 import { initSiteChrome } from './chrome.js';
 
 const T = {
