@@ -191,3 +191,9 @@ export const catFa = (id) => (CATEGORIES.find((c) => c.id === id) || {}).fa || '
 export const FEATURED = ['mahan-console', 'diba-sofa', 'aria-bed', 'sina-dining', 'avora-coffee'];
 export const PHONE = '989119725419';
 export const PHONE_DISPLAY = '۰۹۱۱ ۹۷۲ ۵۴۱۹';
+
+/* کالکشن‌ها — تقسیم قطعه‌ها نمونه است؛ فقط id قطعه‌ها را جابه‌جا کنید. wall/floor/rug رنگ خانه‌ی سه‌بعدی‌اند. */
+export const COLLECTIONS = [
+  { id: 'mehrana', fa: 'مهرانا', en: 'Mehrana', pieces: ['diba-sofa', 'avora-coffee', 'mahan-tv', 'sina-dining', 'aria-bed'], wall: '#8d7b62', floor: '#6b4a33', rug: '#2f3b36' },
+  { id: 'maysa', fa: 'مایسا', en: 'Maysa', pieces: ['lucia-armchair', 'parnian-side', 'mahan-console', 'anil-dining', 'nila-bed'], wall: '#4f6a5d', floor: '#8a7358', rug: '#d8cdb5' },
+];

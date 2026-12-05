@@ -4,7 +4,8 @@
    از کف ساخته می‌شود؛ هرچه دور شود دوباره به نقشه برمی‌گردد.
    ============================================================================ */
 import * as THREE from 'three';
-import { PRODUCTS, CATEGORIES, catFa } from './data.js';
+import { COLLECTIONS, byId, catFa } from './data.js';
+import { initRoom } from './room.js';
 import { buildModel } from './models.js';
 import { Stage, hasWebGL } from './stage.js';
 import { $, $$, fa, money, updateBadge } from './shared.js';
@@ -55,19 +56,33 @@ function makePiece(p, i, N) {
 export function initCollection() {
   document.documentElement.classList.add('dark');
   updateBadge();
-  const list = PRODUCTS;
-  const N = list.length;
-  const step = (Math.PI * 2) / N;
+  let col, list, N, step, pieces = [], stage = null, room = null;
   const q = new URLSearchParams(location.search).get('id');
-  let target = Math.max(0, list.findIndex((p) => p.id === q));
-  let pos = target, shown = -1;
+  const qc = COLLECTIONS.find((c) => c.pieces.includes(q)) || COLLECTIONS[0];
+  let target = 0, pos = 0, shown = -1;
+  const mod = (n, m) => ((n % m) + m) % m;
 
-  /* واسط */
-  const heart = (k) => k;
-  const cats = CATEGORIES.filter((c) => c.id !== 'all' && list.some((p) => p.cat === c.id));
-  $('#cats').innerHTML = cats.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="false" class="rounded-full border border-white/15 px-4 py-1.5 text-xs text-white/70 transition hover:border-[#e8c987] hover:text-[#e8c987] aria-pressed:border-[#e8c987] aria-pressed:bg-[#e8c987] aria-pressed:text-[#16100a]">${c.fa}</button>`).join('');
-  $('#dots').innerHTML = list.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p.name}" class="group grid h-8 w-5 place-items-center"><i class="block h-1 w-5 rounded-full bg-white/25 transition-all group-aria-[current=true]:w-9 group-aria-[current=true]:bg-[#e8c987]"></i></button>`).join('');
-  $('#count').textContent = `${fa(N)} قطعه`;
+  function load(id) {
+    col = COLLECTIONS.find((c) => c.id === id);
+    list = col.pieces.map(byId); N = list.length; step = (Math.PI * 2) / N;
+    target = pos = 0; shown = -1;
+    const cats = [...new Set(list.map((p) => p.cat))];
+    $('#cols').innerHTML = COLLECTIONS.map((c) => `<button type="button" data-col="${c.id}" aria-pressed="${c.id === id}" class="rounded-full border border-white/15 px-5 py-2 text-sm text-white/70 transition hover:border-[#e8c987] aria-pressed:border-[#e8c987] aria-pressed:bg-[#e8c987] aria-pressed:font-semibold aria-pressed:text-[#16100a]">${c.fa}</button>`).join('');
+    $('#colName').textContent = `کالکشن ${col.fa}`;
+    $('#colEn').textContent = col.en;
+    $('#colLine').textContent = cats.map(catFa).join(' · ');
+    $('#cats').innerHTML = cats.map((c) => `<button type="button" data-cat="${c}" aria-pressed="false" class="rounded-full border border-white/15 px-4 py-1.5 text-xs text-white/70 transition hover:border-[#e8c987] hover:text-[#e8c987] aria-pressed:border-[#e8c987] aria-pressed:bg-[#e8c987] aria-pressed:text-[#16100a]">${catFa(c)}</button>`).join('');
+    $('#dots').innerHTML = list.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p.name}" class="group grid h-8 w-6 place-items-center"><i class="block h-1 w-5 rounded-full bg-white/25 transition-all group-aria-[current=true]:w-9 group-aria-[current=true]:bg-[#e8c987]"></i></button>`).join('');
+    $('#count').textContent = `${fa(N)} قطعه`;
+    const other = COLLECTIONS.find((c) => c.id !== id);
+    $('#nextCol').dataset.col = other.id;
+    $('#nextName').textContent = other.fa; $('#nextEn').textContent = other.en;
+    $('#roomName').textContent = `خانه‌ی ${col.fa}`;
+    $('#rchips').innerHTML = list.map((p, i) => `<button type="button" data-r="${i}" aria-pressed="false" class="rounded-full border border-white/15 bg-black/30 px-4 py-1.5 text-xs text-white/80 backdrop-blur transition hover:border-[#e8c987] aria-pressed:border-[#e8c987] aria-pressed:bg-[#e8c987] aria-pressed:text-[#16100a]">${p.name}</button>`).join('');
+    if (stage) { pieces.forEach((pc) => stage.pivot.remove(pc.holder)); pieces = list.map((p, i) => makePiece(p, i, N)); pieces.forEach((pc) => stage.pivot.add(pc.holder)); } // shortcut: مدل‌های قبلی dispose نمی‌شوند؛ برای ده قطعه مهم نیست
+    if (room) room.set(col);
+    select(0);
+  }
 
   const photo = $('#photo');
   function select(i) {
@@ -110,15 +125,24 @@ export function initCollection() {
     const i = list.findIndex((p) => p.cat === b.dataset.cat);
     $(`#dots [data-i="${i}"]`).click();
   });
+  $('#cols').addEventListener('click', (e) => { const b = e.target.closest('[data-col]'); if (b && b.dataset.col !== col.id) load(b.dataset.col); });
+  $('#nextCol').addEventListener('click', (e) => { load(e.currentTarget.dataset.col); scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#toRoom').addEventListener('click', () => $('#room').scrollIntoView({ behavior: 'smooth' }));
+  $('#rchips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-r]'); if (!b || !room) return;
+    const f = room.focus(Number(b.dataset.r));
+    $$('#rchips button').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.r) === f)));
+  });
   addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') go(1);
     if (e.key === 'ArrowRight') go(-1);
     if (e.key === 'Enter' && document.activeElement === document.body) location.href = $('#go').href;
   });
   let snapT;
-  addEventListener('wheel', (e) => {
+  $('#wheel').addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // اسکرول عمودی = رفتن به صفحه‌ی پایین
     e.preventDefault();
-    target += (e.deltaY + e.deltaX) * 0.006;
+    target += e.deltaX * 0.006;
     clearTimeout(snapT);
     snapT = setTimeout(() => { target = Math.round(target); }, 140);
   }, { passive: false });
@@ -139,14 +163,14 @@ export function initCollection() {
   cv.addEventListener('pointerup', end);
   cv.addEventListener('pointercancel', () => { drag = null; target = Math.round(target); });
 
-  select(mod(Math.round(target), N));
-  if (!hasWebGL()) { cv.hidden = true; $('#hint').textContent = 'برای دیدن مدل سه‌بعدی به مرورگر دارای WebGL نیاز است.'; addEventListener('click', () => {}); return; }
+  if (!hasWebGL()) { cv.hidden = true; $('#hint').textContent = 'برای دیدن مدل سه‌بعدی به مرورگر دارای WebGL نیاز است.'; load(qc.id); return; }
 
   /* صحنه */
-  const stage = new Stage(cv, { particles: true, autoRotate: 0 });
+  stage = new Stage(cv, { particles: true, autoRotate: 0 });
   stage.pivot.position.z = -R; // قطعه‌ی جلو دقیقاً روی مبدأ می‌ماند تا سایه‌ها درست بیفتند
-  const pieces = list.map((p, i) => makePiece(p, i, N));
-  pieces.forEach((pc) => stage.pivot.add(pc.holder));
+  room = initRoom($('#rv'));
+  load(qc.id);
+  { const k = list.findIndex((p) => p.id === q); if (k > 0) target = pos = k; }
 
   let last = performance.now();
   stage.onFrame = (s) => {

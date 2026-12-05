@@ -1181,6 +1181,9 @@
   .min-h-\[560px\] {
     min-height: 560px;
   }
+  .min-h-\[640px\] {
+    min-height: 640px;
+  }
   .min-h-\[650px\] {
     min-height: 650px;
   }
@@ -1621,9 +1624,6 @@
   .touch-pan-y {
     --tw-pan-y: pan-y;
     touch-action: var(--tw-pan-x,) var(--tw-pan-y,) var(--tw-pinch-zoom,);
-  }
-  .touch-none {
-    touch-action: none;
   }
   .resize {
     resize: both;
@@ -2081,6 +2081,9 @@
   }
   .border-\[\#e8c987\]\/30 {
     border-color: color-mix(in oklab, #e8c987 30%, transparent);
+  }
+  .border-\[\#e8c987\]\/40 {
+    border-color: color-mix(in oklab, #e8c987 40%, transparent);
   }
   .border-\[\#ffffff10\] {
     border-color: #ffffff10;
@@ -2716,11 +2719,18 @@
   .bg-\[radial-gradient\(70\%_60\%_at_50\%_58\%\,\#1d3a30_0\%\,\#0b1a1f_55\%\,\#050a08_100\%\)\] {
     background-image: radial-gradient(70% 60% at 50% 58%,#1d3a30 0%,#0b1a1f 55%,#050a08 100%);
   }
+  .bg-\[radial-gradient\(80\%_70\%_at_50\%_55\%\,\#14261f_0\%\,\#0a1210_60\%\,\#050a08_100\%\)\] {
+    background-image: radial-gradient(80% 70% at 50% 55%,#14261f 0%,#0a1210 60%,#050a08 100%);
+  }
   .bg-none {
     background-image: none;
   }
   .from-\[\#050a08\] {
     --tw-gradient-from: #050a08;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-\[\#050a08\]\/85 {
+    --tw-gradient-from: color-mix(in oklab, #050a08 85%, transparent);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .from-\[\#79D6AA\]\/80 {
@@ -2784,6 +2794,11 @@
       --tw-gradient-from: color-mix(in oklab, var(--color-emerald-400) 70%, transparent);
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-\[\#050a08\]\/70 {
+    --tw-gradient-via: color-mix(in oklab, #050a08 70%, transparent);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
   .via-\[\#050a08\]\/80 {
     --tw-gradient-via: color-mix(in oklab, #050a08 80%, transparent);
@@ -4416,6 +4431,11 @@
   .filter {
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
+  .backdrop-blur {
+    --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
   .backdrop-blur-2xl {
     --tw-backdrop-blur: blur(var(--blur-2xl));
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
@@ -5229,6 +5249,10 @@
   .aria-pressed\:bg-\[\#e8c987\][aria-pressed="true"] {
     background-color: #e8c987;
   }
+  .aria-pressed\:font-semibold[aria-pressed="true"] {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
   .aria-pressed\:text-\[\#16100a\][aria-pressed="true"] {
     color: #16100a;
   }
@@ -5419,6 +5443,9 @@
     }
     .md\:justify-between {
       justify-content: space-between;
+    }
+    .md\:justify-start {
+      justify-content: flex-start;
     }
     .md\:gap-5 {
       gap: calc(var(--spacing) * 5);
