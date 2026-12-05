@@ -1,5 +1,5 @@
 import { PRODUCTS, CATEGORIES } from './data.js';
-import { $, $$, fa, money, ls, sv, FAV_KEY, CART_KEY, favs, toggleFav, addToCart, updateBadge, toast } from './shared.js';
+import { $, $, ls, sv, FAV_KEY, CART_KEY, favs, toggleFav, addToCart, updateBadge, toast } from './shared.js';
 import { initSiteChrome } from './chrome.js';
 
 const T = {
@@ -92,7 +92,7 @@ function render() {
   $('#wlRing').classList.toggle('over',ratio>1);
   $('#wlBudgetMessage').textContent=!all.length?t.empty:(ratio>1?price(total-cap)+' '+t.over:price(cap-total)+' '+t.remaining);
   const cats=[...new Set(all.map((p)=>p.cat))];
-  $('#wlFilters').innerHTML='<button data-filter="all" class="'+(filter==='all'?'active':'')+'">'+t.all+' <small>'+fa(all.length)+'</small></button>'+
+  $('#wlFilters').innerHTML='<button data-filter="all" class="'+(filter==='all'?'active':'')+'">'+t.all+' <small>'+num(all.length)+'</small></button>'+
     cats.map((c)=>'<button data-filter="'+c+'" class="'+(filter===c?'active':'')+'">'+catName(c)+' <small>'+num(all.filter((p)=>p.cat===c).length)+'</small></button>').join('');
   $('#wlEmpty').hidden=all.length>0; $('#wlGrid').hidden=all.length===0;
   $('#wlFilters').hidden=all.length===0; $('#wlSortWrap').hidden=all.length===0;
