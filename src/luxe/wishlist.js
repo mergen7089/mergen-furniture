@@ -4,7 +4,7 @@ import { initSiteChrome } from './chrome.js';
 
 const T = {
   fa: {
-    title:'علاقه‌مندی‌های من', home:'خانه', collection:'کالکشن', customOrder:'سفارش سفارشی', summaryEyebrow:'YOUR ROOM / BUDGET', eyebrow:'MY SPACE / WISHLIST',
+    title:'علاقه‌مندی‌های من', home:'خانه', collection:'کالکشن', customOrder:'سفارش سفارشی', summaryEyebrow:'بودجه‌ی فضای شما', eyebrow:'MY SPACE / WISHLIST',
     lead:'قطعه‌هایی که', accent:'انتخاب کرده‌اید.', intro:'انتخاب‌هایتان را کنار هم ببینید، بودجه را بسنجید و هر زمان آماده بودید به سبد خرید اضافه کنید.',
     all:'همه', sort:'مرتب‌سازی', newest:'آخرین انتخاب', low:'قیمت: کم به زیاد', high:'قیمت: زیاد به کم',
     emptyTitle:'هنوز محصولی انتخاب نکرده‌اید', emptyText:'در کالکشن یا صفحه‌ی هر محصول، قلب را بزنید تا انتخابتان اینجا ذخیره شود.',
@@ -30,13 +30,13 @@ const T = {
     contact:'Contact MERGEN', rights:'All rights reserved by MERGEN.', lang:'FA', million:'Million toman'
   }
 };
+let lang = ls('mergen-lang', 'fa') === 'en' ? 'en' : 'fa';
 const num = (n) => Number(n).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US');
 const price = (n) => num(n) + (lang === 'fa' ? ' تومان' : ' Toman');
 const catName = (id) => {
   const c = CATEGORIES.find((x) => x.id === id);
   return c ? (lang === 'fa' ? c.fa : c.en) : id;
 };
-let lang = ls('mergen-lang', 'fa') === 'en' ? 'en' : 'fa';
 let filter = 'all', sort = 'new';
 let budget = Math.max(1, Number(ls('mergen-budget', 150)) || 150);
 let finishChoice = {};
