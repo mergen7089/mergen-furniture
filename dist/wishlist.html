@@ -49,11 +49,11 @@
       <aside class="wl-summary" aria-label="Wishlist budget summary">
         <p class="wl-summary-kicker">YOUR ROOM / BUDGET</p>
         <div class="wl-ring"><svg viewBox="0 0 120 120" role="img" aria-label="Budget usage"><circle cx="60" cy="60" r="52"></circle><circle id="wlRing" cx="60" cy="60" r="52"></circle></svg>
-          <div class="wl-ring-label"><strong id="wlPercent">۰٪</strong><span>از بودجه</span></div></div>
+          <div class="wl-ring-label"><strong id="wlPercent">۰٪</strong><span data-budget-usage>از بودجه</span></div></div>
         <p id="wlBudgetMessage" class="wl-budget-message"></p>
         <div class="wl-stats"><div class="wl-stat"><span data-i18n="total">ارزش انتخاب‌ها</span><strong id="wlTotal">—</strong></div>
           <div class="wl-stat"><span data-i18n="count">تعداد محصولات</span><strong id="wlCount">۰</strong></div><div class="wl-stat"><span data-i18n="inCart">تعداد در سبد</span><strong id="wlInCart">۰</strong></div></div>
-        <label class="wl-budget-label"><span data-i18n="budget">بودجه‌ی شما</span><input id="wlBudget" type="number" min="1" step="5" inputmode="numeric"></label>
+        <label class="wl-budget-label"><span data-i18n="budget">بودجه‌ی شما</span><span data-budget-unit>میلیون تومان</span><input id="wlBudget" type="number" min="1" step="5" inputmode="numeric"></label>
         <div class="wl-summary-actions"><button id="wlAddAll" class="wl-primary" type="button" data-i18n="addAll">افزودن همه به سبد</button>
           <div class="wl-secondary-row"><button id="wlCopy" class="wl-secondary" type="button" data-i18n="copy">کپی فهرست</button><button id="wlClear" class="wl-secondary" type="button" data-i18n="clear">پاک کردن فهرست</button></div>
         </div>
@@ -64,6 +64,6 @@
     <p data-i18n="footerText">برای انتخاب متریال، ابعاد و جزئیات ساخت با مرگن در ارتباط باشید.</p></div><a href="index.html#contact" data-i18n="contact">تماس با مرگن</a></div>
     <div class="wl-footer-bottom"><span>© MERGEN FURNITURE</span><span data-i18n="rights">تمام حقوق برای مرگن محفوظ است.</span></div></div></footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="../src/luxe/wishlist.js"></script>
+  <script type="module" src="./js/wishlist.js"></script>
 </body>
 </html>
