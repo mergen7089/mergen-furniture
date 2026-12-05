@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کالکشن | مرگن</title>
+  <meta name="description" content="همه‌ی قطعه‌های مرگن روی یک چرخ؛ هر قطعه از نقشه ساخته می‌شود.">
+  <link href="./css/style.css" rel="stylesheet">
+  <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
+</head>
+<body data-luxe="collection" class="h-svh overflow-hidden bg-[#050a08] font-[Vazirmatn] text-[#f1ece0] antialiased">
+
+  <div class="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_58%,#1d3a30_0%,#0b1a1f_55%,#050a08_100%)]"></div>
+  <div class="absolute inset-0 bg-[linear-gradient(rgba(232,201,135,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(232,201,135,.06)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(65%_55%_at_50%_60%,#000,transparent)]"></div>
+  <canvas id="cv" class="absolute inset-0 size-full touch-none cursor-grab active:cursor-grabbing" aria-label="چرخ قطعه‌ها؛ برای چرخاندن بکشید یا اسکرول کنید. با یک کلیک وارد صفحه‌ی محصول می‌شوید."></canvas>
+
+  <header class="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 md:px-10">
+    <a href="index.html" class="font-[Cormorant_Garamond] text-2xl font-semibold tracking-[.32em] text-[#e8c987]">MERGEN</a>
+    <nav class="flex items-center gap-2 text-sm text-white/80">
+      <a href="index.html" class="rounded-full px-4 py-2 transition hover:bg-white/10">خانه</a>
+      <a href="cart.html" class="relative rounded-full border border-white/15 px-4 py-2 transition hover:border-[#e8c987]">
+        سبد خرید
+        <span data-cart-badge hidden class="absolute -top-1.5 -end-1.5 grid size-5 place-items-center rounded-full bg-[#e8c987] text-[11px] font-bold text-[#16100a]"></span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- تیتر -->
+  <div class="pointer-events-none absolute inset-x-0 top-20 z-20 px-5 md:top-24 md:px-10">
+    <p class="text-xs tracking-[.3em] text-[#e8c987]">THE COLLECTION · <span id="count"></span></p>
+    <h1 class="mt-2 max-w-xl text-3xl font-light leading-snug md:text-5xl">هر قطعه، یک نقشه بود.</h1>
+    <div id="cats" class="pointer-events-auto mt-5 flex max-w-xl flex-wrap gap-2"></div>
+  </div>
+
+  <!-- عکس واقعی کارگاه -->
+  <figure class="pointer-events-none absolute end-5 top-40 z-20 hidden w-44 rotate-3 rounded-2xl border border-white/15 bg-[#0b1511] p-2 shadow-2xl md:end-10 md:top-44 md:block lg:w-56">
+    <div class="aspect-[4/3] overflow-hidden rounded-xl"><img id="photo" alt="" class="h-full w-full object-cover"></div>
+    <figcaption class="mt-2 text-center text-[11px] text-white/50">نمونه‌ی اجراشده در کارگاه</figcaption>
+  </figure>
+
+  <!-- اطلاعات قطعه‌ی جلو -->
+  <section class="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#050a08] via-[#050a08]/80 to-transparent px-5 pb-6 pt-24 md:px-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:items-end md:justify-between md:text-start">
+      <div>
+        <p class="text-xs tracking-[.25em] text-[#e8c987]"><span id="num"></span> · <span id="meta"></span></p>
+        <h2 id="name" class="mt-2 text-4xl font-light md:text-6xl" aria-live="polite"></h2>
+        <p id="en" class="font-[Cormorant_Garamond] text-xl italic text-white/60 md:text-2xl"></p>
+        <p id="line" class="mt-2 text-sm text-white/70"></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="prev" type="button" aria-label="قبلی" class="grid size-12 place-items-center rounded-full border border-white/20 transition hover:border-[#e8c987] hover:text-[#e8c987] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]"><svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button>
+        <a id="go" href="#" class="rounded-full bg-[#e8c987] px-7 py-3.5 text-center font-semibold text-[#16100a] transition hover:bg-[#f3dca4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]">ببین چطور ساخته می‌شود · <span id="price" class="font-normal"></span></a>
+        <button id="next" type="button" aria-label="بعدی" class="grid size-12 place-items-center rounded-full border border-white/20 transition hover:border-[#e8c987] hover:text-[#e8c987] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]"><svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.6"><path d="m15 5-7 7 7 7"/></svg></button>
+      </div>
+    </div>
+    <div id="dots" class="mx-auto mt-5 flex max-w-6xl flex-wrap justify-center gap-0.5"></div>
+    <p id="hint" class="mt-3 text-center text-[11px] text-white/40">اسکرول کنید یا بکشید · با یک کلیک وارد قطعه شوید</p>
+  </section>
+
+  <script src="./js/luxe.js"></script>
+</body>
+</html>
