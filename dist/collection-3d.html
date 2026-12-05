@@ -6,6 +6,7 @@
   <title>کالکشن | مرگن</title>
   <meta name="description" content="همه‌ی قطعه‌های مرگن روی یک چرخ؛ هر قطعه از نقشه ساخته می‌شود.">
   <link href="./css/luxe.css" rel="stylesheet">
+  <link href="./css/wishlist-sync.css" rel="stylesheet">
   <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
   <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
   <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
@@ -128,6 +129,7 @@
       <div class="flex items-center gap-3">
         <button id="prev" type="button" aria-label="قبلی" class="grid size-12 place-items-center rounded-full border border-white/20 transition hover:border-[#e8c987] hover:text-[#e8c987] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]"><svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button>
         <a id="go" href="#" class="rounded-full bg-[#e8c987] px-7 py-3.5 text-center font-semibold text-[#16100a] transition hover:bg-[#f3dca4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]">ببین چطور ساخته می‌شود · <span id="price" class="font-normal"></span></a>
+        <button type="button" data-wishlist-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.4 5.4 0 0 0-7.6 0L12 6l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.4 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-wishlist-label>افزودن به علاقه‌مندی‌ها</span></button>
         <button id="next" type="button" aria-label="بعدی" class="grid size-12 place-items-center rounded-full border border-white/20 transition hover:border-[#e8c987] hover:text-[#e8c987] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c987]"><svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.6"><path d="m15 5-7 7 7 7"/></svg></button>
       </div>
     </div>
@@ -373,5 +375,6 @@
 <!--/chrome:footer-->
 
   <script src="./js/luxe.js"></script>
+  <script src="./js/wishlist-sync.js" defer></script>
 </body>
 </html>
