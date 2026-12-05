@@ -3,8 +3,7 @@ import { spawn } from 'node:child_process';
 const tasks = [
   ['npx', ['@tailwindcss/cli', '-i', './src/input.css', '-o', './dist/css/style.css', '--watch']],
   ['npx', ['@tailwindcss/cli', '-i', './src/input.css', '-o', './dist/css/luxe.css', '--watch']],
-  ['npx', ['esbuild', 'dist/js/luxe-src/index.js', '--bundle', '--format=iife', '--target=es2020', '--outfile=dist/js/luxe.js', '--watch']],
-  ['npx', ['esbuild', 'dist/js/luxe-src/wishlist.js', '--bundle', '--format=iife', '--target=es2020', '--outfile=dist/js/wishlist.js', '--watch']]
+  ['npx', ['esbuild', 'dist/js/luxe-src/index.js', '--bundle', '--format=iife', '--target=es2020', '--outfile=dist/js/luxe.js', '--watch']]
 ];
 const children = tasks.map(([command, args]) => spawn(command, args, {
   stdio: 'inherit',
@@ -23,4 +22,4 @@ for (const child of children) {
 }
 process.on('SIGINT', () => stopAll(0));
 process.on('SIGTERM', () => stopAll(0));
-console.log('MERGEN dev: CSS, Luxe JS and Wishlist JS watchers are running.');
+console.log('MERGEN dev: CSS and Luxe JS watchers are running.');

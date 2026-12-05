@@ -9,8 +9,7 @@
     "build:luxe": "esbuild dist/js/luxe-src/index.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/luxe.js",
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/luxe.css",
     "chrome": "node scripts/inject-chrome.mjs",
-    "build:wishlist": "esbuild dist/js/luxe-src/wishlist.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/wishlist.js",
-    "build:all": "npm run build && npm run build:luxe && npm run build:wishlist && npm run build:css"
+    "build:all": "npm run build && npm run build:luxe && npm run build:css"
   },
   "keywords": [],
   "author": "",
