@@ -80,7 +80,7 @@ function card(p, i) {
 function render() {
   const t=T[lang], all=PRODUCTS.filter((p)=>favoriteIds().includes(p.id)), items=list();
   $('#wlGrid').innerHTML=items.map(card).join('');
-  $('#wlCount').textContent=fa(all.length);
+  $('#wlCount').textContent=fa(all.length);$('#wlBudget').value=budget;
   $('#wlTotal').textContent=all.length?money(all.reduce((s,p)=>s+p.price,0)):'—';
   $('#wlInCart').textContent=fa(all.filter((p)=>cartHas(p.id)).length);
   const total=all.reduce((s,p)=>s+p.price,0), cap=budget*1000000, ratio=cap?total/cap:0;
@@ -111,7 +111,7 @@ function bind() {
   $('#wlFilters').addEventListener('click',(e)=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;render();}});
   $('#wlSort').addEventListener('change',(e)=>{sort=e.target.value;render();});
   $('#wlBudget').addEventListener('change',(e)=>{budget=Math.max(1,Number(e.target.value)||1);sv('mergen-budget',budget);render();});
-  $('#wlAddAll').addEventListener('click',()=>{list().forEach(add);render();toast(T[lang].allAdded);});
+  $('#wlAddAll').addEventListener('click',()=>{favoriteIds().map((id)=>PRODUCTS.find((p)=>p.id===id)).filter(Boolean).forEach(add);render();toast(T[lang].allAdded);});
   $('#wlClear').addEventListener('click',()=>{favoriteIds().forEach(toggleFav);render();toast(T[lang].cleared);});
   $('#wlCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(favoriteIds().map((id)=>{const p=PRODUCTS.find((x)=>x.id===id);return (lang==='fa'?p.name:p.en)+' — '+money(p.price);}).join('\n'));toast(T[lang].copied);}catch{toast(T[lang].copyFailed);}});
   $('#wlLang').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';sv('mergen-lang',lang);render();});
