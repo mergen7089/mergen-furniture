@@ -8,14 +8,13 @@ import * as THREE from 'three';
 import { byId } from './data.js';
 import { buildModel, applyFinish, finishSwatch } from './models.js';
 import { Stage, hasWebGL } from './stage.js';
-import { $, $$, fa, initChrome, toast, waLink, reduceMotion } from './shared.js';
+import { $, $$, fa, toast, waLink, reduceMotion } from './shared.js';
 
 const ss = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 const TYPES = ['مبل و راحتی', 'سرویس خواب', 'میز ناهارخوری', 'میز تلویزیون و کنسول', 'کتابخانه و دکور', 'طرح دلخواه'];
 
 export function initCustom() {
-  initChrome();
   const p = byId('mahan-console');
   let userFinish = p.finishes[0], shownFinish = null;
   const film = $('#film'), cv = $('#cv');

@@ -6,21 +6,93 @@
   <title>محصول | مرگن</title>
   <meta name="description" content="هر قطعه‌ی مرگن با یک نقشه آغاز می‌شود. ببینید چطور ساخته می‌شود.">
   <link href="./css/luxe.css" rel="stylesheet">
+  <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
   <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
   <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
 </head>
-<body class="bg-[#050a08] font-[Vazirmatn] text-[#f1ece0] antialiased">
+<body data-theme="dark-only" class="bg-[#050a08] font-[Vazirmatn] text-[#f1ece0] antialiased">
 
-  <header class="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 md:px-10">
-    <a href="index.html" class="font-[Cormorant_Garamond] text-2xl font-semibold tracking-[.32em] text-[#e8c987]">MERGEN</a>
-    <nav class="flex items-center gap-2 text-sm text-white/80">
-      <a href="collection.html" class="rounded-full px-4 py-2 transition hover:bg-white/10">کالکشن</a>
-      <a href="cart.html" class="relative rounded-full border border-white/15 px-4 py-2 transition hover:border-[#e8c987]">
-        سبد خرید
-        <span data-cart-badge hidden class="absolute -top-1.5 -end-1.5 grid size-5 place-items-center rounded-full bg-[#e8c987] text-[11px] font-bold text-[#16100a]"></span>
-      </a>
-    </nav>
-  </header>
+  <!--chrome:header-->
+<header class="h-[94px] bg-(color:--surface) border-b-[2px] [border-bottom-style:solid] border-b-(color:--line) relative z-[1000]">
+            <div class="hdr-inner m-auto gap-[35px] h-full w-[min(1400px,calc(100%_-_70px))] flex items-center mx900:w-[calc(100%_-_28px)] mx900:justify-between">
+                <button aria-label="menu"
+                    class="border-0 border-none w-[48px] h-[48px] rounded-[50%] bg-[#050505] text-[#fff] grid place-items-center cursor-pointer [transition:.3s] hover:bg-(color:--brand-green) hover:[transform:rotate(90deg)]"
+                    id="menuButton">
+                    <span class="gap-[5px] w-[20px] flex flex-col"><i class="c-i"></i><i class="c-i"></i><i
+                            class="c-i"></i></span>
+                </button>
+                <a class="hdr-logo w-[165px] [flex:none] text-center [direction:ltr] leading-[.9] mx900:w-auto" href="index.html">
+                    <b
+                        class="not-italic font-bold text-[29px] leading-[normal] font-[family-name:Arial] tracking-[-1.8px] mx900:text-[24px]">MERGEN</b>
+                    <small
+                        class="block not-italic font-normal text-[14px] leading-[normal] font-[family-name:Arial] tracking-[2px] mt-[5px] mx900:text-[10px]">Furniture</small>
+                </a>
+                <nav class="hdr-nav gap-[27px] [flex:1] flex justify-center mx900:gap-[12px] mx900:hidden">
+                    <a class="mega-nav c-mega-nav flex items-center" href="collection-3d.html">مبلمان</a>
+                    <a class="mega-nav c-mega-nav flex items-center" href="collection-3d.html">سرویس خواب</a>
+                    <a class="mega-nav c-mega-nav flex items-center" href="collection-3d.html">سرویس ناهارخوری</a>
+                    <a class="mega-nav c-mega-nav flex items-center" href="collection-3d.html">انواع میز</a>
+                    <a class="mega-nav c-mega-nav flex items-center" href="collection-3d.html">کنسول و استند</a>
+                    <a href="custom-order-3d.html" class="c-a">محصولات سفارشی</a>
+                </nav>
+                <div class="hdr-icons gap-[20px] flex items-center [direction:ltr] mx900:hidden">
+                    <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button class="lang-toggle c-lang" aria-label="Language" title="English">
+                        <i class="fa-solid fa-globe"></i><span class="lang-label">EN</span>
+                    </button>
+                    <button id="themeToggle" class="c-button"><i class="fa-regular fa-moon"></i></button>
+                    <button data-href="wishlist.html" class="c-button hdr-opt"><i class="fa-regular fa-heart"></i></button>
+                    <button data-href="login.html" class="c-button hdr-opt"><i class="fa-regular fa-user"></i></button>
+                    <button data-href="https://www.google.com/maps/search/?api=1&amp;query=Gonbad%20Kavus" data-blank class="c-button hdr-opt"><i class="fa-solid fa-location-dot"></i></button>
+                    <button data-call="+989119725419" class="c-button"><i class="fa-solid fa-phone"></i></button>
+                    <button data-href="cart.html" class="c-button"><i class="fa-solid fa-bag-shopping"></i>
+                        <span data-cart-badge class="absolute right-[-9px] top-[-8px] w-[15px] h-[15px] rounded-[50%] bg-(color:--brand-green) text-[#fff] not-italic font-normal text-[9px] leading-[normal] font-[family-name:Arial] grid place-items-center">0</span>
+                    </button>
+                </div>
+                <button
+                    class="hidden mx900:border-0 mx900:border-none mx900:grid mx900:place-items-center mx900:w-[43px] mx900:h-[43px] mx900:rounded-[50%] mx900:bg-[#111] mx900:text-[#fff]"
+                    id="mobileToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+<div id="sideOverlay" class="fixed inset-0 z-[4990] bg-black/55 backdrop-blur-[3px] opacity-0 invisible [transition:opacity_.35s_ease,visibility_0s_linear_.35s] [&.open]:opacity-100 [&.open]:visible [&.open]:[transition:opacity_.35s_ease,visibility_0s]">
+        </div>
+        <aside id="sideMenu" aria-hidden="true" aria-label="منوی اصلی"
+            class="fixed top-0 right-0 z-[5000] h-full w-[min(410px,88vw)] flex flex-col overflow-y-auto bg-(color:--surface) text-(color:--ink) border-l border-(color:--line) shadow-[-30px_0_80px_rgba(0,0,0,.35)] translate-x-full invisible [transition:translate_.55s_cubic-bezier(.2,.8,.2,1),visibility_0s_linear_.55s] [&.open]:translate-x-0 [&.open]:visible [&.open]:[transition:translate_.55s_cubic-bezier(.2,.8,.2,1),visibility_0s]">
+            <div class="flex items-center justify-between h-[94px] shrink-0 px-[28px] border-b border-(color:--line)">
+                <a href="index.html" class="[direction:ltr] text-center leading-[.9]"><b
+                        class="block text-[26px] font-bold tracking-[-1.5px] font-[family-name:Arial]">MERGEN</b><small
+                        class="block mt-[4px] text-[12px] tracking-[2px] font-[family-name:Arial]">Furniture</small></a>
+                <button id="sideClose" aria-label="بستن منو" class="c-side-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <nav class="flex flex-col flex-1 px-[28px] py-[10px]">
+                <a href="index.html" class="c-side-link"><span class="c-side-num">01</span><span>خانه</span></a>
+                <a href="collection-3d.html" class="c-side-link"><span class="c-side-num">02</span><span>مبلمان</span></a>
+                <a href="collection-3d.html" class="c-side-link"><span class="c-side-num">03</span><span>سرویس خواب</span></a>
+                <a href="collection-3d.html" class="c-side-link"><span class="c-side-num">04</span><span>سرویس ناهارخوری</span></a>
+                <a href="collection-3d.html" class="c-side-link"><span class="c-side-num">05</span><span>انواع میز</span></a>
+                <a href="collection-3d.html" class="c-side-link"><span class="c-side-num">06</span><span>کنسول و استند</span></a>
+                <a href="custom-order-3d.html" class="c-side-link"><span class="c-side-num">07</span><span>محصولات سفارشی</span></a>
+                <a href="index.html#about" class="c-side-link"><span class="c-side-num">08</span><span>درباره‌ی مرگن</span></a>
+                <a href="index.html#faq" class="c-side-link"><span class="c-side-num">09</span><span>سوالات متداول</span></a>
+                <a href="index.html#contact" class="c-side-link"><span class="c-side-num">10</span><span>تماس با ما</span></a>
+            </nav>
+            <div class="shrink-0 flex flex-col gap-[16px] p-[28px] border-t border-(color:--line)">
+                <a href="index.html#contact" class="side-cta c-side-cta">تماس با ما</a>
+                <div class="flex items-center justify-between">
+                    <small class="text-[11px] tracking-[2px] opacity-60 [direction:ltr] font-[family-name:Arial]">MERGEN
+                        FURNITURE</small>
+                    <div class="flex items-center gap-[10px] [direction:ltr]">
+                        <button class="lang-toggle c-lang" aria-label="Language" title="English"><i
+                                class="fa-solid fa-globe"></i><span class="lang-label">EN</span></button>
+                        <button id="themeToggleSide" class="c-button" aria-label="Theme"><i
+                                class="fa-regular fa-moon"></i></button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+<!--/chrome:header-->
 
   <main id="film" class="relative">
     <!-- صحنه‌ی ثابت: سه‌بعدی پشت متن‌ها می‌ماند و با اسکرول عوض می‌شود -->
@@ -109,6 +181,224 @@
     <h2 class="mb-6 mt-20 text-2xl font-light text-white/80">قطعه‌های دیگر</h2>
     <div id="more" class="flex flex-wrap gap-3"></div>
   </section>
+
+  <!--chrome:footer-->
+<footer class="mergen-footer group/footer px-[5%] overflow-hidden bg-[#050806] bg-none text-[#eaf0ed] relative min-h-screen font-[family-name:Vazirmatn,Arial,sans-serif] pt-[110px] pb-[25px] light:bg-transparent light:bg-[image:radial-gradient(ellipse_at_50%_32%,#FFEAD0_0%,#FFF3DE_30%,var(--bg)_66%,#FFFCF4_100%)] light:text-(color:--ink) mx900:px-[24px] mx900:pt-[80px] mx900:pb-[20px] mx550:px-[16px] mx550:pt-[65px] mx550:pb-[15px]" id="footer">
+            <div class="m-auto box-border max-w-[1400px] relative">
+                <div class="box-border text-[9px] tracking-[5px] text-[#3d9276] light:text-[#5a3b24]!">THE LAST ROOM / 01</div>
+                <div class="mx-0 gap-[40px] box-border flex justify-between [align-items:end] mt-[18px] mb-[65px] mx900:items-start mx900:mb-[45px] mx900:flex-col">
+                    <h2 class="m-0 box-border text-[length:clamp(38px,5vw,76px)] font-light leading-[1.15] max-w-[800px] mx550:text-[38px] light:text-(color:--ink)">
+                        فضای بعدی شما از اینجا شروع می‌شود.</h2>
+                    <p class="m-0 box-border max-w-[310px] text-[#718078] text-[12px] leading-[2] mx900:max-w-[500px] light:text-(color:--ink-soft)">
+                        ما فضا را فقط طراحی نمی‌کنیم؛ آن را برای زندگی شما می‌سازیم.</p>
+                </div>
+                <div class="plan border border-[rgba(255,255,255,.1)] border-solid overflow-hidden box-border h-[650px] relative bg-[image:linear-gradient(90deg,rgba(255,255,255,.025)_1px,transparent_1px),linear-gradient(rgba(255,255,255,.025)_1px,transparent_1px)] bg-[length:65px_65px] grid grid-cols-[repeat(3,1fr)] grid-rows-[repeat(2,1fr)] [perspective:1000px] mx900:h-[560px] mx550:h-auto mx550:bg-[length:45px_45px] mx550:grid-cols-[1fr_1fr] mx550:grid-rows-[repeat(3,170px)] light:border-(color:--line) light:bg-[image:linear-gradient(90deg,rgba(36,28,21,.05)_1px,transparent_1px),linear-gradient(rgba(36,28,21,.05)_1px,transparent_1px)] before:inset-0 before:content-[''] before:absolute before:pointer-events-none before:bg-[image:radial-gradient(circle_at_50%_50%,rgba(32,217,154,.08),transparent_32%)] light:before:bg-[image:radial-gradient(circle_at_50%_50%,rgba(255,106,77,.1),transparent_32%)] after:inset-y-0 after:content-[''] after:absolute after:pointer-events-none after:left-1/2 after:w-[1px] after:bg-[rgba(255,255,255,.07)] light:after:bg-(color:--line) mx550:after:hidden">
+                    <a class="room group/room c-room" href="index.html#layers">
+                        <i class="c-i-2"></i>
+                        <div class="c-div-4">
+                            <span class="c-span-9">01 BEDROOM</span>
+                            <h3 class="c-h3-2">سرویس خواب</h3>
+                            <b class="c-b-3">↙</b>
+                        </div>
+                    </a>
+                    <a class="room group/room c-room" href="index.html#slider01">
+                        <i class="c-i-2"></i>
+                        <div class="c-div-4">
+                            <span class="c-span-9">02 LIVING</span>
+                            <h3 class="c-h3-2">مبلمان</h3>
+                            <b class="c-b-3">↙</b>
+                        </div>
+                    </a>
+                    <a class="room group/room c-room" href="index.html#slider02">
+                        <i class="c-i-2"></i>
+                        <div class="c-div-4">
+                            <span class="c-span-9">03 KITCHEN</span>
+                            <h3 class="c-h3-2">کابینت</h3>
+                            <b class="c-b-3">↙</b>
+                        </div>
+                    </a>
+                    <a class="room group/room c-room" href="index.html#slider03">
+                        <i class="c-i-2"></i>
+                        <div class="c-div-4">
+                            <span class="c-span-9">04 OFFICE</span>
+                            <h3 class="c-h3-2">میز اداری</h3>
+                            <b class="c-b-3">↙</b>
+                        </div>
+                    </a>
+                    <a class="room group/room c-room" href="index.html#collection">
+                        <i class="c-i-2"></i>
+                        <div class="c-div-4">
+                            <span class="c-span-9">05 INTERIOR</span>
+                            <h3 class="c-h3-2">دکوراسیون داخلی</h3>
+                            <b class="c-b-3">↙</b>
+                        </div>
+                    </a>
+                    <a class="room group/room c-room" href="index.html#collection">
+                        <i class="c-i-2"></i>
+                        <div class="c-div-4">
+                            <span class="c-span-9">06 PROJECT</span>
+                            <h3 class="c-h3-2">پروژه‌های مرگن</h3>
+                            <b class="c-b-3">↙</b>
+                        </div>
+                    </a>
+                    <div
+                        class="border border-[rgba(32,217,154,.35)] border-solid overflow-hidden box-border absolute left-1/2 top-1/2 [transform:translate(-50%,-50%)] w-[145px] h-[145px] rounded-[50%] flex flex-col items-center justify-center bg-[rgba(2,7,5,.78)] z-[5] shadow-[0_0_50px_rgba(32,217,154,.08)] mx550:w-[95px] mx550:h-[95px] light:border-[rgba(14,168,147,.4)] light:bg-[rgba(255,255,255,.85)] light:shadow-[0_0_40px_rgba(14,168,147,.12)]">
+                        <img alt="" src="img/mergen.JPG" class="box-border">
+                        <strong
+                            class="box-border text-[16px] tracking-[4px] mx550:text-[11px] light:text-(color:--ink)">MERGEN</strong>
+                        <span
+                            class="box-border text-[7px] tracking-[3px] text-[#678077] mt-[5px] light:text-(color:--ink-soft)">INTERIOR</span>
+                    </div>
+                    <span
+                        class="box-border absolute text-[7px] tracking-[3px] text-[rgba(255,255,255,.25)] z-[6] left-[18px] top-[15px] light:text-[rgba(36,28,21,.35)] mx550:hidden">MERGEN
+                        / PLAN 01</span>
+                    <span
+                        class="box-border absolute text-[7px] tracking-[3px] text-[rgba(255,255,255,.25)] z-[6] right-[18px] top-[15px] light:text-[rgba(36,28,21,.35)] mx550:hidden">SCALE
+                        1:100</span>
+                    <span
+                        class="box-border absolute text-[7px] tracking-[3px] text-[rgba(255,255,255,.25)] z-[6] right-[18px] bottom-[15px] light:text-[rgba(36,28,21,.35)] mx550:hidden">INTERIOR
+                        / ARCHITECTURE</span>
+                    <span
+                        class="box-border absolute w-[22px] h-[22px] z-[6] left-1/2 top-[8px] before:content-[''] before:absolute before:bg-[rgba(32,217,154,.35)] before:w-[22px] before:h-[1px] before:top-[11px] light:before:bg-[rgba(14,168,147,.4)] after:content-[''] after:absolute after:bg-[rgba(32,217,154,.35)] after:h-[22px] after:w-[1px] after:left-[11px] light:after:bg-[rgba(14,168,147,.4)]"></span>
+                    <span
+                        class="box-border absolute w-[22px] h-[22px] z-[6] left-1/2 bottom-[8px] before:content-[''] before:absolute before:bg-[rgba(32,217,154,.35)] before:w-[22px] before:h-[1px] before:top-[11px] light:before:bg-[rgba(14,168,147,.4)] after:content-[''] after:absolute after:bg-[rgba(32,217,154,.35)] after:h-[22px] after:w-[1px] after:left-[11px] light:after:bg-[rgba(14,168,147,.4)]"></span>
+                </div>
+                <div class="px-0 box-border text-center pt-[80px] pb-[75px] mx550:py-[60px] mx550:px-0">
+                    <span class="box-border text-[8px] tracking-[5px] text-[#3d9276] light:text-(color:--accent2)">YOUR NEXT
+                        SPACE</span>
+                    <h3
+                        class="mx-0 box-border text-[28px] font-light mt-[14px] mb-[22px] mx550:text-[23px] light:text-(color:--ink)">
+                        یک پروژه جدید در ذهن دارید؟</h3>
+                    <a href="index.html#guide"
+                        class="gap-[18px] box-border inline-flex items-center text-[#70d5ae] no-underline text-[11px] border-b-[1px] [border-bottom-style:solid] border-b-[rgba(112,213,174,.35)] pb-[8px] light:text-(color:--accent-deep) light:border-b-[rgba(214,67,31,.4)]">شروع
+                        یک پروژه <b class="box-border">↙</b></a>
+                </div>
+                <div class="gap-[20px] flex items-center [direction:ltr] box-border mx900:hidden">
+                    <button data-search class="c-button-2"><i class="fa-solid fa-magnifying-glass box-border!"></i></button>
+                    <button data-href="wishlist.html" class="c-button-2"><i class="fa-regular fa-heart box-border!"></i></button>
+                    <button data-href="login.html" class="c-button-2"><i class="fa-regular fa-user box-border!"></i></button>
+                    <button data-href="https://www.google.com/maps/search/?api=1&amp;query=Gonbad%20Kavus" data-blank class="c-button-2"><i class="fa-solid fa-location-dot box-border!"></i></button>
+                    <button data-call="+989119725419" class="c-button-2"><i class="fa-solid fa-phone box-border!"></i></button>
+                    <button data-href="cart.html" class="c-button-2"><i class="fa-solid fa-bag-shopping box-border!"></i>
+                        <span
+                            class="absolute right-[-9px] top-[-8px] w-[15px] h-[15px] rounded-[50%] bg-(color:--brand-green) text-[#fff] not-italic font-normal text-[9px] leading-[normal] font-[family-name:Arial] grid place-items-center box-border">0</span>
+                    </button>
+                </div>
+                <div class="mt-[10px] border-t border-(color:--line) pt-[45px] pb-[10px]">
+                    <!-- ردیف بالا: نقشه + شبکه‌ها و عضویت -->
+                    <div class="grid grid-cols-[1.7fr_1fr] gap-6 mx900:grid-cols-1">
+                        <!-- نقشه -->
+                        <div class="rounded-md border border-(color:--line) bg-white/[.035] p-4 light:bg-white/55">
+                            <div class="mb-3 text-right text-[10px] tracking-[3px] text-(color:--accent) [direction:ltr]">FIND US / PLAN 01</div>
+                            <div class="mb-3 flex flex-wrap gap-2">
+                                <button type="button" aria-selected="true" data-map-tab data-q="Gonbad Kavus" data-t="دفتر مرکزی · ساعت کاری ۹ تا ۱۸"
+                                    class="cursor-pointer rounded border border-(color:--line) px-[18px] py-2 text-[13px] text-(color:--ink-soft) transition hover:text-(color:--ink) aria-selected:border-(color:--accent) aria-selected:bg-(color:--accent) aria-selected:text-[#07100d] light:aria-selected:text-white">دفتر</button>
+                                <button type="button" aria-selected="false" data-map-tab data-q="Gonbad Kavus" data-t="فروشگاه · ساعت کاری ۱۰ تا ۲۱"
+                                    class="cursor-pointer rounded border border-(color:--line) px-[18px] py-2 text-[13px] text-(color:--ink-soft) transition hover:text-(color:--ink) aria-selected:border-(color:--accent) aria-selected:bg-(color:--accent) aria-selected:text-[#07100d] light:aria-selected:text-white">فروشگاه</button>
+                                <button type="button" aria-selected="false" data-map-tab data-q="Gonbad Kavus" data-t="کارگاه · با هماهنگی قبلی"
+                                    class="cursor-pointer rounded border border-(color:--line) px-[18px] py-2 text-[13px] text-(color:--ink-soft) transition hover:text-(color:--ink) aria-selected:border-(color:--accent) aria-selected:bg-(color:--accent) aria-selected:text-[#07100d] light:aria-selected:text-white">کارگاه</button>
+                            </div>
+                            <div class="relative h-[300px] overflow-hidden rounded border border-(color:--line) mx900:h-[240px]">
+                                <iframe data-map loading="lazy" title="نقشه مرگن" src="https://maps.google.com/maps?q=Gonbad%20Kavus&output=embed"
+                                    class="block size-full border-0"></iframe>
+                                <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bg-[size:34px_34px] opacity-50"></div>
+                            </div>
+                            <div class="mt-3 flex items-center justify-between gap-[10px] text-[13px] leading-[1.9] text-(color:--ink-soft)">
+                                <span data-map-addr>دفتر مرکزی · ساعت کاری ۹ تا ۱۸</span>
+                                <a data-map-go target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gonbad%20Kavus"
+                                    class="whitespace-nowrap rounded-full border border-(color:--line) px-[14px] py-[7px] text-[12px] text-(color:--ink) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white">مسیریابی</a>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            <!-- شبکه‌های اجتماعی -->
+                            <div class="rounded-md border border-(color:--line) bg-white/[.035] p-4 light:bg-white/55">
+                                <div class="mb-3 text-right text-[10px] tracking-[3px] text-(color:--accent) [direction:ltr]">SOCIAL</div>
+                                <div class="flex flex-wrap gap-[10px]">
+                                    <a href="index.html#" aria-label="Instagram" class="grid size-[46px] place-items-center rounded-full border border-(color:--line) text-[18px] text-(color:--ink) no-underline transition hover:-translate-y-[3px] hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="index.html#" aria-label="Pinterest" class="grid size-[46px] place-items-center rounded-full border border-(color:--line) text-[18px] text-(color:--ink) no-underline transition hover:-translate-y-[3px] hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-pinterest-p"></i></a>
+                                    <a href="index.html#" aria-label="YouTube" class="grid size-[46px] place-items-center rounded-full border border-(color:--line) text-[18px] text-(color:--ink) no-underline transition hover:-translate-y-[3px] hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-youtube"></i></a>
+                                    <a href="index.html#" aria-label="LinkedIn" class="grid size-[46px] place-items-center rounded-full border border-(color:--line) text-[18px] text-(color:--ink) no-underline transition hover:-translate-y-[3px] hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="index.html#" aria-label="Telegram" class="grid size-[46px] place-items-center rounded-full border border-(color:--line) text-[18px] text-(color:--ink) no-underline transition hover:-translate-y-[3px] hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-telegram"></i></a>
+                                    <a href="https://wa.me/989119725419" aria-label="WhatsApp" class="grid size-[46px] place-items-center rounded-full border border-(color:--line) text-[18px] text-(color:--ink) no-underline transition hover:-translate-y-[3px] hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-whatsapp"></i></a>
+                                    <button type="button" data-social-btn aria-expanded="false" aria-label="شبکه‌های بیشتر"
+                                        class="grid size-[46px] cursor-pointer place-items-center rounded-full border border-(color:--line) bg-transparent text-[13px] text-(color:--ink) transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white">+۱۲</button>
+                                </div>
+                                <div data-social-more data-open="false"
+                                    class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 data-[open=true]:grid-rows-[1fr]">
+                                    <div class="flex flex-wrap gap-2 overflow-hidden">
+                                        <div class="w-full pt-3"></div>
+                                        <a href="index.html#" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white">آپارات</a>
+                                        <a href="index.html#" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white">روبیکا</a>
+                                        <a href="index.html#" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white">ایتا</a>
+                                        <a href="index.html#" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white">بله</a>
+                                        <a href="index.html#" aria-label="X" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-x-twitter"></i></a>
+                                        <a href="index.html#" aria-label="Facebook" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="index.html#" aria-label="TikTok" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-tiktok"></i></a>
+                                        <a href="index.html#" aria-label="Behance" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-behance"></i></a>
+                                        <a href="index.html#" aria-label="Dribbble" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-dribbble"></i></a>
+                                        <a href="index.html#" aria-label="Discord" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-discord"></i></a>
+                                        <a href="index.html#" aria-label="Threads" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-threads"></i></a>
+                                        <a href="index.html#" aria-label="Snapchat" class="rounded-full border border-(color:--line) px-[13px] py-2 text-[12px] text-(color:--ink-soft) no-underline transition hover:bg-(color:--accent) hover:text-[#07100d] light:hover:text-white"><i class="fa-brands fa-snapchat"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- عضویت -->
+                            <div class="rounded-md border border-(color:--line) bg-white/[.035] p-4 light:bg-white/55">
+                                <h4 class="m-0 mb-1 text-[15px] font-medium text-(color:--ink)">مشاوره رایگان طراحی</h4>
+                                <p class="m-0 mb-3 text-[12px] leading-[1.9] text-(color:--ink-soft)">شماره و ایمیل‌تان را بگذارید؛ کالکشن‌های جدید را اول شما ببینید.</p>
+                                <form data-join class="grid gap-2">
+                                    <input type="tel" inputmode="tel" name="phone" required autocomplete="tel" placeholder="09123456789"
+                                        class="h-11 w-full rounded border border-(color:--line) bg-transparent px-3 text-left text-[13px] text-(color:--ink) [direction:ltr] focus:border-(color:--accent) focus:outline-none">
+                                    <input type="email" name="email" required autocomplete="email" placeholder="name@email.com"
+                                        class="h-11 w-full rounded border border-(color:--line) bg-transparent px-3 text-left text-[13px] text-(color:--ink) [direction:ltr] focus:border-(color:--accent) focus:outline-none">
+                                    <button type="submit"
+                                        class="h-[46px] cursor-pointer rounded border-0 bg-(color:--accent) text-[14px] font-medium text-[#07100d] transition hover:opacity-90 light:text-white">عضویت و دریافت مشاوره</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ستون‌های لینک (دسکتاپ: ستونی؛ موبایل: آکاردئون) -->
+                    <div class="mt-10 grid grid-cols-[1.4fr_1.7fr_1.1fr] gap-10 border-t border-(color:--line) pt-[34px] mx900:mt-7 mx900:grid-cols-1 mx900:gap-0 mx900:pt-0">
+                        <div>
+                            <strong class="block text-[10px] tracking-[3px] text-(color:--ink)">MERGEN</strong>
+                            <p class="m-0 mt-[10px] text-[12px] leading-[2.1] text-(color:--ink-soft)">طراحی، ساخت و اجرای فضاهایی که برای ماندن ساخته شده‌اند.</p>
+                        </div>
+                        <div data-acc data-open="false" class="group/acc mx900:border-b mx900:border-(color:--line)">
+                            <button type="button" class="flex w-full cursor-default items-center justify-between border-0 bg-transparent p-0 text-right text-[10px] tracking-[3px] text-(color:--ink) mx900:cursor-pointer mx900:py-4 mx900:text-[11px]">
+                                <span>دسترسی سریع</span><i class="fa-solid fa-plus hidden text-[11px] transition group-data-[open=true]/acc:rotate-45 mx900:block"></i></button>
+                            <div data-cols2 class="mx900:max-h-0 mx900:overflow-hidden mx900:transition-[max-height] mx900:duration-500 mx900:group-data-[open=true]/acc:max-h-64 mx900:group-data-[open=true]/acc:pb-3">
+                                <a href="index.html#collection" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">پروژه‌ها</a>
+                                <a href="footer-links.html#about" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">درباره ما</a>
+                                <a href="index.html#faq" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">سؤالات متداول</a>
+                                <a href="index.html#contact" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">ارتباط با ما</a>
+                                <a href="footer-links.html#terms" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">شرایط استفاده</a>
+                                <a href="footer-links.html#returns" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">مرجوعی</a>
+                                <a href="footer-links.html#shipping" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">ارسال و تحویل</a>
+                                <a href="footer-links.html#privacy" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">حریم خصوصی</a>
+                                <a href="footer-links.html#ordertracking" class="mt-[10px] block text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:-translate-x-1 hover:text-(color:--accent)">رهگیری سفارش</a>
+                            </div>
+                        </div>
+                                                <div data-acc data-open="false" class="group/acc mx900:border-b mx900:border-(color:--line)">
+                            <button type="button" class="flex w-full cursor-default items-center justify-between border-0 bg-transparent p-0 text-right text-[10px] tracking-[3px] text-(color:--ink) mx900:cursor-pointer mx900:py-4 mx900:text-[11px]">
+                                <span>تماس</span><i class="fa-solid fa-plus hidden text-[11px] transition group-data-[open=true]/acc:rotate-45 mx900:block"></i></button>
+                            <div class="mx900:max-h-0 mx900:overflow-hidden mx900:transition-[max-height] mx900:duration-500 mx900:group-data-[open=true]/acc:max-h-64 mx900:group-data-[open=true]/acc:pb-3">
+                                <a href="tel:+989119725419" class="mt-[10px] block text-right text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent) [direction:ltr]">+98 911 972 5419</a>
+                                <a href="mailto:mergen@mergen.com" class="mt-[10px] block text-right text-[12px] leading-[2.1] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent) [direction:ltr]">mergen@mergen.com</a>
+                                <span class="mt-[10px] block text-right text-[12px] leading-[2.1] text-(color:--ink-soft) [direction:ltr]">Gonbad Kavus / Iran</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="mx600:gap-[8px] mx600:flex-col mx550:gap-[9px] mx550:flex-col px-0 border-t-[1px] [border-top-style:solid] border-t-[rgba(255,255,255,.08)] pt-[20px] pb-[5px] flex justify-between text-[rgba(255,255,255,.25)] text-[8px] box-border tracking-[2px] light:border-t-(color:--line) light:text-[rgba(36,28,21,.4)]">
+                    <span class="box-border">© 2026 MERGEN FURNITURE</span>
+                    <span class="box-border">DESIGNED FOR SPACES THAT MATTER</span>
+                </div>
+                <div class="not-italic font-bold text-[length:clamp(90px,19vw,280px)] leading-[.72] font-[family-name:Arial,sans-serif] text-[rgba(255,255,255,.025)] tracking-[-.08em] whitespace-nowrap mt-[65px] pointer-events-none box-border text-center light:text-[rgba(36,28,21,.035)] mx550:mt-[45px]">
+                    MERGEN</div>
+            </div>
+        </footer>
+<!--/chrome:footer-->
 
   <script src="./js/luxe.js"></script>
 </body>
