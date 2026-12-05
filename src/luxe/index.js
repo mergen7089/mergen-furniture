@@ -1,5 +1,7 @@
 import { initProduct } from './product.js';
 import { initCollection } from './collection.js';
+import { initCustom } from './custom.js';
 
-const run = () => (document.body.dataset.luxe === 'collection' ? initCollection() : initProduct());
+const PAGES = { collection: initCollection, custom: initCustom };
+const run = () => (PAGES[document.body.dataset.luxe] || initProduct)();
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();

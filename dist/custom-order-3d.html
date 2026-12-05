@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سفارش اختصاصی | مرگن</title>
+  <meta name="description" content="قطعه‌ی خودتان را از یک ایده بسازید؛ ابعاد، جنس و رنگ را مرگن با شما نهایی می‌کند.">
+  <link href="./css/luxe.css" rel="stylesheet">
+  <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+  <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
+</head>
+<body data-luxe="custom" class="bg-[#FBF0DD] font-[Vazirmatn] text-[#241C15] antialiased dark:bg-[#080908] dark:text-[#e8dfca]">
+
+  <header class="fixed inset-x-0 top-0 z-50 flex items-center justify-between whitespace-nowrap px-4 py-4 text-xs text-[#e8dfca] mix-blend-difference md:px-10 md:text-sm">
+    <a href="index.html" class="font-[Cormorant_Garamond] text-xl font-semibold tracking-[.2em] md:text-2xl md:tracking-[.32em]">MERGEN</a>
+    <nav class="flex items-center gap-1 md:gap-2">
+      <a href="collection-3d.html" class="rounded-full px-4 py-2 transition hover:bg-white/10">کالکشن</a>
+      <button type="button" data-theme-toggle aria-label="تغییر حالت روشن و تیره" class="grid size-10 place-items-center rounded-full border border-white/25 transition hover:bg-white/10"><svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a href="cart.html" class="relative rounded-full border border-white/25 px-4 py-2 transition hover:bg-white/10">سبد خرید<span data-cart-badge hidden class="absolute -top-1.5 -end-1.5 grid size-5 place-items-center rounded-full bg-[#c1a96f] text-[11px] font-bold text-[#080908]"></span></a>
+    </nav>
+  </header>
+
+  <main id="film" class="relative">
+    <!-- صحنه‌ی ثابت -->
+    <div class="top-0 h-svh w-full overflow-hidden bg-black [position:sticky]">
+      <!-- پرده‌ی نور: از یک شکاف باریک باز می‌شود -->
+      <div id="reveal" class="absolute inset-0 [clip-path:inset(0_49.7%_0_49.7%)]">
+        <div class="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_55%,#fff8e8_0%,#f3e1c0_70%,#e6cfa4_100%)] dark:bg-[radial-gradient(80%_70%_at_50%_55%,#1b1810_0%,#0d0f0e_60%,#080908_100%)]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(138,106,43,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(138,106,43,.12)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(60%_50%_at_50%_58%,#000,transparent)] dark:bg-[linear-gradient(rgba(193,169,111,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(193,169,111,.08)_1px,transparent_1px)]"></div>
+        <canvas id="cv" class="absolute inset-0 size-full touch-pan-y opacity-0" aria-label="قطعه‌ی نمونه که با اسکرول از هم باز می‌شود"></canvas>
+        <!-- «امضا» از عمق صحنه به سمت بیننده می‌آید -->
+        <div id="ghost" aria-hidden="true" class="pointer-events-none absolute start-1/2 top-1/2 select-none text-[22vw] font-black leading-none text-transparent opacity-0 [-webkit-text-stroke:2px_#8a6a2b] dark:[-webkit-text-stroke:2px_#c1a96f]">امضا</div>
+      </div>
+      <div id="slitLine" class="absolute inset-y-0 start-1/2 w-px bg-gradient-to-b from-transparent via-[#e8dfca] to-transparent shadow-[0_0_40px_6px_rgba(232,223,202,.55)]"></div>
+      <!-- نوارهای سینمایی، دانه‌ی فیلم و وینیت -->
+      <div id="barT" class="absolute inset-x-0 top-0 z-20 h-[11svh] bg-black"></div>
+      <div id="barB" class="absolute inset-x-0 bottom-0 z-20 h-[11svh] bg-black"></div>
+      <div class="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgba(0,0,0,.55)_100%)]"></div>
+      <div class="pointer-events-none absolute inset-0 z-10 opacity-[.08] mix-blend-overlay" style="background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>&quot;)"></div>
+    </div>
+
+    <!-- فصل‌ها روی صحنه می‌لغزند -->
+    <div class="pointer-events-none relative z-30 -mt-[100svh]">
+      <section class="flex h-svh flex-col items-center justify-center px-5 text-center text-[#e8dfca]">
+        <div id="t0">
+          <p class="mb-4 text-xs tracking-[.4em] text-[#c1a96f]">CUSTOM ORDER · سفارش اختصاصی</p>
+          <h1 class="text-4xl font-light leading-snug md:text-7xl">ابتدا، فقط یک ایده بود.</h1>
+          <p class="mt-10 text-sm text-white/50"><i class="mx-auto mb-3 block h-10 w-px animate-pulse bg-[#c1a96f]"></i>اسکرول کنید</p>
+        </div>
+      </section>
+
+      <section class="flex h-svh items-center justify-center px-5 text-center">
+        <h2 id="sig" class="max-w-4xl text-3xl font-light leading-[1.7] text-[#241C15] md:text-6xl dark:text-[#e8dfca]">هر فضایی، شایسته‌ی یک امضای منحصربه‌فرد است.</h2>
+      </section>
+
+      <section class="flex h-svh items-end px-5 pb-[14svh] md:items-center md:px-[7vw] md:pb-0">
+        <div class="w-full max-w-sm">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#8a6a2b] dark:text-[#c1a96f]">کالبدشکافی</p>
+          <h2 class="text-2xl font-light md:text-4xl">قطعه از اجزایی ساخته می‌شود که شما انتخاب می‌کنید.</h2>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li data-card class="rounded-2xl border border-[#241C15]/15 bg-white/70 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#0d0f0e]/70"><b class="text-[#8a6a2b] dark:text-[#c1a96f]">بدنه</b> · ابعاد دقیق شما</li>
+            <li data-card class="rounded-2xl border border-[#241C15]/15 bg-white/70 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#0d0f0e]/70"><b class="text-[#8a6a2b] dark:text-[#c1a96f]">روکش و درها</b> · جنس و طرح دلخواه</li>
+            <li data-card class="rounded-2xl border border-[#241C15]/15 bg-white/70 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#0d0f0e]/70"><b class="text-[#8a6a2b] dark:text-[#c1a96f]">یراق و جزئیات</b> · رنگ و فرم هماهنگ</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="flex h-svh items-end justify-end px-5 pb-[14svh] md:items-center md:px-[7vw] md:pb-0">
+        <div class="w-full max-w-sm rounded-3xl border border-[#241C15]/15 bg-white/70 p-6 backdrop-blur dark:border-white/10 dark:bg-[#0d0f0e]/70">
+          <p class="mb-3 text-xs tracking-[.25em] text-[#8a6a2b] dark:text-[#c1a96f]">جنس و رنگ</p>
+          <h2 class="text-2xl font-light md:text-3xl">امضای شما، با رنگ شما.</h2>
+          <p class="mt-4 text-sm opacity-70">در حال نمایش: <b id="finLive" class="font-medium text-[#8a6a2b] dark:text-[#c1a96f]" aria-live="polite"></b></p>
+        </div>
+      </section>
+
+      <section class="flex h-[70svh] items-center px-5 md:px-[7vw]">
+        <div class="max-w-sm"><h2 class="text-3xl font-light md:text-5xl">حالا نوبت شماست.</h2><p class="mt-3 text-sm opacity-70">ابعاد، جنس و ایده‌تان را بنویسید؛ پیام شما در واتساپ برای مرگن آماده‌ی ارسال می‌شود.</p></div>
+      </section>
+
+      <section class="flex min-h-svh items-center px-5 pb-16 pt-24 md:px-[7vw]">
+        <form id="orderForm" novalidate class="pointer-events-auto w-full max-w-xl space-y-6 rounded-3xl border border-[#241C15]/15 bg-white/85 p-6 shadow-2xl backdrop-blur-md md:p-8 dark:border-white/10 dark:bg-[#0d0f0e]/85">
+          <div>
+            <p class="mb-3 text-xs tracking-[.25em] text-[#8a6a2b] dark:text-[#c1a96f]">۱ · نوع قطعه</p>
+            <div id="fType" role="radiogroup" aria-label="نوع قطعه" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <p class="mb-3 text-xs tracking-[.25em] text-[#8a6a2b] dark:text-[#c1a96f]">۲ · ابعاد (سانتی‌متر) — قطعه با شما تغییر می‌کند</p>
+            <div class="grid grid-cols-3 gap-3">
+              <label class="text-xs opacity-70">عرض<input id="fW" type="number" min="30" max="400" inputmode="numeric" class="mt-1 w-full rounded-xl border border-[#241C15]/20 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-[#8a6a2b] dark:border-white/15 dark:focus-visible:outline-[#c1a96f]"></label>
+              <label class="text-xs opacity-70">عمق<input id="fD" type="number" min="20" max="300" inputmode="numeric" class="mt-1 w-full rounded-xl border border-[#241C15]/20 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-[#8a6a2b] dark:border-white/15 dark:focus-visible:outline-[#c1a96f]"></label>
+              <label class="text-xs opacity-70">ارتفاع<input id="fH" type="number" min="20" max="300" inputmode="numeric" class="mt-1 w-full rounded-xl border border-[#241C15]/20 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-[#8a6a2b] dark:border-white/15 dark:focus-visible:outline-[#c1a96f]"></label>
+            </div>
+          </div>
+          <div>
+            <p class="mb-3 text-xs tracking-[.25em] text-[#8a6a2b] dark:text-[#c1a96f]">۳ · جنس و رنگ: <b id="finUser" class="font-medium"></b></p>
+            <div id="fFinish" role="radiogroup" aria-label="جنس و رنگ" class="flex flex-wrap gap-3"></div>
+          </div>
+          <label class="block text-xs opacity-80"><span class="mb-2 block tracking-[.25em] text-[#8a6a2b] dark:text-[#c1a96f]">۴ · ایده‌ی شما</span><textarea id="fNote" rows="3" placeholder="مثلاً: کتابخانه‌ی دیواری با ویترین شیشه‌ای…" class="w-full rounded-xl border border-[#241C15]/20 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-[#8a6a2b] dark:border-white/15 dark:focus-visible:outline-[#c1a96f]"></textarea></label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="text-xs opacity-70">نام<input id="fName" autocomplete="name" class="mt-1 w-full rounded-xl border border-[#241C15]/20 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-[#8a6a2b] dark:border-white/15 dark:focus-visible:outline-[#c1a96f]"></label>
+            <label class="text-xs opacity-70">شماره‌ی تماس<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" class="mt-1 w-full rounded-xl border border-[#241C15]/20 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-[#8a6a2b] dark:border-white/15 dark:focus-visible:outline-[#c1a96f]"></label>
+          </div>
+          <button type="submit" class="w-full rounded-full bg-[#8a6a2b] px-6 py-4 font-semibold text-white transition hover:bg-[#6f5420] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a6a2b] dark:bg-[#c1a96f] dark:text-[#080908] dark:hover:bg-[#d6c28a]">ارسال سفارش در واتساپ</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="./js/luxe.js"></script>
+</body>
+</html>
