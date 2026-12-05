@@ -189,6 +189,6 @@ export function initCollection() {
     const asp = s.size.w / s.size.h;
     const k = asp < 1 ? 1.55 : 1;
     s.camera.position.set(s.pointer.sx * 0.5, 2.1 * k, 5.4 * k);
-    s.camera.lookAt(0, 0.75, -0.4);
+    s.camera.lookAt(0, 0.95, -0.4);
   };
 }

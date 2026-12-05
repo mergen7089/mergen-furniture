@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
     "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify",
-    "build:luxe": "esbuild src/luxe/index.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/luxe.js"
+    "build:luxe": "esbuild src/luxe/index.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/luxe.js",
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/css/luxe.css"
   },
   "keywords": [],
   "author": "",

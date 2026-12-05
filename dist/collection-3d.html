@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>کالکشن | مرگن</title>
   <meta name="description" content="همه‌ی قطعه‌های مرگن روی یک چرخ؛ هر قطعه از نقشه ساخته می‌شود.">
-  <link href="./css/style.css" rel="stylesheet">
+  <link href="./css/luxe.css" rel="stylesheet">
   <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
   <link href="./fonts/cormorant/cormorant.css" rel="stylesheet">
 </head>
@@ -27,13 +27,15 @@
     </nav>
   </header>
 
-  <!-- تیتر و انتخاب کالکشن -->
-  <div class="pointer-events-none absolute inset-x-0 top-20 z-20 px-5 md:top-24 md:px-10">
-    <div id="cols" class="pointer-events-auto mb-4 flex gap-2"></div>
-    <p class="text-xs tracking-[.3em] text-[#e8c987]">THE COLLECTION · <span id="count"></span></p>
-    <h1 id="colName" class="mt-1 text-4xl font-light leading-snug md:text-6xl"></h1>
-    <p class="font-[Cormorant_Garamond] text-2xl italic text-white/60"><span id="colEn"></span> <span id="colLine" class="font-[Vazirmatn] text-sm not-italic text-white/50"></span></p>
-    <div id="cats" class="pointer-events-auto mt-4 flex max-w-xl flex-wrap gap-2"></div>
+  <!-- تیتر و انتخاب کالکشن (پشت آن یک سایه‌ی تیره است تا قطعه‌های دور روی متن نیفتند) -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-[#050a08] via-[#050a08]/85 to-transparent px-5 pb-16 pt-20 md:px-10">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="cols" class="pointer-events-auto flex gap-2"></div>
+      <div id="cats" class="pointer-events-auto flex flex-wrap gap-2"></div>
+    </div>
+    <p class="mt-4 text-xs tracking-[.3em] text-[#e8c987]">THE COLLECTION · <span id="count"></span></p>
+    <h1 class="text-3xl font-light leading-snug md:text-5xl"><span id="colName"></span> <span id="colEn" class="font-[Cormorant_Garamond] text-2xl italic text-white/60 md:text-3xl"></span></h1>
+    <p id="colLine" class="mt-1 text-sm text-white/50"></p>
   </div>
 
   <!-- عکس واقعی کارگاه -->
