@@ -50,3 +50,7 @@ body.wl-page:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:
 @media(prefers-reduced-motion:reduce){.wl-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 html:not(.dark){--w-bg:#f4efe5;--w-panel:#fffdf8;--w-text:#241f18;--w-muted:#71685b;--w-line:rgba(36,31,24,.14);--w-gold:#9a7535;--w-green:#347e5d;--w-red:#b84f40}html:not(.dark) body.wl-page{background:radial-gradient(ellipse at 14% 0%,rgba(80,135,104,.13),transparent 38%),radial-gradient(ellipse at 92% 25%,rgba(181,143,79,.12),transparent 34%),var(--w-bg)}html:not(.dark) .wl-header{background:rgba(255,253,248,.88)}html:not(.dark) .wl-footer{background:rgba(255,253,248,.7)}html:not(.dark) .wl-photo{background:linear-gradient(145deg,#e7e0d2,#f8f5ed)}html:not(.dark) .wl-tool{color:var(--w-text)}
+
+
+/* Shared product/collection wishlist control */
+[data-wishlist-toggle]{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border:1px solid rgba(232,201,135,.55);border-radius:999px;background:rgba(5,10,8,.72);color:#e8c987;cursor:pointer;transition:.25s}[data-wishlist-toggle]:hover{transform:translateY(-2px);background:rgba(232,201,135,.1)}[data-wishlist-toggle].is-active{background:#e8c987;color:#16100a}[data-wishlist-toggle] svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}[data-wishlist-toggle].is-active svg{fill:currentColor}

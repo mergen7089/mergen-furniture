@@ -124,5 +124,48 @@ function bind() {
   $('#wlLang').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';sv('mergen-lang',lang);render();});
   addEventListener('storage',(e)=>{if(e.key===FAV_KEY||e.key===CART_KEY)render();});
 }
-function init() { migrate();initSiteChrome();bind();render(); }
-document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init,{once:true}):init();
+function initFavoriteSync() {
+  const buttons = $('[data-wishlist-toggle]');
+  if (!buttons.length) return;
+  const currentId = () => {
+    const go = $('#go');
+    if (go) {
+      const href = go.getAttribute('href') || '';
+      return new URL(href, location.href).searchParams.get('id');
+    }
+    return new URLSearchParams(location.search).get('id');
+  };
+  const paint = () => {
+    const id = currentId();
+    const active = !!id && favs().has(id);
+    buttons.forEach((button) => {
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', active ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها');
+      const label = button.querySelector('[data-wishlist-label]');
+      if (label) label.textContent = active ? 'ذخیره شده' : 'افزودن به علاقه‌مندی‌ها';
+    });
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const id = currentId();
+    if (!id) return;
+    toggleFav(id);
+    paint();
+  }));
+  addEventListener('storage', (event) => { if (event.key === FAV_KEY) paint(); });
+  const go = $('#go');
+  if (go) new MutationObserver(paint).observe(go, { attributes: true, attributeFilter: ['href'] });
+  paint();
+}
+function init() {
+  if (document.body.classList.contains('wl-page')) {
+    migrate();
+    initSiteChrome();
+    bind();
+    render();
+  }
+  initFavoriteSync();
+}
+document.readyState === 'loading'
+  ? document.addEventListener('DOMContentLoaded', init, { once: true })
+  : init();
