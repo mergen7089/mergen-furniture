@@ -30,6 +30,8 @@ const T = {
     contact:'Contact MERGEN', rights:'All rights reserved by MERGEN.', lang:'FA', million:'Million toman'
   }
 };
+const num = (n) => Number(n).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US');
+const price = (n) => num(n) + (lang === 'fa' ? ' تومان' : ' Toman');
 const catName = (id) => {
   const c = CATEGORIES.find((x) => x.id === id);
   return c ? (lang === 'fa' ? c.fa : c.en) : id;
@@ -65,37 +67,40 @@ function card(p, i) {
   const f = p.finishes[Math.min(finishChoice[p.id] || 0, p.finishes.length - 1)];
   const name = lang === 'fa' ? p.name : p.en;
   const photo = p.photos[0];
-  const materials = p.materials.slice(0,2).join(' · ');
-  const swatches = p.finishes.map((x,n) => '<button type="button" class="wl-swatch '+(x.id===f.id?'selected':'')+'" data-act="finish" data-index="'+n+'" style="--swatch:'+x.swatch+'" aria-label="'+x.fa+'" title="'+x.fa+'"></button>').join('');
+  const materials = lang === 'fa' ? p.materials.slice(0,2).join(' · ') : p.tag;
+  const finishLabel = lang === 'fa' ? f.fa : f.id;
+  const swatches = p.finishes.map((x,n) => '<button type="button" class="wl-swatch '+(x.id===f.id?'selected':'')+'" data-act="finish" data-index="'+n+'" style="--swatch:'+x.swatch+'" aria-label="'+(lang === 'fa' ? x.fa : x.id)+'" title="'+(lang === 'fa' ? x.fa : x.id)+'"></button>').join('');
   return '<article class="wl-card" data-id="'+p.id+'" style="--i:'+i+'">'+
     '<div class="wl-photo"><a href="product-3d.html?id='+p.id+'"><img src="./img/'+photo.src+'" alt="'+name+'" loading="lazy" class="'+(photo.studio?'studio':'')+'"></a>'+
-    '<span class="wl-index">MERGEN / '+fa(i+1).padStart(2,'۰')+'</span>'+
+    '<span class="wl-index">MERGEN / '+num(i+1).padStart(2, lang === 'fa' ? '۰' : '0')+'</span>'+
     '<button class="wl-heart" type="button" data-act="remove" aria-label="'+T[lang].remove+'"><svg viewBox="0 0 24 24"><path d="M20.8 4.8a5.4 5.4 0 0 0-7.6 0L12 6l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.4 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button>'+
     '<span class="wl-category">'+catName(p.cat)+'</span></div>'+
-    '<div class="wl-card-content"><p class="wl-kicker">'+p.en+'</p><div class="wl-name-price"><h2><a href="product-3d.html?id='+p.id+'">'+name+'</a></h2><b>'+money(p.price)+'</b></div>'+
-    '<p class="wl-materials">'+materials+'</p><div class="wl-swatches">'+swatches+'<span>'+f.fa+'</span></div>'+
+    '<div class="wl-card-content"><p class="wl-kicker">'+p.en+'</p><div class="wl-name-price"><h2><a href="product-3d.html?id='+p.id+'">'+name+'</a></h2><b>'+price(p.price)+'</b></div>'+
+    '<p class="wl-materials">'+materials+'</p><div class="wl-swatches">'+swatches+'<span>'+finishLabel+'</span></div>'+
     '<div class="wl-actions"><a href="product-3d.html?id='+p.id+'">'+(lang==='fa'?'جزئیات محصول':'View details')+' ↗</a>'+
     '<button type="button" data-act="cart" class="'+(cartHas(p.id)?'added':'')+'">'+(cartHas(p.id)?T[lang].added:T[lang].add)+'</button></div></div></article>';
 }
 function render() {
   const t=T[lang], all=PRODUCTS.filter((p)=>favoriteIds().includes(p.id)), items=list();
   $('#wlGrid').innerHTML=items.map(card).join('');
-  $('#wlCount').textContent=fa(all.length);$('#wlBudget').value=budget;
-  $('#wlTotal').textContent=all.length?money(all.reduce((s,p)=>s+p.price,0)):'—';
-  $('#wlInCart').textContent=fa(all.filter((p)=>cartHas(p.id)).length);
+  $('#wlCount').textContent=num(all.length);$('#wlBudget').value=budget;
+  $('#wlTotal').textContent=all.length?price(all.reduce((s,p)=>s+p.price,0)):'—';
+  $('#wlInCart').textContent=num(all.filter((p)=>cartHas(p.id)).length);
   const total=all.reduce((s,p)=>s+p.price,0), cap=budget*1000000, ratio=cap?total/cap:0;
-  $('#wlPercent').textContent=fa(Math.round(ratio*100))+'٪';
+  $('#wlPercent').textContent=num(Math.round(ratio*100))+(lang === 'fa' ? '٪' : '%');
   $('#wlRing').style.strokeDasharray=(Math.min(ratio,1)*326)+' 327';
   $('#wlRing').classList.toggle('over',ratio>1);
-  $('#wlBudgetMessage').textContent=!all.length?t.empty:(ratio>1?money(total-cap)+' '+t.over:money(cap-total)+' '+t.remaining);
+  $('#wlBudgetMessage').textContent=!all.length?t.empty:(ratio>1?price(total-cap)+' '+t.over:price(cap-total)+' '+t.remaining);
   const cats=[...new Set(all.map((p)=>p.cat))];
   $('#wlFilters').innerHTML='<button data-filter="all" class="'+(filter==='all'?'active':'')+'">'+t.all+' <small>'+fa(all.length)+'</small></button>'+
-    cats.map((c)=>'<button data-filter="'+c+'" class="'+(filter===c?'active':'')+'">'+catName(c)+' <small>'+fa(all.filter((p)=>p.cat===c).length)+'</small></button>').join('');
+    cats.map((c)=>'<button data-filter="'+c+'" class="'+(filter===c?'active':'')+'">'+catName(c)+' <small>'+num(all.filter((p)=>p.cat===c).length)+'</small></button>').join('');
   $('#wlEmpty').hidden=all.length>0; $('#wlGrid').hidden=all.length===0;
   $('#wlFilters').hidden=all.length===0; $('#wlSortWrap').hidden=all.length===0;
   $('#wlClear').disabled=!all.length; $('#wlAddAll').disabled=!all.length;
   $$('[data-i18n]').forEach((el)=>{const v=t[el.dataset.i18n];if(v)el.textContent=v;});
   $('#wlSort').value=sort; $('#wlLang').textContent=t.lang;
+  const budgetUnit = document.querySelector('[data-budget-unit]'); if (budgetUnit) budgetUnit.textContent = t.million;
+  const budgetUsage = document.querySelector('[data-budget-usage]'); if (budgetUsage) budgetUsage.textContent = lang === 'fa' ? 'از بودجه' : 'of budget';
   document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
   document.title=t.title+' | MERGEN';updateBadge();
 }
@@ -113,7 +118,7 @@ function bind() {
   $('#wlBudget').addEventListener('change',(e)=>{budget=Math.max(1,Number(e.target.value)||1);sv('mergen-budget',budget);render();});
   $('#wlAddAll').addEventListener('click',()=>{favoriteIds().map((id)=>PRODUCTS.find((p)=>p.id===id)).filter(Boolean).forEach(add);render();toast(T[lang].allAdded);});
   $('#wlClear').addEventListener('click',()=>{favoriteIds().forEach(toggleFav);render();toast(T[lang].cleared);});
-  $('#wlCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(favoriteIds().map((id)=>{const p=PRODUCTS.find((x)=>x.id===id);return (lang==='fa'?p.name:p.en)+' — '+money(p.price);}).join('\n'));toast(T[lang].copied);}catch{toast(T[lang].copyFailed);}});
+  $('#wlCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(favoriteIds().map((id)=>{const p=PRODUCTS.find((x)=>x.id===id);return (lang==='fa'?p.name:p.en)+' — '+price(p.price);}).join('\n'));toast(T[lang].copied);}catch{toast(T[lang].copyFailed);}});
   $('#wlLang').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';sv('mergen-lang',lang);render();});
   addEventListener('storage',(e)=>{if(e.key===FAV_KEY||e.key===CART_KEY)render();});
 }
