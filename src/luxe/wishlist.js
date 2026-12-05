@@ -4,7 +4,7 @@ import { initSiteChrome } from './chrome.js';
 
 const T = {
   fa: {
-    title:'علاقه‌مندی‌های من', home:'خانه', collection:'کالکشن', eyebrow:'MY SPACE / WISHLIST',
+    title:'علاقه‌مندی‌های من', home:'خانه', collection:'کالکشن', customOrder:'سفارش سفارشی', summaryEyebrow:'YOUR ROOM / BUDGET', eyebrow:'MY SPACE / WISHLIST',
     lead:'قطعه‌هایی که', accent:'انتخاب کرده‌اید.', intro:'انتخاب‌هایتان را کنار هم ببینید، بودجه را بسنجید و هر زمان آماده بودید به سبد خرید اضافه کنید.',
     all:'همه', sort:'مرتب‌سازی', newest:'آخرین انتخاب', low:'قیمت: کم به زیاد', high:'قیمت: زیاد به کم',
     emptyTitle:'هنوز محصولی انتخاب نکرده‌اید', emptyText:'در کالکشن یا صفحه‌ی هر محصول، قلب را بزنید تا انتخابتان اینجا ذخیره شود.',
@@ -17,7 +17,7 @@ const T = {
     contact:'تماس با مرگن', rights:'تمام حقوق برای مرگن محفوظ است.', lang:'EN', million:'میلیون تومان'
   },
   en: {
-    title:'My Wishlist', home:'Home', collection:'Collection', eyebrow:'MY SPACE / WISHLIST',
+    title:'My Wishlist', home:'Home', collection:'Collection', customOrder:'Custom order', summaryEyebrow:'YOUR ROOM / BUDGET', eyebrow:'MY SPACE / WISHLIST',
     lead:'Pieces you', accent:'have chosen.', intro:'Review your selection, check the budget, and add your pieces to the cart whenever you are ready.',
     all:'All', sort:'Sort by', newest:'Recently added', low:'Price: low to high', high:'Price: high to low',
     emptyTitle:'Your wishlist is waiting', emptyText:'Tap the heart on any product or collection item to save it here.',
@@ -99,6 +99,8 @@ function render() {
   $('#wlClear').disabled=!all.length; $('#wlAddAll').disabled=!all.length;
   $$('[data-i18n]').forEach((el)=>{const v=t[el.dataset.i18n];if(v)el.textContent=v;});
   $('#wlSort').value=sort; $('#wlLang').textContent=t.lang;
+  const summaryTitle = document.querySelector('[data-summary-eyebrow]'); if (summaryTitle) summaryTitle.textContent = t.summaryEyebrow;
+
   const budgetUnit = document.querySelector('[data-budget-unit]'); if (budgetUnit) budgetUnit.textContent = t.million;
   const budgetUsage = document.querySelector('[data-budget-usage]'); if (budgetUsage) budgetUsage.textContent = lang === 'fa' ? 'از بودجه' : 'of budget';
   document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
