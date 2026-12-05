@@ -8,7 +8,9 @@
     "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify",
     "build:luxe": "esbuild src/luxe/index.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/luxe.js",
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/css/luxe.css",
-    "chrome": "node scripts/inject-chrome.mjs"
+    "chrome": "node scripts/inject-chrome.mjs",
+    "build:wishlist": "esbuild src/luxe/wishlist.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/wishlist.js",
+    "build:all": "npm run build && npm run build:luxe && npm run build:wishlist && npm run build:css"
   },
   "keywords": [],
   "author": "",
