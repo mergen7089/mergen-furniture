@@ -8,7 +8,9 @@
     "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify",
     "build:luxe": "esbuild src/luxe/index.js --bundle --minify --format=iife --target=es2020 --outfile=dist/js/luxe.js",
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/css/luxe.css",
-    "chrome": "node scripts/inject-chrome.mjs"
+    "chrome": "node scripts/inject-chrome.mjs",
+    "build:site": "esbuild src/site/entries/*.js --bundle --format=iife --target=es2020 --outdir=dist/js/pages",
+    "dev:site": "npm run build:site -- --watch"
   },
   "keywords": [],
   "author": "",
