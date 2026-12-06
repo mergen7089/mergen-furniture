@@ -1,0 +1,38 @@
+/* ==========================================================================
+   SECTION 09 CONTACT / SOCIALS
+   ========================================================================== */
+@layer components {
+  .c-article {
+    @apply py-[23px] px-[25px] border border-[rgba(255,255,255,.07)] border-solid gap-[18px] flex items-center rounded-[18px] bg-transparent bg-[image:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.008))] [transition:transform_.65s_cubic-bezier(.16,1,.3,1),border-color_.5s_ease,background_.5s_ease,box-shadow_.6s_ease] min-h-0 [flex:1] will-change-[transform] mx600:p-[22px] hover:border-[rgba(16,185,129,.23)] hover:bg-transparent hover:bg-[image:linear-gradient(135deg,rgba(16,185,129,.065),rgba(255,255,255,.01))] hover:[transform:translateX(-5px)] hover:shadow-[0_18px_45px_rgba(0,0,0,.2)] light:border-(color:--line) light:bg-transparent light:bg-[image:linear-gradient(135deg,#fff,var(--surface-2))] light:hover:border-[rgba(255,106,77,.32)] light:hover:bg-transparent light:hover:bg-[image:linear-gradient(135deg,rgba(255,106,77,.1),#fff)] light:hover:shadow-[0_16px_40px_rgba(36,28,21,.1)] hover:light:border-(color:--line) hover:light:bg-[image:linear-gradient(135deg,#fff,var(--surface-2))] mx900:min-h-[105px];
+  }
+  .c-div-2 {
+    @apply border border-[rgba(16,185,129,.1)] border-solid w-[46px] h-[46px] [flex:0_0_46px] grid place-items-center rounded-[13px] bg-[rgba(16,185,129,.08)] text-[#10b981] [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),background_.45s_ease] group-hover/mc-location:bg-[rgba(16,185,129,.13)] group-hover/mc-location:[transform:scale(1.06)_rotate(-3deg)] light:border-[rgba(14,168,147,.18)] light:bg-[rgba(14,168,147,.12)] light:group-hover/mc-location:bg-[rgba(255,106,77,.18)] group-hover/mc-location:light:bg-[rgba(16,185,129,.13)] light:text-(color:--brown-deep)!;
+  }
+  .c-small {
+    @apply text-[8px] tracking-[.22em] text-[#10b981] light:text-(color:--brown-deep)!;
+  }
+  .c-h3 {
+    @apply mx-0 mt-[6px] mb-[4px] text-[18px] font-normal light:text-(color:--ink);
+  }
+  .c-p {
+    @apply m-0 text-[rgba(255,255,255,.38)] text-[10px] leading-[1.9] light:text-(color:--ink-soft);
+  }
+  .c-a-4 {
+    @apply gap-[8px] inline-flex mt-[8px] text-[#10b981] text-[9px] no-underline [transition:transform_.4s_ease] items-center will-change-[transform] light:text-(color:--brown-deep)! hover:[transform:translateX(-4px)];
+  }
+  .c-b {
+    @apply font-normal [transition:transform_.4s_ease] group-hover/a:[transform:translateX(-4px)];
+  }
+  .c-a-5 {
+    @apply gap-[10px] grid grid-cols-[32px_1fr_auto_18px] items-center min-h-[62px] border-b-[1px] [border-bottom-style:solid] border-b-[rgba(255,255,255,.055)] text-[#fff] no-underline [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),padding_.55s_cubic-bezier(.2,.8,.2,1),color_.4s_ease,border-color_.4s_ease] will-change-[transform] mx600:grid-cols-[32px_1fr_auto_16px] hover:border-[rgba(16,185,129,.18)] hover:text-[#fff] hover:[transform:translateX(-5px)] hover:pr-[5px] light:border-(color:--line) light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.32)] light:hover:text-(color:--ink) hover:light:border-(color:--line) hover:light:text-(color:--ink);
+  }
+  .c-fa-brands {
+    @apply border! border-[rgba(255,255,255,.07)]! border-solid! w-[30px]! h-[30px]! grid! place-items-center! rounded-[9px]! text-[#6d7973]! text-[13px]! [transition:color_.45s_ease,background_.45s_ease,border-color_.45s_ease,transform_.5s_cubic-bezier(.2,.8,.2,1)]! group-hover/mc-social-line:border-[rgba(16,185,129,.2)]! group-hover/mc-social-line:text-[#8ee8c8]! group-hover/mc-social-line:bg-[rgba(16,185,129,.08)]! group-hover/mc-social-line:[transform:scale(1.06)]! light:border-(color:--line)! light:text-(color:--ink-soft)! light:bg-[#fff]! light:group-hover/mc-social-line:border-[rgba(255,106,77,.25)]! light:group-hover/mc-social-line:text-(color:--accent)! light:group-hover/mc-social-line:bg-[rgba(255,106,77,.1)]! group-hover/mc-social-line:light:border-(color:--line)! group-hover/mc-social-line:light:text-(color:--ink-soft)! group-hover/mc-social-line:light:bg-[#fff]!;
+  }
+  .c-small-2 {
+    @apply text-[8px] text-[rgba(255,255,255,.25)] [direction:ltr] light:text-(color:--ink-soft) light:opacity-[.75];
+  }
+  .c-b-2 {
+    @apply text-[13px] font-normal text-[#10b981] opacity-[.35] [transition:transform_.45s_ease,opacity_.4s_ease] light:text-(color:--brown-deep)! group-hover/mc-social-line:opacity-100 group-hover/mc-social-line:[transform:translateX(-4px)];
+  }
+}

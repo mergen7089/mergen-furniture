@@ -1,0 +1,425 @@
+/* ==========================================================================
+   SECTION 07 SOFASPACE
+   ========================================================================== */
+.mg-material-space h2 b {
+  font-size: .45em;
+  color: #79d6aa;
+  font-weight: 300;
+}
+/* MATERIAL-TO-SPACE — کاملاً CSS دستی (طبق درخواست) */
+
+.mg-material-space em {
+  font-style: normal;
+  color: #79d6aa;
+}
+
+.mg-material-space {
+  min-height: 50vh;
+  height: 50vh;
+  background: #07100d;
+  color: #f5f3ee;
+  display: grid;
+  place-items: center;
+  padding: 50px 5vw;
+  text-align: center;
+}
+
+.mg-material-space h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px,2vw,32px);
+  font-size: clamp(28px,5vw,72px);
+  font-weight: 300;
+  letter-spacing: .03em;
+  margin: 18px 0;
+}
+
+.mg-material-space p {
+  max-width: 650px;
+  margin: auto;
+  color: rgba(245,243,238,.55);
+  line-height: 2;
+  font-size: 14px;
+}
+
+@media (max-width:700px) {
+  .mg-material-space {
+    height: 45vh;
+    min-height: 360px;
+  }
+}
+
+@media (max-width:700px) {
+  .mg-material-space h2 {
+    flex-wrap: wrap;
+  }
+}
+
+.mg-material-space {
+  height: 620vh;
+  min-height: 0;
+  background: #07100d;
+  color: #f5f3ee;
+  padding: 0;
+  text-align: initial;
+  display: block;
+}
+
+.mg-ms-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.mg-ms-copy {
+  position: absolute;
+  z-index: 5;
+  right: 7vw;
+  top: 12vh;
+  max-width: 520px;
+}
+
+.mg-ms-copy h2 {
+  font-size: clamp(40px,6vw,82px);
+  font-weight: 300;
+  line-height: 1.05;
+  margin: 14px 0;
+}
+
+.mg-ms-copy h2 em {
+  font-style: normal;
+  color: #79d6aa;
+}
+
+.mg-ms-copy p {
+  color: rgba(245,243,238,.58);
+  line-height: 2;
+  font-size: 14px;
+  max-width: 440px;
+}
+
+.mg-ms-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.mg-ms-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(.82);
+  transform: scale(1.04);
+  transition: background-image .35s ease,transform 1s ease;
+}
+
+.mg-ms-visual:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(4,9,7,.72),rgba(4,9,7,.2) 52%,rgba(4,9,7,.82));
+}
+
+.mg-ms-stage {
+  position: absolute;
+  z-index: 4;
+  left: 7vw;
+  bottom: 15vh;
+  max-width: 460px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .65s ease,transform .65s ease;
+}
+
+.mg-ms-stage.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.mg-ms-stage small {
+  display: block;
+  color: #79d6aa;
+  letter-spacing: .28em;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.mg-ms-stage strong {
+  display: block;
+  font-size: clamp(28px,4vw,56px);
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.mg-ms-stage span {
+  font-size: 13px;
+  color: rgba(245,243,238,.62);
+}
+
+.mg-ms-progress {
+  position: absolute;
+  z-index: 6;
+  left: 7vw;
+  right: 7vw;
+  bottom: 8vh;
+  height: 2px;
+  background: rgba(255,255,255,.16);
+}
+
+.mg-ms-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #79d6aa;
+  transition: width .25s ease;
+}
+
+html:not(.dark) .mg-material-space {
+  background: #eee9df !important;
+  color: #2d251d;
+}
+
+html:not(.dark) .mg-ms-copy p,
+html:not(.dark) .mg-ms-stage span {
+  color: rgba(45,37,29,.62);
+}
+
+html:not(.dark) .mg-ms-visual:after {
+  background: linear-gradient(90deg,rgba(238,233,223,.76),rgba(238,233,223,.12) 52%,rgba(20,16,12,.62));
+}
+
+html:not(.dark) .mg-ms-stage small {
+  color: #5a3b24 !important;
+}
+
+#material-space {
+  position: relative !important;
+  display: block !important;
+  height: 620vh !important;
+  min-height: 620vh !important;
+  background: #07100d !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  z-index: 5 !important;
+}
+
+#material-space .mg-ms-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  display: block !important;
+  visibility: visible !important;
+  z-index: 6 !important;
+}
+
+#material-space .mg-ms-visual {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  z-index: 1 !important;
+}
+
+#material-space .mg-ms-image {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 0 !important;
+}
+
+#material-space .mg-ms-copy {
+  display: block !important;
+  visibility: visible !important;
+  z-index: 8 !important;
+}
+
+#material-space .mg-ms-stage {
+  z-index: 8 !important;
+}
+
+#material-space .mg-ms-progress {
+  z-index: 9 !important;
+}
+
+#material-space .mg-ms-visual:after {
+  z-index: 2 !important;
+}
+
+#material-space {
+  display: block !important;
+  position: relative !important;
+  height: 600vh !important;
+  min-height: 600vh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: clip !important;
+  background: #07100d !important;
+  color: #f5f3ee !important;
+}
+
+#material-space .mg-ms-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  display: block !important;
+  overflow: hidden !important;
+  background: #07100d !important;
+  isolation: isolate !important;
+}
+
+#material-space .mg-ms-visual {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  overflow: hidden !important;
+  z-index: 0 !important;
+}
+
+#material-space .mg-ms-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center !important;
+  z-index: 0 !important;
+}
+
+#material-space .mg-ms-visual:after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(90deg,rgba(3,9,6,.78),rgba(3,9,6,.34) 58%,rgba(3,9,6,.78)) !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+#material-space .mg-ms-copy {
+  position: absolute !important;
+  right: 7vw !important;
+  top: 11vh !important;
+  left: auto !important;
+  z-index: 3 !important;
+  display: block !important;
+  max-width: min(520px,82vw) !important;
+  color: #f5f3ee !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#material-space .mg-ms-copy h2 {
+  font-size: clamp(38px,5vw,76px) !important;
+  color: #f5f3ee !important;
+  line-height: 1.15 !important;
+}
+
+#material-space .mg-ms-copy p {
+  color: rgba(245,243,238,.8) !important;
+}
+
+#material-space .mg-ms-stage {
+  position: absolute !important;
+  left: 7vw !important;
+  right: auto !important;
+  bottom: 15vh !important;
+  z-index: 3 !important;
+  display: block !important;
+  visibility: visible !important;
+  max-width: min(560px,84vw) !important;
+  color: #fff !important;
+  opacity: 0 !important;
+  transform: translateY(25px) !important;
+  transition: opacity .55s ease,transform .55s ease !important;
+  pointer-events: none !important;
+}
+
+#material-space .mg-ms-stage.is-active {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+
+#material-space .mg-ms-stage small {
+  display: block !important;
+  color: #9ae8c5 !important;
+  font-size: 11px !important;
+  letter-spacing: .2em !important;
+  margin-bottom: 14px !important;
+}
+
+#material-space .mg-ms-stage strong {
+  display: block !important;
+  color: #fff !important;
+  font-size: clamp(30px,4.2vw,58px) !important;
+  font-weight: 400 !important;
+  margin-bottom: 12px !important;
+}
+
+#material-space .mg-ms-stage span {
+  display: block !important;
+  color: rgba(255,255,255,.8) !important;
+  font-size: 15px !important;
+  line-height: 1.9 !important;
+}
+
+#material-space .mg-ms-progress {
+  position: absolute !important;
+  left: 7vw !important;
+  right: 7vw !important;
+  bottom: 7vh !important;
+  height: 3px !important;
+  z-index: 5 !important;
+  background: rgba(255,255,255,.3) !important;
+}
+
+#material-space .mg-ms-progress i {
+  display: block !important;
+  height: 100% !important;
+  background: #79d6aa !important;
+  transition: width .2s linear !important;
+}
+
+@media (max-width:700px) {
+  #material-space {
+    height: 600vh !important;
+    min-height: 600vh !important;
+  }
+}
+
+@media (max-width:700px) {
+  #material-space .mg-ms-copy {
+    top: 9vh !important;
+    right: 6vw !important;
+    left: 6vw !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width:700px) {
+  #material-space .mg-ms-stage {
+    left: 6vw !important;
+    right: 6vw !important;
+    bottom: 14vh !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width:700px) {
+  #material-space .mg-ms-progress {
+    left: 6vw !important;
+    right: 6vw !important;
+  }
+}

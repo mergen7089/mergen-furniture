@@ -1,0 +1,16 @@
+/* ==========================================================================
+   SECTION 15B GROWING ROOM
+   ========================================================================== */
+/* (این بخش استایل دستی ندارد؛ همه با کلاس‌های Tailwind داخل HTML است) */
+
+/* لایت‌مود Growing Room (قبلاً تعریف نشده بود). متن‌های روی خودِ عکس (.mg-grow-media) سفید می‌مانند */
+html:not(.dark) #mg-growing-room { background: var(--bg) !important; color: var(--ink); }
+html:not(.dark) #mg-growing-room [class*="bg-emerald-9"] { background-color: rgba(255,182,39,.22); }
+html:not(.dark) #mg-growing-room [class*="text-white/"]:not(.mg-grow-media *) { color: var(--ink-soft) !important; }
+html:not(.dark) #mg-growing-room [class*="text-white"]:not([class*="text-white/"]):not(.mg-grow-media *) { color: var(--ink) !important; }
+html:not(.dark) #mg-growing-room [class*="text-emerald-"]:not(.mg-grow-media *) { color: var(--accent) !important; }
+html:not(.dark) #mg-growing-room [class*="bg-emerald-4"]:not(.mg-grow-media *) { background-color: var(--accent); }
+html:not(.dark) #mg-growing-room [class*="border-white"]:not(.mg-grow-media *) { border-color: var(--line) !important; }
+html:not(.dark) #mg-growing-room [class*="bg-white/"]:not(.mg-grow-media *) { background-color: rgba(36,28,21,.05) !important; }
+html:not(.dark) #mg-growing-room [class*="bg-black/"]:not(.mg-grow-media *) { background-color: rgba(36,28,21,.06) !important; }
+html:not(.dark) #mg-growing-room .mg-grow-media { border-color: var(--line); box-shadow: 0 24px 70px rgba(36,28,21,.16); }

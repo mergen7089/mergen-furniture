@@ -1,0 +1,113 @@
+/* ==========================================================================
+   PAGE · COLLECTION (موقت)  —  فایل: collection.html
+   همه‌ی قوانین این صفحه با [data-page="collection"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
+   ========================================================================== */
+[data-page="collection"] {
+  --mergen-black: #080908;
+  --mergen-panel: #0d0f0e;
+  --mergen-line: #8d7950;
+  --mergen-gold: #c1a96f;
+  --mergen-cream: #e8dfca;
+}
+@keyframes collection-reveal {to {
+                opacity: 1;
+                transform: translateY(0);
+            }}
+@keyframes collection-materialMarquee {from {
+                        transform: translateX(0);
+                    }
+
+                    to {
+                        transform: translateX(-50%);
+                    }}
+[data-page="collection"] * {
+  box-sizing: border-box;
+}
+html[data-page="collection"] {
+  scroll-behavior: smooth;
+}
+[data-page="collection"] body {
+  margin: 0;
+  background: #080908;
+  color: #e8dfca;
+  font-family: Arial, Tahoma, sans-serif;
+}
+[data-page="collection"] .serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+[data-page="collection"] .gold {
+  color: #c1a96f;
+}
+[data-page="collection"] .product-card {
+  position: relative;
+}
+[data-page="collection"] .product-image {
+  transition:
+                transform 1s cubic-bezier(.2, .7, .2, 1),
+                filter 1s ease;
+}
+[data-page="collection"] .product-card:hover .product-image {
+  transform: scale(1.035);
+  filter: brightness(1.08);
+}
+[data-page="collection"] .product-info {
+  transition: transform .5s ease;
+}
+[data-page="collection"] .product-card:hover .product-info {
+  transform: translateY(-3px);
+}
+[data-page="collection"] .product-name {
+  transition: color .35s ease;
+}
+[data-page="collection"] .product-card:hover .product-name {
+  color: #c1a96f;
+}
+[data-page="collection"] .filter-item {
+  transition:
+                color .3s ease,
+                padding-right .3s ease;
+}
+[data-page="collection"] .filter-item:hover {
+  color: #fff;
+  padding-right: 5px;
+}
+[data-page="collection"] .filter-item.active {
+  color: #e8dfca;
+}
+[data-page="collection"] .color-dot {
+  transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+}
+[data-page="collection"] .color-dot:hover {
+  transform: scale(1.12);
+}
+[data-page="collection"] .room-image {
+  transition:
+                transform .8s cubic-bezier(.2, .7, .2, 1),
+                filter .6s ease;
+}
+[data-page="collection"] .room-card:hover .room-image {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+[data-page="collection"] .room-title {
+  transition: color .3s ease;
+}
+[data-page="collection"] .room-card:hover .room-title {
+  color: #c1a96f;
+}
+[data-page="collection"] ::-webkit-scrollbar {
+  width: 5px;
+}
+[data-page="collection"] ::-webkit-scrollbar-track {
+  background: #080908;
+}
+[data-page="collection"] ::-webkit-scrollbar-thumb {
+  background: #756544;
+}
+[data-page="collection"] .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: collection-reveal .8s ease forwards;
+}

@@ -1,0 +1,13 @@
+/* ==========================================================================
+   SECTION 02 PHILOSOPHY
+   ========================================================================== */
+@layer components {
+  .c-span {
+    @apply border-l-[1px] [border-left-style:solid] border-l-[rgba(245,243,238,.18)] pl-[28px] mx700:pl-[14px];
+  }
+}
+
+/* متن‌ها سمت چپ */
+.mg-phil-copy { align-items: flex-end; text-align: left; }
+.mg-phil-copy > p { margin-inline: 0; }
+.mg-phil-copy > div { justify-content: flex-start; direction: ltr; }

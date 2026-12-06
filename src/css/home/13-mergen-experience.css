@@ -1,0 +1,39 @@
+/* ==========================================================================
+   SECTION 13 MERGEN EXPERIENCE
+   ========================================================================== */
+@layer components {
+  .c-me-item {
+    @apply py-[18px] px-[20px] border border-transparent border-solid gap-[12px] will-change-[transform] min-h-[96px] relative w-full grid grid-cols-[42px_1fr_25px] items-center rounded-[16px] bg-transparent text-[#59635e] text-right font-[family-name:inherit] cursor-pointer [transition:color_.55s_cubic-bezier(.2,.8,.2,1),background_.55s_cubic-bezier(.2,.8,.2,1),border-color_.55s_ease,transform_.55s_cubic-bezier(.2,.8,.2,1),box-shadow_.55s_ease] mx600:min-h-[78px] [&.active]:border-[rgba(16,185,129,.18)] [&.active]:bg-transparent [&.active]:bg-[image:linear-gradient(135deg,rgba(16,185,129,.105),rgba(255,255,255,.018))] [&.active]:text-[#fff] [&.active]:shadow-[inset_0_0_35px_rgba(16,185,129,.025),0_12px_35px_rgba(0,0,0,.15)] light:[&.active]:border-[rgba(255,106,77,.3)] light:[&.active]:bg-transparent light:[&.active]:bg-[image:linear-gradient(135deg,rgba(255,106,77,.13),rgba(255,255,255,.5))] light:[&.active]:text-(color:--ink) light:[&.active]:shadow-[inset_0_0_30px_rgba(255,106,77,.04),0_10px_28px_rgba(36,28,21,.08)] hover:bg-[rgba(255,255,255,.035)] hover:text-[#fff] hover:[transform:translateY(-3px)] light:hover:bg-[rgba(36,28,21,.035)] light:hover:text-(color:--ink) [&.active]:hover:bg-transparent [&.active]:hover:light:bg-transparent [&.active]:hover:light:text-(color:--ink) light:text-(color:--ink-soft) hover:light:text-(color:--ink-soft) [&.active]:light:text-(color:--ink-soft) [&.active]:after:inset-x-[12px] [&.active]:after:content-[''] [&.active]:after:absolute [&.active]:after:top-auto [&.active]:after:bottom-0 [&.active]:after:w-full [&.active]:after:rounded-[20px] [&.active]:after:bg-[#10b981] [&.active]:after:shadow-[0_0_14px_rgba(16,185,129,.7)] [&.active]:after:h-[2px] light:[&.active]:after:bg-(color:--accent);
+  }
+  .c-span-5 {
+    @apply [align-self:start] pt-[4px] text-[#3f4945] text-[10px] [transition:color_.45s_ease] group-[.active]/me-item:text-[#10b981] light:text-(color:--ink-soft) light:opacity-[.65] light:group-[.active]/me-item:text-(color:--accent) group-[.active]/me-item:light:text-[#10b981];
+  }
+  .c-me-item-copy {
+    @apply gap-[6px] flex flex-col items-start;
+  }
+  .c-small-3 {
+    @apply text-[#10b981] text-[8px] tracking-[.2em] opacity-[.65] light:text-[#5a3b24]!;
+  }
+  .c-strong {
+    @apply text-inherit text-[16px] font-normal [transition:transform_.5s_cubic-bezier(.2,.8,.2,1),font-size_.5s_ease] group-[.active]/me-item:text-[18px] group-[.active]/me-item:font-medium group-[.active]/me-item:[transform:translateX(-4px)];
+  }
+  .c-span-6 {
+    @apply opacity-0 text-[#10b981] text-[19px] [transform:translateX(8px)] [transition:opacity_.45s_ease,transform_.55s_cubic-bezier(.2,.8,.2,1)] group-[.active]/me-item:opacity-100 group-[.active]/me-item:[transform:translateX(0)] light:text-(color:--accent2);
+  }
+}
+.mergen-experience .me-item-copy em {
+  color: #ffffff35;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1.8;
+  transition: .35s;
+}
+@media (max-width:600px) {
+  .mergen-experience .me-item-copy em {
+    font-size: 9px;
+  }
+}
+
+/* لایت‌مود: عنوان و متن روی عکس سفید و خوانا */
+html:not(.dark) #tabs #meVisualTitle { color: #fff !important; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+html:not(.dark) #tabs :is(#meVisualDesc, #meVisualIndex) { color: rgba(255,255,255,.82) !important; }

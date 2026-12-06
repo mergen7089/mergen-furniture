@@ -1,0 +1,215 @@
+
+/* سازگاری با Tailwind v3 (صفحه‌های قدیمی با CDN v3 طراحی شده بودند): رنگ پیش‌فرض border */
+@layer base {
+  html[data-page]:not([data-page="home"]) *, html[data-page]:not([data-page="home"]) ::after, html[data-page]:not([data-page="home"]) ::before {
+    border-color: #e5e7eb;
+  }
+}
+
+/* ==========================================================================
+   PART 1 · GLOBAL — متغیرهای رنگ، ریست‌ها، انیمیشن‌های سراسری
+   برای پیدا کردن هر بخش: «SECTION nn» را جست‌وجو کن (همان اسم در main.js هم هست)
+   ========================================================================== */
+/* BASE — ریست‌ها، متغیرهای رنگ، اسکرول‌بار و استایل‌های سراسری تگ‌ها (داخل @layer base) */
+
+@layer base {
+  :root {
+    --bg: #FBF0DD;
+    --surface: #FFFFFF;
+    --surface-2: #F6E2C2;
+    --surface-3: #F8E8CC;
+    --ink: #241C15;
+    --ink-soft: #7C6C58;
+    --line: rgba(36,28,21,.10);
+    --accent: #FF6A4D;
+    --accent-light: #FF9478;
+    --accent-deep: #D6431F;
+    --btn-red: #FF8A78;        /* دکمه‌های قرمز لایت‌مود: روشن‌تر، نزدیک به گلبهی */
+    --btn-red-hover: #F4705D;
+    --accent2: #0EA893;
+    --accent2-light: #4FD6C0;
+    --accent2-deep: #077C6C;
+    --accent3: #FFB627;
+    --accent4: #C4406B;
+    --brand-green: var(--btn-red);   /* رنگ دکمه‌های لایت‌مود (قبلاً مستقیم --accent بود) */
+    --light-mode: #FFF9F0;
+    --cream: var(--surface-2);
+    --green: var(--brand-green);
+    --black: var(--ink);
+    --gray: var(--ink-soft);
+    --ticker-bg: #0b1a15;
+    --ticker-ink: #e9e2d3;
+    --ticker-accent: #79d6aa;
+  }
+
+  .dark {
+    --bg: #07100d;
+    --surface: #09120f;
+    --surface-2: #0b1511;
+    --ink: #f4f7f4;
+    --ink-soft: #a9b7af;
+    --line: rgba(169,183,175,.15);
+    --accent: #79d6aa;
+    --accent-light: #8ee8c8;
+    --accent-deep: #173b32;
+    --brand-green: #1c4b3d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    color: #111;
+    background: #fff;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-2) var(--bg);
+  }
+
+  .dark html {
+    scrollbar-color: var(--accent-deep) var(--bg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 20px;
+    border: 2px solid var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--accent-deep);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+
+  button {
+    font: inherit;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  body.canvas-open {
+    overflow: hidden;
+  }
+
+  html:not(.dark) {
+    scrollbar-color: #7a6750 #e6e0d6;
+  }
+
+  html:not(.dark)::-webkit-scrollbar-track {
+    background: #e6e0d6;
+  }
+
+  html:not(.dark)::-webkit-scrollbar-thumb {
+    background: #7a6750;
+    border-color: #e6e0d6;
+  }
+
+  html:not(.dark)::-webkit-scrollbar-thumb:hover {
+    background: #5a3b24;
+  }
+
+  .dark {
+    scrollbar-color: #79d6aa #07110d;
+  }
+
+  .dark::-webkit-scrollbar-track {
+    background: #07110d;
+  }
+
+  .dark::-webkit-scrollbar-thumb {
+    background: #79d6aa;
+    border-color: #07110d;
+  }
+
+  .dark::-webkit-scrollbar-thumb:hover {
+    background: #9ae8c5;
+  }
+
+  html:not(.dark) {
+    --brown-deep: #4a2c17;
+    --accent-deep: #F2593B;
+    --accent2: var(--brown-deep);
+    --accent2-light: #7a4a2a;
+    --accent2-deep: #3a2010;
+  }
+}
+
+/* KEYFRAMES — انیمیشن‌های سراسری */
+
+@keyframes mergenIn {
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes supportPulse {
+    0% {
+        opacity: .7;
+        transform: scale(.98)
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(1.16)
+    }
+}
+
+@keyframes mg-ticker-move {
+    from { transform: translateX(0) }
+    to { transform: translateX(-50%) }
+}
+
+@keyframes mgPhilA{0%{opacity:0;transform:translate3d(12%,0,0) scale(1.04)}18%{opacity:1;transform:translate3d(0,0,0) scale(1)}48%{opacity:1;transform:translate3d(0,0,0) scale(1.015)}82%{opacity:.95;transform:translate3d(-12%,0,0) scale(1.04)}100%{opacity:0;transform:translate3d(-16%,0,0) scale(1.05)}}
+
+@keyframes mgPhilB{0%{opacity:0;transform:translate3d(-12%,0,0) scale(1.04)}18%{opacity:1;transform:translate3d(0,0,0) scale(1)}48%{opacity:1;transform:translate3d(0,0,0) scale(1.015)}82%{opacity:.95;transform:translate3d(12%,0,0) scale(1.04)}100%{opacity:0;transform:translate3d(16%,0,0) scale(1.05)}}

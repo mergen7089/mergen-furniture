@@ -1,0 +1,99 @@
+/* ==========================================================================
+   PAGE · REGISTER  —  فایل: register.html
+   همه‌ی قوانین این صفحه با [data-page="register"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
+   ========================================================================== */
+[data-page="register"] {
+  --mergen: #79D6AA;
+  --ink: #07100D;
+  --pg-font-sans: Vazirmatn, Tahoma, sans-serif;
+}
+@keyframes register-float {50%{transform:translate3d(25px,-20px) rotate(8deg)}}
+@keyframes register-float2 {50%{transform:translate3d(-20px,25px) rotate(-7deg)}}
+@keyframes register-enter {from{opacity:0;transform:translateY(35px) scale(.96);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes register-enter2 {from{opacity:0;transform:translateX(-45px) scale(.96);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes register-spin {to{transform:rotate(360deg)}}
+@keyframes register-reveal {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[data-page="register"] * {
+  box-sizing:border-box;
+}
+html[data-page="register"] {
+  scroll-behavior:smooth;
+}
+[data-page="register"] body {
+  font-family:Vazirmatn,Tahoma,sans-serif;
+}
+[data-page="register"] .bg-scene {
+  background-image:linear-gradient(90deg,rgba(4,10,8,.78),rgba(4,10,8,.48)),url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=2200&q=85');
+  background-size:cover;
+  background-position:center;
+}
+html.dark[data-page="register"] .bg-scene {
+  background-image:linear-gradient(90deg,rgba(3,8,6,.82),rgba(3,8,6,.50)),url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=2200&q=85');
+}
+html:not(.dark)[data-page="register"] .bg-scene {
+  background-image:linear-gradient(90deg,rgba(246,244,239,.80),rgba(246,244,239,.38)),url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=2200&q=85');
+}
+[data-page="register"] .noise:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.055;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+[data-page="register"] .orbit {
+  animation:register-float 8s ease-in-out infinite;
+}
+[data-page="register"] .orbit2 {
+  animation:register-float2 11s ease-in-out infinite;
+}
+[data-page="register"] .enter {
+  animation:register-enter .95s cubic-bezier(.16,1,.3,1) both;
+}
+[data-page="register"] .enter2 {
+  animation:register-enter2 1.2s .12s cubic-bezier(.16,1,.3,1) both;
+}
+[data-page="register"] .light-path {
+  position:absolute;
+  inset:-1px;
+  border-radius:30px;
+  padding:1px;
+  background:conic-gradient(from 0deg,transparent 0 55%,#79D6AA 65%,transparent 78%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  animation:register-spin 5.5s linear infinite;
+  pointer-events:none;
+}
+[data-page="register"] .input-line {
+  transition:.35s;
+}
+[data-page="register"] .field:focus-within .input-line {
+  width:100%;
+  background:#79D6AA;
+  box-shadow:0 0 18px #79D6AA55;
+}
+[data-page="register"] .field:focus-within .field-icon {
+  color:#79D6AA;
+  transform:translateY(-1px);
+}
+[data-page="register"] .reveal {
+  animation:register-reveal .7s .35s both;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-page="register"] *,
+  [data-page="register"] *::before,
+  [data-page="register"] *::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
+/* ---- کارت واضح‌تر، لوگو بالا-چپ، نوار سبز چرخان، دکمه‌ی ورود، فاصله‌ی آیکن/«نمایش» از متن ---- */
+[data-page="register"] .reg-card { background: rgba(7,16,13,.95) !important; border-color: rgba(121,214,170,.18) !important; box-shadow: 0 40px 110px rgba(0,0,0,.6), 0 0 60px rgba(121,214,170,.08) !important; padding-top: 78px; }
+[data-page="register"] .reg-logo { position: absolute; top: 18px; left: 18px; z-index: 5; width: 48px; height: 48px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(121,214,170,.4); box-shadow: 0 0 24px rgba(121,214,170,.18); }
+[data-page="register"] .reg-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-page="register"] .relative:has(> .field-icon) > input { padding-left: 32px; }
+[data-page="register"] .relative:has(> [data-toggle]) > input { padding-left: 64px; }
+[data-page="register"] .reg-login-btn { display: inline-flex; align-items: center; margin-inline: 8px; padding: 9px 22px; border: 1px solid rgba(121,214,170,.55); border-radius: 14px; color: #79d6aa; background: linear-gradient(#1f9d6b, #1f9d6b) no-repeat right center / 0% 100%; transition: background-size .5s cubic-bezier(.2,.8,.2,1), color .4s, border-color .4s, transform .4s; }
+[data-page="register"] .reg-login-btn:hover { background-size: 100% 100%; color: #fff; border-color: #1f9d6b; transform: translateY(-2px); }

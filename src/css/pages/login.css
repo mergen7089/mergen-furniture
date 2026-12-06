@@ -1,0 +1,398 @@
+/* ==========================================================================
+   PAGE · LOGIN  —  فایل: login.html
+   همه‌ی قوانین این صفحه با [data-page="login"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
+   ========================================================================== */
+[data-page="login"] {
+  --pg-font-sans: Vazirmatn, sans-serif;
+}
+@keyframes login-orbit {to {
+                transform: rotate(360deg)
+            }}
+@keyframes login-cardIn {from {
+                opacity: 0;
+                transform: translateY(70px) scale(.94);
+                filter: blur(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                filter: none
+            }}
+@keyframes login-copyIn {from {
+                opacity: 0;
+                transform: translateX(-35px);
+                filter: blur(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                filter: none
+            }}
+@keyframes login-breath {to {
+                transform: scale(1.08) translate(1%, -1%)
+            }}
+@keyframes login-float {50% {
+                transform: translateY(-4px)
+            }}
+html[data-page="login"] {
+  --green: #17251f;
+  --green2: #294b3c;
+  --ivory: #f4f0e8;
+  --ink: #101411;
+  --muted: #858b85;
+}
+[data-page="login"] * {
+  box-sizing: border-box;
+}
+[data-page="login"] body {
+  margin: 0;
+  font-family: Vazirmatn, sans-serif;
+  background: #101411;
+  color: var(--ivory);
+  overflow-x: hidden;
+}
+[data-page="login"] .scene {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  background: #101411 url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85') center/cover no-repeat;
+}
+[data-page="login"] .scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 11, 9, .82), rgba(10, 15, 12, .48) 45%, rgba(7, 11, 9, .78));
+  z-index: -1;
+}
+[data-page="login"] .scene:after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 73% 45%, rgba(39, 91, 68, .22), transparent 27%), radial-gradient(circle at 25% 70%, rgba(255, 255, 255, .05), transparent 20%);
+  animation: login-breath 9s ease-in-out infinite alternate;
+  z-index: -1;
+}
+[data-page="login"] .grain {
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+[data-page="login"] .wrap {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 34px;
+}
+[data-page="login"] .card {
+  width: min(460px, 100%);
+  position: relative;
+  padding: 2px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, .52), 0 0 70px rgba(35, 83, 62, .12);
+  animation: login-cardIn 1.1s cubic-bezier(.16, 1, .3, 1) both;
+}
+[data-page="login"] .card::before {
+  content: "";
+  position: absolute;
+  width: 170%;
+  height: 170%;
+  left: -35%;
+  top: -35%;
+  background: conic-gradient(from 0deg, transparent 0 72%, #294b3c 77%, #b8e4c9 79%, #294b3c 81%, transparent 86%);
+  animation: login-orbit 5.5s linear infinite;
+}
+[data-page="login"] .card::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 28px;
+  background: rgba(13, 19, 16, .78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+[data-page="login"] .inner {
+  position: relative;
+  z-index: 2;
+  padding: 42px 40px 36px;
+}
+[data-page="login"] .brand {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(184, 228, 201, .35);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  box-shadow: inset 0 0 25px rgba(63, 113, 87, .12), 0 0 28px rgba(46, 100, 73, .14);
+  animation: login-float 5s ease-in-out infinite;
+}
+[data-page="login"] .logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #dcefe2;
+}
+[data-page="login"] .eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: #9bb7a5;
+  text-transform: uppercase;
+}
+[data-page="login"] .title {
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin: 9px 0 8px;
+}
+[data-page="login"] .sub {
+  font-size: 13px;
+  color: #a3aaa4;
+  line-height: 2;
+}
+[data-page="login"] .field {
+  margin-top: 22px;
+}
+[data-page="login"] .label {
+  display: block;
+  font-size: 12px;
+  color: #aeb7b0;
+  margin-bottom: 9px;
+}
+[data-page="login"] .input-wrap {
+  position: relative;
+}
+[data-page="login"] .input {
+  width: 100%;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .045);
+  outline: none;
+  color: #fff;
+  padding: 0 17px;
+  transition: .35s;
+  direction: rtl;
+}
+[data-page="login"] .input::placeholder {
+  color: #667069;
+}
+[data-page="login"] .input:focus {
+  border-color: rgba(126, 187, 149, .7);
+  background: rgba(255, 255, 255, .065);
+  box-shadow: 0 0 0 4px rgba(59, 115, 82, .12), 0 0 25px rgba(50, 111, 76, .1);
+}
+[data-page="login"] .reveal {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: #77847b;
+  cursor: pointer;
+}
+[data-page="login"] .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 1px 24px;
+  font-size: 12px;
+}
+[data-page="login"] .remember {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #909a93;
+}
+[data-page="login"] .remember input {
+  accent-color: #537f64;
+}
+[data-page="login"] .link {
+  color: #a8cfb4;
+  text-decoration: none;
+}
+[data-page="login"] .btn {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  background: #e5eee7;
+  color: #132019;
+  font-family: inherit;
+  font-weight: 700;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, .2);
+  transition: .35s;
+}
+[data-page="login"] .btn:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
+  transform: translateX(120%);
+  transition: .7s;
+}
+[data-page="login"] .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, .3);
+}
+[data-page="login"] .btn:hover:before {
+  transform: translateX(-120%);
+}
+[data-page="login"] .divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #657067;
+  font-size: 11px;
+  margin: 27px 0 18px;
+}
+[data-page="login"] .divider:before,
+[data-page="login"] .divider:after {
+  content: "";
+  height: 1px;
+  background: rgba(255, 255, 255, .08);
+  flex: 1;
+}
+[data-page="login"] .signup {
+  text-align: center;
+  color: #89928b;
+  font-size: 12px;
+}
+[data-page="login"] .signup a {
+  color: #c2ddc9;
+  text-decoration: none;
+  margin-right: 5px;
+}
+[data-page="login"] .mark {
+  position: absolute;
+  right: 40px;
+  top: 34px;
+  color: rgba(235, 242, 236, .55);
+  font-size: 11px;
+  letter-spacing: .18em;
+}
+[data-page="login"] .side-copy {
+  position: absolute;
+  left: 6vw;
+  bottom: 7vh;
+  max-width: 390px;
+  z-index: 1;
+  animation: login-copyIn 1.2s .15s cubic-bezier(.16, 1, .3, 1) both;
+}
+[data-page="login"] .side-copy h2 {
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 1.2;
+  margin: 0 0 13px;
+  letter-spacing: -2px;
+}
+[data-page="login"] .side-copy p {
+  color: rgba(236, 241, 237, .62);
+  font-size: 13px;
+  line-height: 2.1;
+  margin: 0;
+}
+[data-page="login"] .line {
+  height: 1px;
+  width: 90px;
+  background: #6caa82;
+  margin-top: 23px;
+  box-shadow: 0 0 16px #477c5a;
+}
+html:not(.dark)[data-page="login"] body {
+  background: #f3f0e8;
+  color: #18201b;
+}
+html:not(.dark)[data-page="login"] .scene {
+  background-color: #f3f0e8;
+}
+html:not(.dark)[data-page="login"] .scene:before {
+  background: linear-gradient(90deg, rgba(242, 239, 231, .78), rgba(242, 239, 231, .28) 45%, rgba(242, 239, 231, .68));
+}
+html:not(.dark)[data-page="login"] .scene:after {
+  background: radial-gradient(circle at 73% 45%, rgba(41, 75, 60, .13), transparent 28%), radial-gradient(circle at 25% 70%, rgba(255, 255, 255, .3), transparent 20%);
+}
+html:not(.dark)[data-page="login"] .card::after {
+  background: rgba(250, 249, 245, .78);
+}
+html:not(.dark)[data-page="login"] .card {
+  box-shadow: 0 35px 100px rgba(25, 35, 28, .18), 0 0 70px rgba(35, 83, 62, .10);
+}
+html:not(.dark)[data-page="login"] .logo,
+html:not(.dark)[data-page="login"] .title {
+  color: #17201b;
+}
+html:not(.dark)[data-page="login"] .eyebrow,
+html:not(.dark)[data-page="login"] .sub,
+html:not(.dark)[data-page="login"] .label,
+html:not(.dark)[data-page="login"] .row,
+html:not(.dark)[data-page="login"] .signup,
+html:not(.dark)[data-page="login"] .side-copy p {
+  color: #69736c;
+}
+html:not(.dark)[data-page="login"] .input {
+  color: #1a241e;
+  background: rgba(255, 255, 255, .45);
+  border-color: rgba(23, 37, 31, .12);
+}
+html:not(.dark)[data-page="login"] .input::placeholder {
+  color: #929992;
+}
+html:not(.dark)[data-page="login"] .input:focus {
+  background: rgba(255, 255, 255, .68);
+}
+html:not(.dark)[data-page="login"] .btn {
+  background: #17251f;
+  color: #f2f3ed;
+}
+html:not(.dark)[data-page="login"] .link,
+html:not(.dark)[data-page="login"] .signup a {
+  color: #315d46;
+}
+html:not(.dark)[data-page="login"] .divider {
+  color: #8a918b;
+}
+html:not(.dark)[data-page="login"] .divider:before,
+html:not(.dark)[data-page="login"] .divider:after {
+  background: rgba(23, 37, 31, .12);
+}
+html:not(.dark)[data-page="login"] .mark {
+  color: rgba(23, 37, 31, .55);
+}
+html:not(.dark)[data-page="login"] .side-copy h2 {
+  color: #17201b;
+}
+html:not(.dark)[data-page="login"] .side-copy p {
+  color: rgba(23, 32, 27, .62);
+}
+@media(max-width:850px) {
+  [data-page="login"] .side-copy {
+    display: none;
+  }
+  [data-page="login"] .wrap {
+    padding: 22px;
+  }
+  [data-page="login"] .mark {
+    right: 22px;
+    top: 22px;
+  }
+  [data-page="login"] .inner {
+    padding: 35px 27px 30px;
+  }
+}
+
+/* ---- اصلاحات جدید: بدون عکس پس‌زمینه، بدون اسکرول اضافه، کارت واضح‌تر، لوگوی واقعی ---- */
+[data-page="login"] .scene { overflow: hidden; background: #07100c; }
+[data-page="login"] .scene:before { background: radial-gradient(900px 520px at 78% 16%, rgba(121,214,170,.13), transparent 60%), radial-gradient(700px 520px at 10% 90%, rgba(35,83,62,.30), transparent 62%), linear-gradient(rgba(130,160,145,.05) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(130,160,145,.05) 1px, transparent 1px) 0 0 / 64px 64px, #07100c; }
+[data-page="login"] .scene:after { inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(121,214,170,.07) 50%, transparent 62%); animation: mg-sweep 9s ease-in-out infinite; }
+[data-page="login"] .card::after { background: rgba(9,15,12,.95); }
+[data-page="login"] .brand { width: 64px; height: 64px; padding: 0; overflow: hidden; }
+[data-page="login"] .brand a { display: block; width: 100%; height: 100%; }
+[data-page="login"] .brand img { width: 100%; height: 100%; object-fit: cover; display: block; }

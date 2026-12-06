@@ -1,0 +1,196 @@
+/* ==========================================================================
+   PART 2 · HOME (index.html) — بخش‌ها به ترتیب صفحه
+   ========================================================================== */
+
+/* ==========================================================================
+   SECTION 01 HEADER — هدر، مگامنو، منوی کناری، هدر استیکی
+   ========================================================================== */
+@layer components {
+  .c-i {
+    @apply h-[2px] bg-[#fff] w-full;
+  }
+  .c-mega-nav {
+    @apply hover:after:[transform:scaleX(1)] [&.active]:after:[transform:scaleX(1)] after:inset-x-[4px] after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[-9px] after:h-[2px] after:bg-[#79d6aa] light:after:bg-(color:--accent) after:[transition:.25s] py-0 px-[4px] border-0 border-none text-[length:inherit] relative bg-none cursor-pointer font-[weight:inherit] whitespace-nowrap text-inherit [font-style:inherit] leading-[inherit] font-[family-name:inherit];
+  }
+  .c-a {
+    @apply hover:after:[transform:scaleX(1)] after:inset-x-0 after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[24px] after:h-[2px] after:bg-(color:--brand-green) after:[transition:.25s] py-[37px] px-0 border-0 border-none relative bg-none cursor-pointer font-semibold text-[14px] whitespace-nowrap;
+  }
+  .c-button {
+    @apply border-0 border-none bg-none cursor-pointer text-[18px] relative;
+  }
+  .c-h4 {
+    @apply mx-0 text-[13px] mt-0 mb-[20px] pb-[12px] border-b-[1px] [border-bottom-style:solid] border-b-[#aaa];
+  }
+  .c-a-2 {
+    @apply text-(color:--ink)! [text-shadow:none]! dark:text-[#f5f3ee]! py-[27px] px-[8px] text-[12px] relative whitespace-nowrap [transition:.2s] mx900:py-[22px] mx900:px-[12px] hover:after:[transform:scaleX(1)] [&.active]:after:[transform:scaleX(1)] after:inset-x-[8px] after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[17px] after:h-[1px] after:bg-(color:--brand-green) after:[transition:.2s];
+  }
+  .c-sticky-link {
+    @apply relative py-[6px] px-[2px] text-[12px] font-semibold [transition:transform_.3s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-y-[2px] hover:text-(color:--accent) after:content-[''] after:absolute after:inset-x-[2px] after:bottom-0 after:h-[2px] after:bg-[#79d6aa] light:after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.35s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
+  }
+  .c-lang {
+    @apply inline-flex items-center gap-[6px] py-[5px] px-[11px] rounded-full border border-(color:--line) bg-transparent text-[12px] font-bold tracking-[1px] cursor-pointer [transition:color_.25s,border-color_.25s,background_.25s] hover:text-(color:--accent) hover:border-(color:--accent);
+  }
+  .c-side-link {
+    @apply relative flex items-baseline gap-[16px] py-[15px] border-b border-(color:--line) text-[17px] font-semibold [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-x-[6px] hover:text-(color:--accent) after:content-[''] after:absolute after:-bottom-px after:right-0 after:h-[2px] after:w-full after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.4s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
+  }
+  .c-side-num {
+    @apply min-w-[24px] text-[11px] tracking-[2px] opacity-50 font-[family-name:Arial];
+  }
+  .c-side-close {
+    @apply grid place-items-center w-[44px] h-[44px] rounded-full border border-(color:--line) cursor-pointer text-[16px] [transition:transform_.35s,background_.3s,color_.3s] hover:rotate-90 hover:bg-(color:--brand-green) hover:text-white light:hover:bg-(color:--btn-red);
+  }
+  .c-side-cta {
+    @apply block py-[14px] rounded-full text-center font-bold text-white bg-(color:--brand-green) light:bg-(color:--btn-red) [transition:transform_.3s,filter_.3s] hover:-translate-y-[2px] hover:brightness-110;
+  }
+}
+.mega {
+  position: absolute;
+  top: 94px;
+  right: 0;
+  width: 100%;
+  background: #f8f5ed;
+  border-bottom: 1px solid #111;
+  box-shadow: 0 18px 45px #0001;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: .25s;
+  pointer-events: none;
+}
+.mega-col a {
+  display: block;
+  color: #444;
+  font-size: 13px;
+  margin: 11px 0;
+  transition: .2s;
+}
+.mega-col a:hover {
+  color: var(--green);
+  transform: translateX(-5px);
+}
+@media (max-width:800px) {
+  .mega {
+    top: 76px;
+  }
+}
+.mega-col a {
+  display: block;
+  font-size: 13px;
+  color: #444;
+  margin: 12px 0;
+  transition: .2s;
+}
+.mega-col a:hover {
+  color: var(--brand-green);
+  transform: translateX(-5px);
+}
+/* HEADER EXTRAS — انیمیشن روان مگامنو (کلاس‌های open / swapping را main.js می‌گذارد) */
+
+#megaMenu {
+  transition: opacity .35s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .55s;
+}
+
+#megaMenu.open {
+  transition: opacity .35s ease, transform .55s cubic-bezier(.2, .8, .2, 1), visibility 0s;
+}
+
+#megaOverlay {
+  transition: opacity .4s ease, visibility 0s linear .4s;
+}
+
+#megaOverlay.open {
+  transition: opacity .4s ease, visibility 0s;
+}
+
+/* ستون‌ها یکی‌یکی و نرم بالا می‌آیند */
+#megaMenu .mega-inner > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1);
+}
+
+#megaMenu.open .mega-inner > * {
+  opacity: 1;
+  transform: none;
+}
+
+#megaMenu.open .mega-inner > :nth-child(2) { transition-delay: .04s; }
+#megaMenu.open .mega-inner > :nth-child(3) { transition-delay: .08s; }
+#megaMenu.open .mega-inner > :nth-child(4) { transition-delay: .12s; }
+#megaMenu.open .mega-inner > :nth-child(5) { transition-delay: .16s; }
+
+/* وقتی از یک دکمه‌ی منو به دکمه‌ی دیگر می‌رویم، ستون‌ها کوتاه محو می‌شوند و محتوا عوض می‌شود */
+#megaMenu.swapping .mega-inner > :not(:first-child) {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-duration: .15s;
+  transition-delay: 0s;
+}
+
+
+/* HEADER RESPONSIVE — با اضافه‌شدن دکمه‌ی زبان، هدر روی عرض‌های کمتر از ~۱۵۰۰ جا کم می‌آورد (قبلاً هم زیر ۱۳۰۰ بیرون می‌زد) */
+
+.hdr-inner > #menuButton,
+.hdr-icons {
+  flex: none;
+}
+
+.hdr-nav {
+  min-width: 0;
+}
+
+@media (max-width: 1500px) {
+  .hdr-inner { gap: 26px; }
+  .hdr-logo { width: 140px; }
+  .hdr-nav { gap: 20px; }
+  .hdr-icons { gap: 15px; }
+}
+
+@media (max-width: 1400px) {
+  .hdr-opt { display: none; }          /* علاقه‌مندی، حساب کاربری، موقعیت: فقط در منوی کناری/صفحات بعدی */
+}
+
+@media (max-width: 1180px) {
+  .hdr-nav { display: none; }          /* لینک‌ها در منوی کناری هستند */
+  .hdr-inner { justify-content: space-between; }
+}
+
+/* ---- جستجو: پنل از سمت چپ باز می‌شود + بازی «بارش حرف و مبلمان» (ساخته‌شده با main.js) ---- */
+.mg-search { position: fixed; inset: 0; z-index: 100000; visibility: hidden; pointer-events: none; }
+.mg-search.open { visibility: visible; pointer-events: auto; }
+.mgs-scrim { position: absolute; inset: 0; background: rgba(3,8,6,.55); backdrop-filter: blur(5px); opacity: 0; transition: opacity .6s; }
+.mg-search.open .mgs-scrim { opacity: 1; }
+.mgs-panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(460px, 100%); display: flex; flex-direction: column; overflow: hidden; background: #06100c; color: #f3f6f4; box-shadow: 30px 0 90px rgba(0,0,0,.5); transform: translateX(-104%); transition: transform .8s cubic-bezier(.2,.8,.2,1); --s-a: #79d6aa; --s-l: rgba(255,255,255,.12); --s-t: #123327; --s-g: #c6f3dc; }
+.mg-search.open .mgs-panel { transform: none; }
+html:not(.dark) .mgs-panel { background: var(--bg); color: var(--ink); box-shadow: 30px 0 90px rgba(36,28,21,.25); --s-a: var(--accent); --s-l: var(--line); --s-t: #ffffff; --s-g: #241c15; }
+.mgs-top { padding: 34px 34px 18px; direction: rtl; }
+.mgs-close { position: absolute; top: 18px; right: 18px; z-index: 5; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--s-l); background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; transition: .35s; }
+.mgs-close:hover { background: var(--s-a); color: #04100b; transform: rotate(90deg); }
+.mgs-kicker { display: block; font-size: 10px; letter-spacing: .38em; color: var(--s-a); margin-bottom: 18px; direction: ltr; text-align: right; padding-right: 60px; }
+.mgs-field { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--s-l); position: relative; }
+.mgs-field::after { content: ''; position: absolute; right: 0; bottom: -1px; height: 2px; width: 0; background: var(--s-a); transition: width .7s cubic-bezier(.2,.8,.2,1); }
+.mgs-field:focus-within::after { width: 100%; }
+.mgs-field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: inherit; font: inherit; font-size: 26px; font-weight: 300; }
+.mgs-field input::placeholder { color: inherit; opacity: .35; }
+.mgs-field input::-webkit-search-cancel-button { display: none; }
+.mgs-field i { color: var(--s-a); }
+.mgs-field kbd { font: 10px/1 monospace; letter-spacing: .12em; padding: 5px 8px; border: 1px solid var(--s-l); border-radius: 8px; opacity: .55; }
+.mgs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.mgs-chips button { padding: 6px 14px; font: inherit; font-size: 12px; color: inherit; background: transparent; border: 1px solid var(--s-l); border-radius: 99px; cursor: pointer; transition: .3s; }
+.mgs-chips button:hover { background: var(--s-a); border-color: var(--s-a); color: #04100b; transform: translateY(-2px); }
+.mgs-results { list-style: none; margin: 14px 0 0; padding: 0; max-height: 150px; overflow-y: auto; }
+.mgs-results a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--s-l); color: inherit; text-decoration: none; font-size: 14px; transition: .3s; }
+.mgs-results a small { font-size: 10px; letter-spacing: .14em; opacity: .5; direction: ltr; }
+.mgs-results a:hover { padding-inline: 12px; color: var(--s-a); }
+.mgs-play { position: relative; flex: 1; min-height: 250px; margin-top: 6px; border-top: 1px solid var(--s-l); color: var(--s-g); overflow: hidden; }
+.mgs-play svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.mgs-hint { position: absolute; top: 12px; left: 0; right: 0; z-index: 2; margin: 0; text-align: center; font-size: 11px; letter-spacing: .04em; opacity: .5; pointer-events: none; transition: opacity .6s; }
+/* شوروم تاریک: نور روی صحنه حرکت می‌کند و مبلمان را فقط زیر نور نشان می‌دهد */
+.mgs-play .scene { fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.mgs-play .dim { stroke: currentColor; opacity: .2; }
+.mgs-play .lit { stroke: var(--s-a); }
+.mgs-play .lbl { font: 600 7.5px Vazirmatn, sans-serif; letter-spacing: .3em; fill: var(--s-a); stroke: none; text-anchor: middle; opacity: 0; transition: opacity .5s; }
+.mgs-play .item.near .lbl, .mgs-play .item.hit .lbl, .mgs-play .item { transition: stroke-width .4s; }
+.mgs-play .item.hit { stroke-width: 2; filter: drop-shadow(0 0 7px var(--s-a)); }
+.mgs-play .hits rect { fill: transparent; cursor: pointer; }
+.mgs-results .empty { padding: 14px 4px; font-size: 13px; opacity: .6; }

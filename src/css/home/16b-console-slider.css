@@ -1,0 +1,37 @@
+/* ==========================================================================
+   SECTION 16B CONSOLE SLIDER — اسلایدر کنسول (استوانه‌ی سه‌بعدی)
+   ========================================================================== */
+
+.mg-console { position: relative; overflow: hidden; isolation: isolate; padding: 110px 5vw 90px; background: #05100b; color: #f3f6f4; --mgc-a: #79d6aa; --mgc-g: rgba(121,214,170,.16); --mgc-l: rgba(121,214,170,.06); --cw: min(290px, 62vw); --ch: min(390px, 82vw); --r: min(400px, 70vw); }
+html:not(.dark) .mg-console { background: var(--bg); color: var(--ink); --mgc-a: var(--accent); --mgc-g: rgba(255,106,77,.15); --mgc-l: rgba(74,44,23,.07); }
+.mgc-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 42%, var(--mgc-g), transparent 70%), linear-gradient(var(--mgc-l) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, var(--mgc-l) 1px, transparent 1px) 0 0 / 64px 64px; mask-image: radial-gradient(ellipse at 50% 45%, #000 35%, transparent 85%); }
+.mgc-head { text-align: center; margin-bottom: 20px; }
+.mgc-kicker { display: block; font-size: 10px; letter-spacing: .38em; color: var(--mgc-a); margin-bottom: 14px; }
+.mgc-head h2 { margin: 0; font-size: clamp(30px, 4.6vw, 62px); font-weight: 300; line-height: 1.25; }
+.mgc-head h2 em { font-style: normal; color: var(--mgc-a); font-weight: 600; }
+.mgc-stage { position: relative; height: min(520px, 108vw); perspective: 1500px; perspective-origin: 50% 35%; touch-action: pan-y; cursor: grab; }
+.mgc-stage:active { cursor: grabbing; }
+.mgc-bignum { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(180px, 30vw, 420px); font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--mgc-a) 28%, transparent); letter-spacing: -.04em; pointer-events: none; transition: .8s; }
+.mgc-spot { position: absolute; left: 50%; top: 52%; width: min(560px, 90vw); height: min(560px, 90vw); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--mgc-g), transparent 66%); filter: blur(10px); pointer-events: none; }
+.mgc-ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateX(var(--tilt, -5deg)) rotateY(var(--rot, 0deg)); transition: transform 1.15s cubic-bezier(.2,.8,.2,1); }
+.mgc-card { position: absolute; left: 50%; top: 50%; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); transform: rotateY(var(--a)) translateZ(var(--r)); transition: opacity .8s, filter .8s; clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); background: linear-gradient(160deg, #123327, #0a1b14); border: 1px solid color-mix(in srgb, var(--mgc-a) 35%, transparent); cursor: pointer; }
+html:not(.dark) .mgc-card { background: linear-gradient(160deg, #fff, #f6e2c2); }
+.mgc-card[data-d="0"] { opacity: 1; }
+.mgc-card[data-d="1"] { opacity: .55; filter: blur(1.5px) brightness(.8); }
+.mgc-card[data-d="2"], .mgc-card[data-d="3"] { opacity: .2; filter: blur(4px); }
+.mgc-art { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.mgc-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(3,8,6,.78)); }
+.mgc-no { position: absolute; top: 16px; right: 20px; z-index: 2; font-size: 12px; letter-spacing: .2em; color: var(--mgc-a); }
+.mgc-card b { position: absolute; z-index: 2; left: 20px; bottom: 18px; font-size: 13px; letter-spacing: .24em; color: #fff; }
+.mgc-floor { position: absolute; left: 50%; bottom: 8px; width: min(620px, 92vw); height: 70px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, color-mix(in srgb, var(--mgc-a) 35%, transparent), transparent 70%); filter: blur(14px); pointer-events: none; }
+.mgc-info { max-width: 560px; margin: 26px auto 0; text-align: center; }
+.mgc-meta { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.mgc-meta span { padding: 6px 14px; font-size: 11px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--mgc-a) 40%, transparent); color: var(--mgc-a); }
+.mgc-info h3 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 36px); font-weight: 600; }
+.mgc-info p { margin: 0 0 24px; font-size: 14px; line-height: 2.1; opacity: .7; min-height: 60px; }
+.mgc-ctrl { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.mgc-ctrl button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, var(--mgc-a) 45%, transparent); transition: .35s; }
+.mgc-ctrl button:hover { background: var(--mgc-a); color: #04100b; transform: translateY(-3px); }
+.mgc-ctrl i { width: 140px; height: 2px; background: color-mix(in srgb, var(--mgc-a) 22%, transparent); position: relative; overflow: hidden; }
+.mgc-ctrl em { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mgc-a); }
+.mgc-ctrl span { font-size: 12px; letter-spacing: .16em; opacity: .7; direction: ltr; }

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   SECTION 18 FOOTER
+   ========================================================================== */
+@layer components {
+  .c-room {
+    @apply p-[25px] border border-[rgba(255,255,255,.07)] border-solid overflow-hidden min-h-[240px] relative bg-[rgba(3,9,7,.25)] [transition:opacity_.4s,transform_.5s,background_.4s] box-border block text-[#fff] no-underline hover:bg-[rgba(32,217,154,.035)] hover:[transform:translateY(-3px)] light:border-(color:--line) light:bg-[rgba(255,255,255,.55)] light:hover:bg-[rgba(255,106,77,.08)] hover:light:bg-[rgba(255,255,255,.55)] group-[.room-focus]/footer:[&:not(.is-hovered)]:opacity-[.35] [&.is-hovered]:opacity-100 [&.is-hovered]:[&:not(.is-hovered)]:group-[.room-focus]/footer:opacity-[.35];
+  }
+  .c-i-2 {
+    @apply inset-[16px] border border-[rgba(255,255,255,.09)] border-solid absolute z-[2] pointer-events-none box-border [transition:.4s] mx550:inset-[9px] group-hover/room:border-[rgba(32,217,154,.38)] light:border-[rgba(36,28,21,.12)] light:group-hover/room:border-[rgba(255,106,77,.4)] group-hover/room:light:border-[rgba(36,28,21,.12)];
+  }
+  .c-div-4 {
+    @apply absolute z-[2] top-auto right-[28px] bottom-[26px] left-[25px] box-border mx550:right-[15px] mx550:bottom-[16px];
+  }
+  .c-span-9 {
+    @apply text-[9px] tracking-[3px] text-[#63cba4] box-border light:text-[#5a3b24]!;
+  }
+  .c-h3-2 {
+    @apply my-[8px] mx-0 not-italic font-normal text-[25px] leading-[normal] font-[family-name:Georgia,serif] box-border mx550:text-[18px] light:text-(color:--ink);
+  }
+  .c-b-3 {
+    @apply text-[18px] text-[#fff] box-border light:text-(color:--ink);
+  }
+  .c-button-2 {
+    @apply border-0 border-none bg-none cursor-pointer text-[18px] relative box-border;
+  }
+  .c-a-7 {
+    @apply p-[14px] border border-[rgba(255,255,255,.06)] border-solid gap-[13px] will-change-[transform] flex items-center rounded-[14px] text-[#fff] no-underline bg-[rgba(255,255,255,.02)] [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),background_.45s_ease,border-color_.45s_ease] hover:border-[rgba(16,185,129,.2)] hover:bg-[rgba(16,185,129,.055)] hover:[transform:translateX(-4px)] light:border-(color:--line) light:text-(color:--ink) light:bg-[#fff] light:hover:border-[rgba(255,106,77,.25)] light:hover:bg-[rgba(255,106,77,.07)] hover:light:border-(color:--line) hover:light:bg-[#fff];
+  }
+  .c-fa-brands-2 {
+    @apply w-[34px]! h-[34px]! grid! place-items-center! rounded-[10px]! bg-[rgba(16,185,129,.09)]! text-[#10b981]! light:bg-[rgba(14,168,147,.12)]! light:text-(color:--accent2)!;
+  }
+  .c-span-11 {
+    @apply gap-[4px] flex flex-col [flex:1];
+  }
+  .c-small-4 {
+    @apply text-[9px] text-[rgba(255,255,255,.35)] light:text-(color:--ink-soft);
+  }
+  .c-em {
+    @apply not-italic text-[#10b981] [transition:transform_.4s_ease] light:text-(color:--accent) group-hover/support-option:[transform:translateX(-4px)];
+  }
+}
+
+/* دسترسی سریع در دو ستون */
+[data-cols2] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }

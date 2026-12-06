@@ -1,0 +1,17 @@
+/* ==========================================================================
+   SECTION 16 ABOUT / BRAND STORY
+   ========================================================================== */
+@layer components {
+  .c-about-metric {
+    @apply relative min-w-0 after:content-[''] after:block after:w-[34px] after:h-[1px] after:mt-[14px] after:bg-[#79d6aa] after:opacity-[.55] after:[transition:width_.45s_ease] hover:after:w-[58px];
+  }
+  .c-metric-number {
+    @apply mx600:text-[34px] text-[42px] not-italic font-normal leading-[normal] font-[family-name:Georgia,serif] block [direction:ltr] [font-variant-numeric:tabular-nums] tracking-[-.02em] light:text-(color:--ink);
+  }
+  .c-span-7 {
+    @apply block text-[#ffffff60] text-[11px] mt-[8px] whitespace-nowrap light:text-(color:--ink-soft) mx600:text-[10px];
+  }
+}
+
+#about img[alt="MERGEN"] { background: #07100d; }
+#about [class*="rounded-[50%]"]:has(> img[alt="MERGEN"]) { padding: 0; overflow: hidden; }

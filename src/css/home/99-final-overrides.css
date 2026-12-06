@@ -1,0 +1,48 @@
+/* ==========================================================================
+   PART 3 · FINAL OVERRIDES — باید آخر از همه بیاید (با !important روی اسلایدر 01 و Signature می‌نشیند)
+   ========================================================================== */
+/* NAV BUTTONS — شکل دکمه‌های Next / Prev اسلایدر 03 (دارک‌مود) برای اسلایدر 01 و Signature هم */
+
+#slider01 .owl-nav button,
+.signature-v3 .nav-btn {
+  width: 45px !important;
+  height: 45px !important;
+  border-radius: 50% !important;
+  background: var(--brand-green) !important;
+  border: 1px solid #ffffff2b !important;
+  color: #fff !important;
+  font-size: 28px !important;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), background .45s ease, box-shadow .45s ease;
+}
+
+#slider01 .owl-nav button:hover,
+.signature-v3 .nav-btn:hover {
+  background: #1d4b3e !important;
+  border-color: #79d6aa !important;
+  color: #fff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, .16);
+}
+
+/* Signature: دکمه‌ها absolute هستند؛ فقط وسط‌چین شدن علامت ‹ › */
+.signature-v3 .nav-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+/* لایت‌مود: قرمز روشن‌تر (گلبهی) */
+html:not(.dark) #slider01 .owl-nav button,
+html:not(.dark) .signature-v3 .nav-btn {
+  background: var(--btn-red) !important;
+  border-color: var(--btn-red) !important;
+}
+
+html:not(.dark) #slider01 .owl-nav button:hover,
+html:not(.dark) .signature-v3 .nav-btn:hover {
+  background: var(--btn-red-hover) !important;
+  border-color: var(--btn-red-hover) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(255, 138, 120, .3);
+}

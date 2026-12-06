@@ -1,0 +1,301 @@
+/* ==========================================================================
+   SECTION 06 SLIDER 02 / INTERIOR DETAILS
+   ========================================================================== */
+/* SLIDER-02 — کاملاً CSS دستی (طبق درخواست) */
+
+#slider02.ms-slider02 {
+  background: #06100c;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+#slider02 .ms-scene {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#slider02 .ms-row-title {
+  color: rgba(142, 232, 200, .48);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: color .6s ease;
+}
+
+#slider02 .ms-row-title.focused {
+  color: #8ee8c8;
+}
+
+#slider02 .ms-row {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  direction: ltr;
+}
+
+#slider02 .ms-row::before,
+#slider02 .ms-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+#slider02 .ms-row::before {
+  left: 0;
+  background: linear-gradient(to left, transparent, #06100c 85%);
+}
+
+#slider02 .ms-row::after {
+  right: 0;
+  background: linear-gradient(to right, transparent, #06100c 85%);
+}
+
+#slider02 .ms-track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: max-content;
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+  direction: ltr;
+}
+
+#slider02 .ms-track.ms-no-anim {
+  transition: none;
+}
+
+#slider02 .ms-card {
+  position: relative;
+  flex: 0 0 220px;
+  width: 220px;
+  height: 270px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #08130f;
+  border: 1px solid rgba(53, 217, 162, .12);
+  transform: scale(.62);
+  opacity: .28;
+  filter: brightness(.5) saturate(.7);
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1),
+        opacity .9s ease,
+        filter .9s ease,
+        box-shadow .6s ease,
+        border-color .6s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55);
+}
+
+#slider02 .ms-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#slider02 .ms-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(2, 7, 6, .04), rgba(2, 7, 6, .96));
+  padding: 34px 18px 16px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s ease, transform .5s ease;
+  pointer-events: none;
+  direction: rtl;
+  text-align: right;
+}
+
+#slider02 .ms-info h3 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+#slider02 .ms-info p {
+  color: #a8c7bb;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+#slider02 .ms-card.ms-neighbor {
+  transform: scale(.76);
+  opacity: .56;
+  filter: brightness(.68) saturate(.82);
+}
+
+#slider02 .ms-card.ms-center {
+  transform: scale(1.34);
+  opacity: 1;
+  filter: brightness(1) saturate(1.04);
+  z-index: 3;
+}
+
+#slider02 .ms-card.ms-center .ms-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#slider02 .ms-card.ms-center.ms-focused {
+  box-shadow: 0 0 0 1.5px rgba(53, 217, 162, .42),
+        0 0 44px 8px rgba(32, 180, 134, .28),
+        0 22px 55px rgba(0, 0, 0, .72);
+}
+
+#slider02 .ms-scene::before {
+  content: "";
+  position: absolute;
+  inset: 22% 15%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(600px 400px at 20% 25%, rgba(32, 180, 134, .12), transparent 60%),
+        radial-gradient(600px 400px at 80% 75%, rgba(20, 110, 78, .10), transparent 60%),
+        radial-gradient(800px 500px at 50% 50%, rgba(53, 217, 162, .055), transparent 65%);
+  filter: blur(4px);
+}
+
+@media (max-width:900px) {
+  #slider02 .ms-row {
+    height: 400px;
+  }
+}
+
+@media (max-width:900px) {
+  #slider02 .ms-row::before,
+  #slider02 .ms-row::after {
+    width: 80px;
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-scene {
+    gap: 18px;
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-row {
+    height: 360px;
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-track {
+    gap: 14px;
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-card {
+    flex-basis: 180px;
+    width: 180px;
+    height: 250px;
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-card.ms-center {
+    transform: scale(1.18);
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-card.ms-neighbor {
+    transform: scale(.76);
+  }
+}
+
+@media (max-width:600px) {
+  #slider02 .ms-row::before,
+  #slider02 .ms-row::after {
+    width: 60px;
+  }
+}
+
+html:not(.dark) #slider02.ms-slider02 {
+  background: radial-gradient(ellipse at 50% 0%, #E9F5F1 0%, transparent 48%), radial-gradient(ellipse at 15% 100%, #FFF1DA 0%, transparent 50%), radial-gradient(ellipse at 85% 100%, #FDEAF0 0%, transparent 45%), var(--bg);
+  color: var(--ink);
+}
+
+html:not(.dark) #slider02 .ms-row-title {
+  color: rgba(14,168,147,.55);
+}
+
+html:not(.dark) #slider02 .ms-row-title.focused {
+  color: var(--accent2);
+}
+
+html:not(.dark) #slider02 .ms-row::before {
+  background: linear-gradient(to left, transparent, var(--bg) 85%);
+}
+
+html:not(.dark) #slider02 .ms-row::after {
+  background: linear-gradient(to right, transparent, var(--bg) 85%);
+}
+
+html:not(.dark) #slider02 .ms-card {
+  background: #fff;
+  border-color: rgba(14,168,147,.16);
+  box-shadow: 0 10px 26px rgba(36,28,21,.08);
+  filter: brightness(1) saturate(.9);
+}
+
+html:not(.dark) #slider02 .ms-card.ms-neighbor {
+  filter: brightness(1) saturate(.95);
+}
+
+html:not(.dark) #slider02 .ms-card.ms-center {
+  filter: none;
+}
+
+html:not(.dark) #slider02 .ms-info {
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.97));
+}
+
+html:not(.dark) #slider02 .ms-info h3 {
+  color: var(--ink);
+}
+
+html:not(.dark) #slider02 .ms-info p {
+  color: var(--ink-soft);
+}
+
+html:not(.dark) #slider02 .ms-card.ms-center.ms-focused {
+  box-shadow: 0 0 0 1.5px rgba(255,106,77,.45), 0 0 40px 6px rgba(255,106,77,.2), 0 18px 45px rgba(36,28,21,.18);
+}
+
+html:not(.dark) #slider02 .ms-scene::before {
+  background: radial-gradient(600px 400px at 20% 25%, rgba(255,182,39,.16), transparent 60%),
+        radial-gradient(600px 400px at 80% 75%, rgba(14,168,147,.13), transparent 60%),
+        radial-gradient(800px 500px at 50% 50%, rgba(255,106,77,.08), transparent 65%);
+}
+
+html:not(.dark) #slider02 .ms-row-title {
+  color: rgba(74,44,23,.55);
+}
+
+/* لایت‌مود: متن‌های سفید بالای اسلایدر میز */
+html:not(.dark) #slider02 .eyebrow, html:not(.dark) #slider02 .section-title { color: var(--ink) !important; }
+html:not(.dark) #slider02 .ms-scene :is(span, small, strong, em, b, i):not(.ms-row-title), html:not(.dark) #slider02 .ms-hint, html:not(.dark) #slider02 [class*="hint"] { color: var(--ink-soft); }

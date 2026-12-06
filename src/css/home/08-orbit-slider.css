@@ -1,0 +1,111 @@
+/* ==========================================================================
+   SECTION 08 ORBIT SLIDER
+   ========================================================================== */
+/* ORBIT-SLIDER — کاملاً CSS دستی (طبق درخواست) */
+
+.mg-orbit-head em {
+  font-style: normal;
+  color: #79d6aa;
+}
+
+.mg-orbit-section {
+  background: #07100d;
+  color: #f5f3ee;
+  min-height: 820px;
+  padding: 100px 5vw 120px;
+  overflow: hidden;
+}
+
+.mg-orbit-head {
+  max-width: 1400px;
+  margin: 0 auto 42px;
+}
+
+.mg-orbit-head h2 {
+  font-size: clamp(38px,5vw,72px);
+  font-weight: 300;
+  margin-top: 14px;
+}
+
+.mg-orbit-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mg-orbit-card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8));
+}
+
+.mg-orbit-card div {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  color: #fff;
+}
+
+.mg-orbit-card small {
+  color: #79d6aa;
+  letter-spacing: .2em;
+}
+
+.mg-orbit-card strong {
+  font-weight: 400;
+}
+
+@media (max-width:700px) {
+  .mg-orbit-section {
+    min-height: 680px;
+    padding: 70px 5vw;
+  }
+}
+
+html:not(.dark) .mg-orbit-section {
+  background: #eee9df !important;
+  color: #2d251d;
+}
+
+html:not(.dark) .mg-orbit-head h2 {
+  color: #2d251d;
+}
+
+.mg-orbit-stage {
+  position: relative;
+  height: clamp(440px,62vh,620px);
+  overflow: hidden;
+  direction: ltr;
+}
+
+.mg-orbit-track {
+  position: absolute;
+  inset: 0;
+}
+
+.mg-orbit-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ocw,360px);
+  height: var(--och,300px);
+  border-radius: 24px;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform,opacity,filter;
+  box-shadow: 0 25px 70px rgba(0,0,0,.35);
+}
+
+.mg-orbit-card div {
+  direction: rtl;
+}
+
+html:not(.dark) .mg-orbit-head em {
+  color: var(--brown-deep) !important;
+}
