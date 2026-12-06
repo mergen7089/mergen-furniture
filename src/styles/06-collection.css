@@ -1285,15 +1285,6 @@
     display: block;
 }
 
-.filter-item {
-    transition: color 0.3s ease;
-}
-
-.filter-item:hover,
-.filter-item.active {
-    color: #c1a96f;
-}
-
 .color-filter,
 .material-filter {
     transition: all 0.25s ease;
