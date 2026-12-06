@@ -6978,7 +6978,7 @@
 .hero {
   height: calc(100vh - 166px);
   min-height: 600px;
-  background: linear-gradient(90deg, #000a, #0001), url('IMG/mergenco.jpg') center/cover;
+  background: linear-gradient(90deg, #000a, #0001), url('../img/logo.jpg') center/cover;
   color: #fff;
   display: flex;
   align-items: center;
