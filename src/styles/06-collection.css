@@ -1285,11 +1285,6 @@
     display: block;
 }
 
-.color-filter,
-.material-filter {
-    transition: all 0.25s ease;
-}
-
 @media (max-width: 639px) {
 
     .product-showcase-swiper .swiper-slide {
