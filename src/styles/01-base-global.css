@@ -1,0 +1,485 @@
+/* ==========================================================================
+   01 — GLOBAL BASE & SHARED COMPONENTS
+   ریست‌ها، متغیرهای عمومی، استایل تگ‌ها، انیمیشن‌ها و اجزای مشترک.
+   ========================================================================== */
+
+   PART 1 · GLOBAL — متغیرهای رنگ، ریست‌ها، انیمیشن‌های سراسری
+   برای پیدا کردن هر بخش: «SECTION nn» را جست‌وجو کن (همان اسم در main.js هم هست)
+   ========================================================================== */
+/* BASE — ریست‌ها، متغیرهای رنگ، اسکرول‌بار و استایل‌های سراسری تگ‌ها (داخل @layer base) */
+
+@layer base {
+  :root {
+    --bg: #FBF0DD;
+    --surface: #FFFFFF;
+    --surface-2: #F6E2C2;
+    --surface-3: #F8E8CC;
+    --ink: #241C15;
+    --ink-soft: #7C6C58;
+    --line: rgba(36,28,21,.10);
+    --accent: #FF6A4D;
+    --accent-light: #FF9478;
+    --accent-deep: #D6431F;
+    --btn-red: #FF8A78;        /* دکمه‌های قرمز لایت‌مود: روشن‌تر، نزدیک به گلبهی */
+    --btn-red-hover: #F4705D;
+    --accent2: #0EA893;
+    --accent2-light: #4FD6C0;
+    --accent2-deep: #077C6C;
+    --accent3: #FFB627;
+    --accent4: #C4406B;
+    --brand-green: var(--btn-red);   /* رنگ دکمه‌های لایت‌مود (قبلاً مستقیم --accent بود) */
+    --light-mode: #FFF9F0;
+    --cream: var(--surface-2);
+    --green: var(--brand-green);
+    --black: var(--ink);
+    --gray: var(--ink-soft);
+    --ticker-bg: #0b1a15;
+    --ticker-ink: #e9e2d3;
+    --ticker-accent: #79d6aa;
+  }
+
+  .dark {
+    --bg: #07100d;
+    --surface: #09120f;
+    --surface-2: #0b1511;
+    --ink: #f4f7f4;
+    --ink-soft: #a9b7af;
+    --line: rgba(169,183,175,.15);
+    --accent: #79d6aa;
+    --accent-light: #8ee8c8;
+    --accent-deep: #173b32;
+    --brand-green: #1c4b3d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    color: #111;
+    background: #fff;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-2) var(--bg);
+  }
+
+  .dark html {
+    scrollbar-color: var(--accent-deep) var(--bg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 20px;
+    border: 2px solid var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--accent-deep);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+
+  button {
+    font: inherit;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  body.canvas-open {
+    overflow: hidden;
+  }
+
+  html:not(.dark) {
+    scrollbar-color: #7a6750 #e6e0d6;
+  }
+
+  html:not(.dark)::-webkit-scrollbar-track {
+    background: #e6e0d6;
+  }
+
+  html:not(.dark)::-webkit-scrollbar-thumb {
+    background: #7a6750;
+    border-color: #e6e0d6;
+  }
+
+  html:not(.dark)::-webkit-scrollbar-thumb:hover {
+    background: #5a3b24;
+  }
+
+  .dark {
+    scrollbar-color: #79d6aa #07110d;
+  }
+
+  .dark::-webkit-scrollbar-track {
+    background: #07110d;
+  }
+
+  .dark::-webkit-scrollbar-thumb {
+    background: #79d6aa;
+    border-color: #07110d;
+  }
+
+  .dark::-webkit-scrollbar-thumb:hover {
+    background: #9ae8c5;
+  }
+
+  html:not(.dark) {
+    --brown-deep: #4a2c17;
+    --accent-deep: #F2593B;
+    --accent2: var(--brown-deep);
+    --accent2-light: #7a4a2a;
+    --accent2-deep: #3a2010;
+  }
+}
+
+/* KEYFRAMES — انیمیشن‌های سراسری */
+
+@keyframes mergenIn {
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes supportPulse {
+    0% {
+        opacity: .7;
+        transform: scale(.98)
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(1.16)
+    }
+}
+
+@keyframes mg-ticker-move {
+    from { transform: translateX(0) }
+    to { transform: translateX(-50%) }
+}
+
+@keyframes mgPhilA{0%{opacity:0;transform:translate3d(12%,0,0) scale(1.04)}18%{opacity:1;transform:translate3d(0,0,0) scale(1)}48%{opacity:1;transform:translate3d(0,0,0) scale(1.015)}82%{opacity:.95;transform:translate3d(-12%,0,0) scale(1.04)}100%{opacity:0;transform:translate3d(-16%,0,0) scale(1.05)}}
+
+@keyframes mgPhilB{0%{opacity:0;transform:translate3d(-12%,0,0) scale(1.04)}18%{opacity:1;transform:translate3d(0,0,0) scale(1)}48%{opacity:1;transform:translate3d(0,0,0) scale(1.015)}82%{opacity:.95;transform:translate3d(12%,0,0) scale(1.04)}100%{opacity:0;transform:translate3d(16%,0,0) scale(1.05)}}
+
+/* ==========================================================================
+   SHARED — کلاس‌هایی که در چند بخش مشترک‌اند
+   ========================================================================== */
+@layer components {
+  .c-section-wrap {
+    @apply py-[110px] px-[max(5vw,25px)] overflow-hidden relative text-[#fff] isolate mx600:py-[80px] mx600:px-[20px] bg-[#06100c]! light:bg-(color:--bg)! light:text-(color:--ink);
+  }
+  .c-eyebrow {
+    @apply text-[10px] tracking-[.25em] text-[#548e78] light:text-[#5a3b24]!;
+  }
+  .c-section-title {
+    @apply mt-4 text-[#FFFFFF] not-italic font-normal text-[length:clamp(38px,5vw,72px)] leading-none font-[family-name:Georgia,serif] light:text-(color:--ink) light:[text-shadow:0_1px_0_rgba(255,255,255,.5)];
+  }
+  .c-strong-2 {
+    @apply box-border block text-[10px] tracking-[3px] light:text-(color:--ink);
+  }
+  .c-a-6 {
+    @apply box-border block text-[rgba(255,255,255,.38)] text-[11px] leading-[2.1] mt-[10px] no-underline hover:text-[#70d5ae] light:text-(color:--ink-soft) light:hover:text-(color:--accent-deep) hover:light:text-(color:--ink-soft);
+  }
+  .c-span-10 {
+    @apply box-border block text-[rgba(255,255,255,.38)] text-[11px] leading-[2.1] mt-[10px] no-underline light:text-(color:--ink-soft);
+  }
+}
+.section {
+  min-height: 620px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.section:nth-child(even) {
+  background: var(--cream);
+}
+.section h2 {
+  font: 400 60px Georgia, serif;
+  margin: 0;
+}
+.mobile {
+  display: none;
+}
+[data-page="home"] .sticky {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 68px;
+  background: #f5f0e5f5;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #111;
+  z-index: 1500;
+  transform: translateY(-110%);
+  opacity: 0;
+  transition: .4s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+[data-page="home"] .sticky.show {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width:800px) {
+  .mobile {
+    display: flex;
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (max-width:800px) {
+  .sticky {
+    height: 62px;
+  }
+}
+@media (max-width:800px) {
+  .hero {
+    height: calc(100vh - 138px);
+    min-height: 620px;
+    padding: 35px 25px;
+  }
+}
+@media (max-width:800px) {
+  .hero h1 {
+    font-size: 52px;
+  }
+}
+@media (max-width:800px) {
+  .section {
+    min-height: 550px;
+  }
+}
+@media (max-width:800px) {
+  .section h2 {
+    font-size: 45px;
+  }
+}
+.dark .mega-col a {
+  color: #bdc8c2;
+}
+.hero {
+  height: calc(100vh - 166px);
+  min-height: 600px;
+  background: linear-gradient(90deg, #000a, #0001), url('../img/logo.jpg') center/cover;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 70px;
+}
+.hero h1 {
+  font: 400 clamp(50px, 6vw, 88px)/.95 Georgia, serif;
+  margin: 0 0 22px;
+}
+.hero p {
+  max-width: 540px;
+  line-height: 2;
+  font-size: 14px;
+}
+.hero button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 28px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+.room img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .2;
+  transition: .4s;
+}
+.room:hover img {
+  opacity: .55;
+  transform: scale(1.05);
+}
+html:not(.dark) .mm-sample,
+html:not(.dark) .mm-swatch {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+html:not(.dark) .mm-sample:hover,
+html:not(.dark) .mm-swatch:hover {
+  border-color: rgba(255,106,77,.32);
+}
+html:not(.dark) .mm-sample img {
+  filter: saturate(1);
+}
+html:not(.dark) .room img {
+  opacity: .28;
+}
+html:not(.dark) .room:hover img {
+  opacity: .5;
+}
+
+/* قوانین مشترک بین بخش‌های CSS-محور (با :where اسکوپ شده‌اند تا روی بقیه‌ی سایت اثر نگذارند) */
+
+.section-wrap:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  padding: 110px max(5vw, 25px);
+  position: relative;
+  background-color: #06100c !important;
+}
+
+.section-wrap .section-title:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  color: #FFFFFF;
+}
+
+.eyebrow:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  font-size: 10px;
+  letter-spacing: .25em;
+  color: #548e78;
+}
+
+.section-title:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  font: 400 clamp(38px, 5vw, 72px)/1 Georgia, serif;
+}
+
+.dark .surface:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  background: #0b1511;
+  color: #f3f6f4;
+}
+
+.surface:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  background: #f4f4ef;
+}
+
+@media (max-width:600px) {
+  .section-wrap:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+    padding: 80px 20px;
+  }
+}
+
+html:not(.dark) .section-wrap:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  background-color: var(--bg) !important;
+}
+
+html:not(.dark) .section-wrap .section-title:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  color: var(--ink);
+}
+
+html:not(.dark) .eyebrow:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  color: var(--accent2);
+}
+
+html:not(.dark) .section-title:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  text-shadow: 0 1px 0 rgba(255,255,255,.5);
+}
+
+.mg-kicker:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .32em;
+  color: #79d6aa;
+  font-weight: 600;
+}
+
+html:not(.dark) .mg-kicker:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *),
+html:not(.dark) .eyebrow:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *) {
+  color: #5a3b24 !important;
+}
+
+html:not(.dark) .mg-kicker:where(#slider01,#slider01 *,#slider03,#slider03 *,#mergen-v3,#mergen-v3 *,#layers,#layers *,#horizontal-layered,#horizontal-layered *,#slider02,#slider02 *,#material-space,#material-space *,#orbit-slider,#orbit-slider *):before {
+  background: #5a3b24 !important;
+}
+
+/* ---- اسکرول‌بار بزرگ‌تر؛ لایت‌مود قرمز روشن و واضح ---- */
+html { scrollbar-width: auto; }
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-thumb { border-width: 3px; }
+html:not(.dark) { scrollbar-color: #ff4d3d #f6e7cf; }
+html:not(.dark)::-webkit-scrollbar-track { background: #f6e7cf; }
+html:not(.dark)::-webkit-scrollbar-thumb { background: #ff4d3d; border-color: #f6e7cf; }
+html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
+
+/* ---- نوار سبز چرخان دور کارت‌ها (class="mg-ring") و نور متحرک — در چند صفحه استفاده می‌شود ---- */
+@property --mg-ring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes mg-ring-spin { to { --mg-ring: 360deg; } }
+@keyframes mg-sweep { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(130%); } }
+.mg-ring { position: relative; overflow: hidden; }
+.mg-ring::before, [data-page="cart"] main :is([class*="rounded-[26px]"], [class*="rounded-[28px]"], [class*="rounded-[30px]"]):not(#checkoutPanel)::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 4;
+  background: conic-gradient(from var(--mg-ring), transparent 0 58%, rgba(121,214,170,.12) 68%, #79d6aa 84%, #c6f3dc 88%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: mg-ring-spin 6s linear infinite;
+}
+.mg-ring::after, [data-page="cart"] main :is([class*="rounded-[26px]"], [class*="rounded-[28px]"], [class*="rounded-[30px]"]):not(#checkoutPanel)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.10) 50%, transparent 62%);
+  animation: mg-sweep 5.5s ease-in-out infinite;
+}
+
+/* ---- پنجره‌ی «مطمئن هستید؟» برای تماس تلفنی (با main.js ساخته می‌شود) ---- */
+.mg-callbox { position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: rgba(3,8,6,.62); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: .3s; }
+.mg-callbox.open { opacity: 1; visibility: visible; }
+.mg-callbox > div { width: min(380px, calc(100% - 32px)); padding: 30px 28px 24px; border-radius: 24px; text-align: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 30px 90px rgba(0,0,0,.45); transform: translateY(14px) scale(.96); transition: .35s cubic-bezier(.2,.8,.2,1); }
+.mg-callbox.open > div { transform: none; }
+.mg-callbox h4 { margin: 0 0 6px; font-size: 18px; }
+.mg-callbox p { margin: 0 0 22px; font-size: 13px; line-height: 2; color: var(--ink-soft); }
+.mg-callbox bdi { direction: ltr; unicode-bidi: isolate; color: var(--accent); font-weight: 700; }
+.mg-callbox .row { display: flex; gap: 10px; }
+.mg-callbox button { flex: 1; padding: 12px 0; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; transition: .3s; }
+.mg-callbox button:hover { transform: translateY(-2px); }
+.mg-callbox .yes { background: var(--brand-green); border-color: var(--brand-green); color: #fff; }
+
+/* ==========================================================================

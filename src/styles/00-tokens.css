@@ -1,0 +1,67 @@
+/* ==========================================================================
+   00 — TAILWIND TOKENS & PAGE THEME SETTINGS
+   تنظیمات سفارشی Tailwind، variantها، رنگ‌ها، فونت‌ها و سایه‌ها.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- PART 0 */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(html:not(.dark), html:not(.dark) *));
+@custom-variant mx1050 (@media (max-width: 1050px));
+@custom-variant mx1023 (@media (max-width: 1023px));
+@custom-variant mx1000 (@media (max-width: 1000px));
+@custom-variant mx900 (@media (max-width: 900px));
+@custom-variant mx800 (@media (max-width: 800px));
+@custom-variant mx767 (@media (max-width: 767px));
+@custom-variant mx700 (@media (max-width: 700px));
+@custom-variant mx600 (@media (max-width: 600px));
+@custom-variant mx550 (@media (max-width: 550px));
+
+/* رنگ‌ها و فونت‌های اختصاصی صفحه‌ها: مقدارشان داخل بخش PAGE هر صفحه (--mergen-bg و ...) تنظیم می‌شود،
+   پس mergen-bg در cart با mergen-bg در product فرق دارد و با هم تداخل نمی‌کنند. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-mergen: var(--mergen);
+  --color-mergen-bg: var(--mergen-bg);
+  --color-mergen-black: var(--mergen-black);
+  --color-mergen-brown: var(--mergen-brown);
+  --color-mergen-coral: var(--mergen-coral);
+  --color-mergen-cream: var(--mergen-cream);
+  --color-mergen-emerald: var(--mergen-emerald);
+  --color-mergen-gold: var(--mergen-gold);
+  --color-mergen-green: var(--mergen-green);
+  --color-mergen-green2: var(--mergen-green2);
+  --color-mergen-greenLight: var(--mergen-greenLight);
+  --color-mergen-ink: var(--mergen-ink);
+  --color-mergen-line: var(--mergen-line);
+  --color-mergen-muted: var(--mergen-muted);
+  --color-mergen-panel: var(--mergen-panel);
+  --color-mergen-soft: var(--mergen-soft);
+  --color-mergen-surface: var(--mergen-surface);
+  --color-mergen-surface2: var(--mergen-surface2);
+  --color-mergen-text: var(--mergen-text);
+  --color-mg: var(--mg);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-s2: var(--s2);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-at: var(--at);
+  --color-btn: var(--btn);
+  --color-onbtn: var(--onbtn);
+  --font-sans: var(--pg-font-sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+  --font-serif: var(--pg-font-serif, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif);
+  --font-vazir: Vazirmatn, Tahoma, sans-serif;
+  --shadow-luxury: 0 25px 80px rgba(36,28,21,.10);
+  --shadow-luxuryDark: 0 25px 80px rgba(0,0,0,.30);
+}
+
+/* سازگاری با Tailwind v3 (صفحه‌های قدیمی با CDN v3 طراحی شده بودند): رنگ پیش‌فرض border */
+@layer base {
+  html[data-page]:not([data-page="home"]) *, html[data-page]:not([data-page="home"]) ::after, html[data-page]:not([data-page="home"]) ::before {
+    border-color: #e5e7eb;
+  }
+}
+
+/* ==========================================================================
