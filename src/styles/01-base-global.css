@@ -1,8 +1,4 @@
 /* ==========================================================================
-   01 — GLOBAL BASE & SHARED COMPONENTS
-   ریست‌ها، متغیرهای عمومی، استایل تگ‌ها، انیمیشن‌ها و اجزای مشترک.
-   ========================================================================== */
-
    PART 1 · GLOBAL — متغیرهای رنگ، ریست‌ها، انیمیشن‌های سراسری
    برای پیدا کردن هر بخش: «SECTION nn» را جست‌وجو کن (همان اسم در main.js هم هست)
    ========================================================================== */
@@ -51,28 +47,8 @@
     --brand-green: #1c4b3d;
   }
 
-  * {
-    box-sizing: border-box;
-  }
-
   html {
     scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    font-family: Vazirmatn, Tahoma, sans-serif;
-    color: #111;
-    background: #fff;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  button {
-    font: inherit;
   }
 
   * {
@@ -481,5 +457,3 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
 .mg-callbox button { flex: 1; padding: 12px 0; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; transition: .3s; }
 .mg-callbox button:hover { transform: translateY(-2px); }
 .mg-callbox .yes { background: var(--brand-green); border-color: var(--brand-green); color: #fff; }
-
-/* ==========================================================================
