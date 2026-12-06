@@ -45,151 +45,7 @@ document.addEventListener('submit', e => { if (e.target.matches('[data-prevent]'
 
 /* داده‌ی محصولات (قبلاً js/products.js) — برای collection / product / cart */
 //
-const products = {
-  "aura-console": {
-    id: "aura-console",
-    name: "میز کنسول آورا",
-    englishName: "AURA CONSOLE",
-    category: "میز کنسول",
-    collection: "Living Collection",
-    description:
-      "میز کنسول آورا با ترکیب خطوط مینیمال، تناسبات ظریف و جزئیات دقیق طراحی شده است؛ محصولی برای ورودی، نشیمن یا فضای پذیرایی.",
-    images: [
-      "https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1800&q=85",
-      "https://images.unsplash.com/photo-1758957701419-2c6e266f7988?auto=format&fit=crop&w=1400&q=85",
-      "https://images.unsplash.com/photo-1758448755952-42b404bc6f39?auto=format&fit=crop&w=1400&q=85"
-    ],
-    colors: [
-      { name: "سبز تیره", value: "#17251F" },
-      { name: "مشکی", value: "#111111" },
-      { name: "گردویی", value: "#5A4030" }
-    ],
-    dimensions: { width: "180 cm", depth: "42 cm", height: "78 cm" },
-    materials: ["MDF", "روکش چوب طبیعی", "رنگ پلی‌اورتان"],
-    features: ["طراحی اختصاصی", "ساخت سفارشی", "قابلیت انتخاب رنگ", "جزئیات CNC"],
-    related: ["forma-coffee-table", "kian-console"]
-  },
-
-  "arka-bedroom": {
-    id: "arka-bedroom",
-    name: "سرویس خواب آرکا",
-    englishName: "ARKA BEDROOM",
-    category: "سرویس خواب",
-    collection: "Bedroom Collection",
-    description:
-      "ترکیبی از حجم‌های ساده، خطوط متعادل و بافت گرم چوب؛ طراحی‌شده برای ایجاد فضایی آرام و منظم در اتاق خواب.",
-    images: ["https://images.unsplash.com/photo-1793613345082-8397856e363c?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1771888703723-01d85da1dae1?auto=format&fit=crop&w=1400&q=85"],
-    colors: [
-      { name: "بلوطی", value: "#9A7655" },
-      { name: "کرم", value: "#D8CBB5" },
-      { name: "گردویی", value: "#5A4030" }
-    ],
-    dimensions: { width: "180 cm", depth: "200 cm", height: "110 cm" },
-    materials: ["MDF", "روکش چوب", "یراق‌آلات"],
-    features: ["طراحی مینیمال", "امکان سفارشی‌سازی", "اجزای هماهنگ"],
-    related: ["vetra-storage", "atlas-desk"]
-  },
-
-  "forma-coffee-table": {
-    id: "forma-coffee-table",
-    name: "میز جلو مبلی فورما",
-    englishName: "FORMA COFFEE TABLE",
-    category: "میز جلو مبلی",
-    collection: "Living Collection",
-    description:
-      "فرمی هندسی با تناسبات دقیق که سادگی را با حضور بصری قدرتمند در فضای نشیمن ترکیب می‌کند.",
-    images: ["https://images.unsplash.com/photo-1777997992181-babb8f4b5480?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1684928364941-2158e071cdd6?auto=format&fit=crop&w=1400&q=85"],
-    colors: [
-      { name: "مشکی", value: "#111111" },
-      { name: "گردویی", value: "#5A4030" },
-      { name: "طوسی", value: "#858585" }
-    ],
-    dimensions: { width: "120 cm", depth: "70 cm", height: "38 cm" },
-    materials: ["MDF", "روکش چوب", "فلز"],
-    features: ["فرم هندسی", "ساخت سفارشی", "قابلیت انتخاب متریال"],
-    related: ["aura-console", "nova-dining"]
-  },
-
-  "nova-dining": {
-    id: "nova-dining",
-    name: "میز ناهارخوری نوا",
-    englishName: "NOVA DINING TABLE",
-    category: "میز ناهارخوری",
-    collection: "Dining Collection",
-    description:
-      "میز ناهارخوری با طراحی متعادل و سطحی یکپارچه؛ مناسب برای دورهمی‌های روزمره و فضاهای غذاخوری مدرن.",
-    images: ["https://images.unsplash.com/photo-1721146378270-1b93839f7ae7?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1759735218086-67f9f853ab8b?auto=format&fit=crop&w=1400&q=85"],
-    colors: [
-      { name: "بلوطی", value: "#9A7655" },
-      { name: "مشکی", value: "#111111" },
-      { name: "کرم", value: "#D8CBB5" }
-    ],
-    dimensions: { width: "200 cm", depth: "100 cm", height: "76 cm" },
-    materials: ["MDF", "روکش چوب طبیعی", "فلز"],
-    features: ["طراحی مدرن", "ابعاد قابل سفارش", "ساخت سفارشی"],
-    related: ["forma-coffee-table", "atlas-desk"]
-  },
-
-  "atlas-desk": {
-    id: "atlas-desk",
-    name: "میز کار اطلس",
-    englishName: "ATLAS WORK DESK",
-    category: "میز کار",
-    collection: "Workspace Collection",
-    description:
-      "یک فضای کاری منظم با خطوط کاربردی، سطح کار وسیع و جزئیات ساده و مهندسی‌شده.",
-    images: ["https://images.unsplash.com/photo-1776763255235-046cd40f3093?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1777997992181-babb8f4b5480?auto=format&fit=crop&w=1400&q=85"],
-    colors: [
-      { name: "گردویی", value: "#5A4030" },
-      { name: "مشکی", value: "#111111" },
-      { name: "طوسی", value: "#858585" }
-    ],
-    dimensions: { width: "160 cm", depth: "70 cm", height: "75 cm" },
-    materials: ["MDF", "روکش چوب", "فلز"],
-    features: ["طراحی کاربردی", "مدیریت کابل", "امکان سفارشی‌سازی"],
-    related: ["vetra-storage", "arka-bedroom"]
-  },
-
-  "vetra-storage": {
-    id: "vetra-storage",
-    name: "کمد وترا",
-    englishName: "VETRA STORAGE",
-    category: "کمد و ذخیره‌سازی",
-    collection: "Storage Collection",
-    description:
-      "راهکاری برای نظم‌دهی به فضا با سطحی یکپارچه، تقسیم‌بندی کاربردی و طراحی هماهنگ با معماری داخلی.",
-    images: ["https://images.unsplash.com/photo-1771888703723-01d85da1dae1?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1773754532196-014342510e64?auto=format&fit=crop&w=1800&q=85"],
-    colors: [
-      { name: "کرم", value: "#D8CBB5" },
-      { name: "گردویی", value: "#5A4030" },
-      { name: "سبز تیره", value: "#17251F" }
-    ],
-    dimensions: { width: "120 cm", depth: "45 cm", height: "220 cm" },
-    materials: ["MDF", "روکش چوب", "یراق‌آلات"],
-    features: ["فضای ذخیره‌سازی کاربردی", "تقسیم‌بندی داخلی", "ابعاد سفارشی"],
-    related: ["arka-bedroom", "kian-console"]
-  },
-
-  "kian-console": {
-    id: "kian-console",
-    name: "کنسول کیان",
-    englishName: "KIAN CONSOLE",
-    category: "میز کنسول",
-    collection: "Accent Collection",
-    description:
-      "یک حجم ساده و شاخص با تأکید بر تناسبات، بافت متریال و جزئیات دقیق ساخت.",
-    images: ["https://images.unsplash.com/photo-1684928364941-2158e071cdd6?auto=format&fit=crop&w=1400&q=85", "https://images.unsplash.com/photo-1758448755952-42b404bc6f39?auto=format&fit=crop&w=1400&q=85"],
-    colors: [
-      { name: "مشکی", value: "#111111" },
-      { name: "بلوطی", value: "#9A7655" },
-      { name: "کرم", value: "#D8CBB5" }
-    ],
-    dimensions: { width: "150 cm", depth: "40 cm", height: "80 cm" },
-    materials: ["MDF", "روکش چوب طبیعی", "رنگ پلی‌اورتان"],
-    features: ["طراحی مینیمال", "ساخت سفارشی", "جزئیات CNC"],
-    related: ["aura-console", "vetra-storage"]
-  }
-};
+const products = window.MERGEN_CATALOG.standardProducts;
 
 /* ============================================================================
    PART 1 · HOME (index.html) — بخش‌ها به ترتیب صفحه
@@ -3582,9 +3438,9 @@ PAGES['collection'] = function () {
                             ${product.category || "MERGEN"}
                         </span>
 
-                        <span class="text-[8px] tracking-[.15em]
-                                     text-[#c1a96f]">
-                            ${product.id}
+                        <span class="flex items-center gap-3">
+                            ${product.has3D ? '<span class="border border-[#c1a96f]/50 px-2 py-1 text-[8px] tracking-[.15em] text-[#c1a96f]">3D</span>' : ''}
+                            <span class="text-[8px] tracking-[.15em] text-white/45">${product.id}</span>
                         </span>
 
                     </div>
@@ -4060,6 +3916,14 @@ PAGES['product'] = function () {
     setText("breadcrumbName", product.name);
     setText("productName", product.name);
     setText("productEnglishName", product.englishName);
+    const product3DLink = document.getElementById("productEnglishName");
+    if (product.has3D && product3DLink) {
+      product3DLink.insertAdjacentHTML("afterend", `
+        <a href="product-3d.html?id=${encodeURIComponent(product.id)}"
+           class="mt-5 inline-flex items-center gap-3 border border-[#c1a96f]/45 px-5 py-3 text-[10px] tracking-[.12em] text-[#c1a96f] transition hover:border-[#e8c987] hover:text-[#e8c987]">
+          <span>مشاهده نسخه سه‌بعدی</span><span aria-hidden="true">↗</span>
+        </a>`);
+    }
     setText("productDescription", product.description);
     setText("productCategory", product.category);
     setText("metaCategory", product.category);
