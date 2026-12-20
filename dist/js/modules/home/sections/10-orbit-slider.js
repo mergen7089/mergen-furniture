@@ -508,5 +508,9 @@ try {
 
   console.error(
     'MERGEN JS [SECTION 08 ORBIT SLIDER]:',
+    e
+  );
+
+}
 
 }
