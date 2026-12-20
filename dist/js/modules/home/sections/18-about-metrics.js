@@ -36,6 +36,4 @@ try {
     observer.observe(metrics);
 })();
 } catch (e) { console.error('MERGEN JS [SECTION 16 ABOUT / BRAND STORY — animated metrics]:', e); }
-
-/* ==========================================================
 }
