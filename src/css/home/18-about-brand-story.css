@@ -1,4 +1,4 @@
-   SECTION 16 ABOUT / BRAND STORY
+/*   SECTION 16 ABOUT / BRAND STORY
    ========================================================================== */
 @layer components {
   .c-about-metric {
@@ -15,4 +15,3 @@
 #about img[alt="MERGEN"] { background: #07100d; }
 #about [class*="rounded-[50%]"]:has(> img[alt="MERGEN"]) { padding: 0; overflow: hidden; }
 
-/* ==========================================================================
