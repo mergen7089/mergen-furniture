@@ -61,5 +61,4 @@ function renderMaterial(type){if(!grid)return;
     e=>{if(e.key==='Escape'){if(materials&&materials.classList.contains('open'))
     close.click();if(panel&&panel.classList.contains('open'))toggleSupport(false)}})})();
 } catch (e) { console.error('MERGEN JS [SECTION 15 MATERIAL LIBRARY / OFF-CANVAS / SUPPORT]:', e); }
-
 }
