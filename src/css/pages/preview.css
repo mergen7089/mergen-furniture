@@ -1,4 +1,4 @@
-   PAGE · PASSWORD RECOVERY (preview)  —  فایل: preview.html
+/*   PAGE · PASSWORD RECOVERY (preview)  —  فایل: preview.html
    همه‌ی قوانین این صفحه با [data-page="preview"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
    ========================================================================== */
 [data-page="preview"] {
@@ -310,4 +310,3 @@ html:not(.dark)[data-page="preview"] .scene.light-fix .muted {
   color:rgba(23,37,31,.62);
 }
 
-/* ==========================================================================
