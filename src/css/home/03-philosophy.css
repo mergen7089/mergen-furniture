@@ -1,4 +1,4 @@
-   SECTION 02 PHILOSOPHY
+/*   SECTION 02 PHILOSOPHY
    ========================================================================== */
 @layer components {
   .c-span {
@@ -11,4 +11,3 @@
 .mg-phil-copy > p { margin-inline: 0; }
 .mg-phil-copy > div { justify-content: flex-start; direction: ltr; }
 
-/* ==========================================================================
