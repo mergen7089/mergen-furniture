@@ -1,5 +1,6 @@
 import { PAGES } from '../core/registry.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · COMPARE  —  فایل: compare.html
    ---------------------------------------------------------------------------- */
 PAGES['compare'] = function () {
@@ -76,5 +77,3 @@ all();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(async()=>{await tween(1,1400);await new Promise(r=>setTimeout(r,500));await tween(0,1100)},700);
 } catch (e) { console.error('MERGEN JS [PAGE compare]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
