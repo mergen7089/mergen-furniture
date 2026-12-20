@@ -1,20 +1,24 @@
 {
-  "name": "tailwind",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "mergen-furniture",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify"
+    "dev": "vite",
+    "build": "vite build",
+    "legacy:dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
+    "legacy:build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.3",
     "owl.carousel2": "^2.2.2",
+    "vazirmatn": "^33.0.3",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "laravel-vite-plugin": "^1.3.0",
     "tailwindcss": "^4.3.3",
-    "vazirmatn": "^33.0.3"
+    "vite": "^6.4.1"
   }
 }
