@@ -11,7 +11,7 @@ const products = [
         number: '02',
         name: 'صندلی رُها',
         category: 'مجموعه نشیمن',
-        image: 'https://images.unsplash.com/photo-150 Sitz?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
         href: '/product-3d',
     },
 ];
