@@ -1,5 +1,6 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeExperience() {
+/* ==========================================================
    SECTION 13 MERGEN EXPERIENCE
    ========================================================== */
 try {
@@ -43,6 +44,4 @@ function activate(i){if(i===active)return;
                 root.addEventListener('mouseenter',()=>clearInterval(timer));
                 root.addEventListener('mouseleave',start);activate(0);start()})();
 } catch (e) { console.error('MERGEN JS [SECTION 13 MERGEN EXPERIENCE]:', e); }
-
-/* ==========================================================
 }
