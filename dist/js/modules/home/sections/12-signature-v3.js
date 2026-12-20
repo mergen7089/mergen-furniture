@@ -53,4 +53,5 @@ const v3Products=[
                     ['mouseleave','touchend'].forEach(ev=>v3Carousel.addEventListener(ev,restartV3Timer));
 } catch (e) { console.error('MERGEN JS [SECTION 11 SIGNATURE V3 — کاروسل کارتی]:', e); }
 
+/* ==========================================================
 }
