@@ -10,5 +10,4 @@ forEach(q=>q.onclick=()=>
 forEach(x=>{if(x!==item)x.classList.remove('open')});
 item.classList.toggle('open')});
 } catch (e) { console.error('MERGEN JS [SECTION 17 FAQ]:', e); }
-
 }
