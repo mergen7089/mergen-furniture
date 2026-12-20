@@ -1,5 +1,6 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeSofaspace() {
+/* ==========================================================
    SECTION 07 SOFASPACE
    ========================================================== */
 try {
@@ -22,5 +23,4 @@ try {
     updateMS();
   }
 } catch (e) { console.error('MERGEN JS [SECTION 07 SOFASPACE]:', e); }
-
 }
