@@ -1,4 +1,4 @@
-   SECTION 16B CONSOLE SLIDER — اسلایدر کنسول (استوانه‌ی سه‌بعدی)
+/*   SECTION 16B CONSOLE SLIDER — اسلایدر کنسول (استوانه‌ی سه‌بعدی)
    ========================================================================== */
 
 .mg-console { position: relative; overflow: hidden; isolation: isolate; padding: 110px 5vw 90px; background: #05100b; color: #f3f6f4; --mgc-a: #79d6aa; --mgc-g: rgba(121,214,170,.16); --mgc-l: rgba(121,214,170,.06); --cw: min(290px, 62vw); --ch: min(390px, 82vw); --r: min(400px, 70vw); }
@@ -35,4 +35,3 @@ html:not(.dark) .mgc-card { background: linear-gradient(160deg, #fff, #f6e2c2); 
 .mgc-ctrl em { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mgc-a); }
 .mgc-ctrl span { font-size: 12px; letter-spacing: .16em; opacity: .7; direction: ltr; }
 
-/* ==========================================================================
