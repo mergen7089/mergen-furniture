@@ -48,7 +48,7 @@ jobs:
             git add dist/css/style.css
             git commit -m "build: refresh compiled legacy stylesheet [skip ci]"
             git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
+            git rebase FETCH_HEAD
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
