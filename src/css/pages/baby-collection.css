@@ -1,4 +1,4 @@
-   PAGE · BABY COLLECTION  —  فایل: baby-collection.html
+/*   PAGE · BABY COLLECTION  —  فایل: baby-collection.html
    همه‌ی قوانین این صفحه با [data-page="baby-collection"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
    ========================================================================== */
 [data-page="baby-collection"] {
@@ -128,4 +128,3 @@ html[data-page="baby-collection"] {
 /* ---- پس‌زمینه‌ی تنظیم‌شده‌ی جدید: درخشش سبز + شبکه‌ی ظریف، ثابت پشت محتوا ---- */
 [data-page="baby-collection"] body { background: radial-gradient(900px 600px at 12% 6%, rgba(71,130,102,.24), transparent 60%), radial-gradient(800px 600px at 92% 38%, rgba(42,90,69,.20), transparent 62%), radial-gradient(900px 700px at 30% 100%, rgba(185,167,123,.09), transparent 60%), #06100c; background-attachment: fixed; }
 [data-page="baby-collection"] body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(130,160,145,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(130,160,145,.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 80%); }
-
