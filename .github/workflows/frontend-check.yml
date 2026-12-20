@@ -30,21 +30,8 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: نصب وابستگی‌ها و همگام‌سازی lockfile
-        run: npm install
-
-      - name: ثبت lockfile همگام‌شده
-        if: github.event_name == 'push'
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: sync npm lockfile [skip ci]"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+      - name: نصب دقیق وابستگی‌ها از lockfile
+        run: npm ci
 
       - name: بررسی نحو JavaScript
         run: find dist/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
