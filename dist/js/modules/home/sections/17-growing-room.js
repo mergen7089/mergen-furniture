@@ -222,5 +222,4 @@ export function initHomeGrowingRoom() {
     /* initial state */
     setActive(0, false);
 })();
-
 }
