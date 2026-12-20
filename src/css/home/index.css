@@ -1,0 +1,22 @@
+/* استایل صفحه اصلی به ترتیب بخش‌های واقعی صفحه بارگذاری می‌شود. */
+@import "./01-header.css";
+@import "./02-hero.css";
+@import "./03-philosophy.css";
+@import "./04-layered-scroll.css";
+@import "./05-slider-01.css";
+@import "./06-horizontal-layered.css";
+@import "./07-slider-02-interior.css";
+@import "./08-sofaspace.css";
+@import "./09-orbit-slider.css";
+@import "./10-contact-socials.css";
+@import "./11-collection-showcase.css";
+@import "./12-signature-v3.css";
+@import "./13-shopping-guide.css";
+@import "./14-mergen-experience.css";
+@import "./15-custom-products.css";
+@import "./16-material-library.css";
+@import "./17-growing-room.css";
+@import "./18-about-brand-story.css";
+@import "./19-console-slider.css";
+@import "./20-faq.css";
+@import "./21-footer.css";
