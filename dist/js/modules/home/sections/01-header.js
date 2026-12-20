@@ -96,5 +96,4 @@ try {
     /* هایلایت لینک فعال در section-nav هنگام اسکرول */
     const links=[...document.querySelectorAll('.section-nav a')],targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -55%'});targets.forEach(x=>io.observe(x));
 } catch (e) { console.error('MERGEN JS [SECTION 01 HEADER — دارک‌مود، هدر استیکی، مگامنو، ناوبری بخش‌ها، بازگشت به بالا]:', e); }
-
 }
