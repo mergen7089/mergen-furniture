@@ -1,5 +1,6 @@
 import { PAGES } from '../core/registry.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · BABY COLLECTION  —  فایل: baby-collection.html
    ---------------------------------------------------------------------------- */
 PAGES['baby-collection'] = function () {
@@ -22,4 +23,3 @@ document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
 renderStage(0,false);startAuto();startHero();
 } catch (e) { console.error('MERGEN JS [PAGE baby-collection]:', e); }
 };
-
