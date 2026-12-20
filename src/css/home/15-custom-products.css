@@ -1,4 +1,4 @@
-   SECTION 14 SLIDER 03 / CUSTOM PRODUCTS
+/*   SECTION 14 SLIDER 03 / CUSTOM PRODUCTS
    ========================================================================== */
 .owl-nav {
   display: flex;
@@ -280,4 +280,3 @@ html:not(.dark) .custom-carousel .owl-nav button:hover {
   border-color: var(--btn-red-hover) !important;
 }
 
-/* ==========================================================================
