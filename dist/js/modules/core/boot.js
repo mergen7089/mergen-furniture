@@ -1,5 +1,3 @@
-import { } from './registry.js';
-
 // رفتارهای پایه سایت که مستقل از صفحه هستند.
 /* تم: همین الان (قبل از رندر) اجرا می‌شود تا فلش رنگی نداشته باشیم. پیش‌فرض سایت = تاریک */
 try { document.documentElement.classList.toggle('dark', localStorage.getItem('mergen-theme') !== 'light'); } catch (e) {}
