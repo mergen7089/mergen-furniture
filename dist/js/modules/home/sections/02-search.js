@@ -130,6 +130,4 @@ try {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
 } catch (e) { console.error('MERGEN JS [SECTION 01 HEADER — SEARCH]:', e); }
-
-/* ==========================================================
 }
