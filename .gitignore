@@ -1,2 +1,15 @@
-node_modules/
-.vscode/
+/node_modules
+/vendor
+/.env
+/.env.*
+!/.env.example
+/public/build
+/public/hot
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/.phpunit.cache
+/.vscode
+/.idea
