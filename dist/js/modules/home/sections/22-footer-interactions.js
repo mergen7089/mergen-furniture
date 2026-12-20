@@ -43,5 +43,4 @@ try {
         });
     })();
 } catch (e) { console.error('MERGEN JS [SECTION 18b FOOTER]:', e); }
-
 }
