@@ -1,5 +1,6 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeSignature() {
+/* ==========================================================
    SECTION 11 SIGNATURE V3 — کاروسل کارتی
    ========================================================== */
 try {
@@ -52,6 +53,4 @@ const v3Products=[
                     forEach(ev=>v3Carousel.addEventListener(ev,()=>clearInterval(v3Timer)));
                     ['mouseleave','touchend'].forEach(ev=>v3Carousel.addEventListener(ev,restartV3Timer));
 } catch (e) { console.error('MERGEN JS [SECTION 11 SIGNATURE V3 — کاروسل کارتی]:', e); }
-
-/* ==========================================================
 }
