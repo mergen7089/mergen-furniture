@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "legacy:dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
-    "legacy:build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify"
+    "legacy:build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --minify"
   },
   "dependencies": {
     "owl.carousel2": "^2.2.2",
@@ -19,6 +19,7 @@
     "@vitejs/plugin-vue": "^5.2.4",
     "laravel-vite-plugin": "^1.3.0",
     "tailwindcss": "^4.3.3",
-    "vite": "^6.4.1"
+    "vite": "^6.4.1",
+    "@tailwindcss/cli": "^4.3.3"
   }
 }
