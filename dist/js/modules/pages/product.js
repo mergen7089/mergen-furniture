@@ -1,6 +1,7 @@
 import { PAGES } from '../core/registry.js';
 import { products } from '../data/products.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · PRODUCT (موقت)  —  فایل: product.html
    ---------------------------------------------------------------------------- */
 PAGES['product'] = function () {
@@ -649,5 +650,3 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 } catch (e) { console.error('MERGEN JS [PAGE product]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
