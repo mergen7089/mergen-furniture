@@ -1,4 +1,4 @@
-   PART 2 · HOME (index.html) — بخش‌ها به ترتیب صفحه
+/*   PART 2 · HOME (index.html) — بخش‌ها به ترتیب صفحه
    ========================================================================== */
 
 /* ==========================================================================
@@ -194,4 +194,3 @@ html:not(.dark) .mgs-panel { background: var(--bg); color: var(--ink); box-shado
 .mgs-play .hits rect { fill: transparent; cursor: pointer; }
 .mgs-results .empty { padding: 14px 4px; font-size: 13px; opacity: .6; }
 
-/* ==========================================================================
