@@ -1,5 +1,6 @@
 import { PAGES } from '../core/registry.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · WISHLIST  —  فایل: wishlist.html
    ---------------------------------------------------------------------------- */
 PAGES['wishlist'] = function () {
@@ -65,5 +66,3 @@ $('#themeBtn').onclick=()=>{const d=document.documentElement.classList.toggle('d
 render();
 } catch (e) { console.error('MERGEN JS [PAGE wishlist]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
