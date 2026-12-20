@@ -52,5 +52,18 @@ jobs:
       - name: ساخت CSS نسخه استاتیک
         run: npm run legacy:build
 
+      - name: ثبت خروجی CSS کامپایل‌شده
+        if: github.event_name == 'push'
+        run: |
+          if ! git diff --quiet -- dist/css/style.css; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist/css/style.css
+            git commit -m "build: refresh compiled legacy stylesheet [skip ci]"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - name: ساخت برنامه Laravel و Vue با Vite
         run: npm run build
