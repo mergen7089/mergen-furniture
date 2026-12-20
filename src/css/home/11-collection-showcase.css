@@ -1,4 +1,4 @@
-   SECTION 10 COLLECTION SHOWCASE
+/*   SECTION 10 COLLECTION SHOWCASE
    ========================================================================== */
 @layer components {
   .c-collection {
@@ -21,4 +21,3 @@ html:not(.dark) #collection #hero :is(#description, #english) { text-shadow: 0 1
 html:not(.dark) #collection [class*="text-emerald-500"] { color: var(--accent) !important; }
 html:not(.dark) #collection [class*="bg-emerald-500"]:not(#imageProgress):not(#verticalProgress) { background-color: var(--accent); }
 
-/* ==========================================================================
