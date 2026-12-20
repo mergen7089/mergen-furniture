@@ -1,5 +1,6 @@
 import { PAGES } from '../core/registry.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · LOGIN  —  فایل: login.html
    ---------------------------------------------------------------------------- */
 PAGES['login'] = function () {
@@ -8,5 +9,3 @@ function togglePass() { const x = document.getElementById('pass'); x.type = x.ty
 window.togglePass = togglePass;
 } catch (e) { console.error('MERGEN JS [PAGE login]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
