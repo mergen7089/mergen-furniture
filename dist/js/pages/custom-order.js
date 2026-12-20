@@ -1,9 +1,9 @@
 /* JavaScript اختصاصی صفحه custom-order؛ از HTML جدا شده تا ساختار صفحه سبک بماند. */
 (() => {
       const root = document.documentElement;
-      const savedTheme = localStorage.getItem('mergen-theme');
-      if (savedTheme === 'light') root.classList.remove('dark');
-      else root.classList.add('dark');
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('mergen-theme'); } catch (e) {}
+      root.classList.toggle('dark', savedTheme !== 'light');
 
       const themeButton = document.getElementById('themeToggle');
       const paintThemeIcon = () => {
@@ -14,7 +14,7 @@
       paintThemeIcon();
       themeButton.addEventListener('click', () => {
         root.classList.toggle('dark');
-        localStorage.setItem('mergen-theme', root.classList.contains('dark') ? 'dark' : 'light');
+        try { localStorage.setItem('mergen-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
         paintThemeIcon();
       });
 
@@ -64,6 +64,11 @@
         next.hidden = currentStep === 3;
         submit.hidden = currentStep !== 3;
         error.textContent = '';
+        const heading = steps[currentStep - 1]?.querySelector('h3');
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
       };
       next.addEventListener('click', () => {
         if (currentStep < 3) { currentStep++; renderStep(); }
@@ -75,6 +80,13 @@
       fileInput.addEventListener('change', () => {
         const file = fileInput.files[0];
         if (!file) { document.getElementById('fileName').textContent = ''; return; }
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!allowedTypes.includes(file.type)) {
+          fileInput.value = '';
+          document.getElementById('fileName').textContent = '';
+          error.textContent = 'فقط تصویر JPG، PNG یا WEBP قابل انتخاب است.';
+          return;
+        }
         if (file.size > 8 * 1024 * 1024) {
           fileInput.value = '';
           document.getElementById('fileName').textContent = '';
@@ -86,22 +98,38 @@
       });
       form.addEventListener('submit', event => {
         event.preventDefault();
-        const name = document.getElementById('fullName').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        if (!name || !phone) {
-          error.textContent = 'لطفاً نام و شماره تماس را وارد کن.';
+        const nameField = document.getElementById('fullName');
+        const phoneField = document.getElementById('phone');
+        const emailField = document.getElementById('email');
+        const name = nameField.value.trim();
+        const phone = phoneField.value.trim()
+          .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+          .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+        const normalizedPhone = phone.replace(/[\\s()\\-]/g, '');
+        const email = emailField.value.trim();
+
+        if (!name) {
+          error.textContent = 'لطفاً نام و نام خانوادگی را وارد کن.';
+          nameField.focus();
           return;
         }
-        if (!/^[0-9۰-۹+\-\s()]{8,20}$/.test(phone)) {
-          error.textContent = 'شماره تماس واردشده معتبر به نظر نمی‌رسد.';
+        if (!/^\\+?[0-9]{8,15}$/.test(normalizedPhone)) {
+          error.textContent = 'شماره تماس باید ۸ تا ۱۵ رقم داشته باشد؛ کد کشور اختیاری است.';
+          phoneField.focus();
           return;
         }
+        if (email && !emailField.checkValidity()) {
+          error.textContent = 'لطفاً آدرس ایمیل را بررسی کن.';
+          emailField.focus();
+          return;
+        }
+
         const toast = document.getElementById('toast');
+        toast.textContent = 'اطلاعات فرم بررسی شد؛ این پیش‌نمایش ذخیره یا ارسال نشده است.';
         toast.classList.add('show');
-        window.setTimeout(() => toast.classList.remove('show'), 4200);
-        form.reset();
-        currentStep = 1;
-        renderStep();
+        window.setTimeout(() => toast.classList.remove('show'), 5000);
+      });
+      renderStep();
         document.getElementById('fileName').textContent = '';
       });
       renderStep();
