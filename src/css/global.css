@@ -1,4 +1,4 @@
-   PART 1 · GLOBAL — متغیرهای رنگ، ریست‌ها، انیمیشن‌های سراسری
+/*   PART 1 · GLOBAL — متغیرهای رنگ، ریست‌ها، انیمیشن‌های سراسری
    برای پیدا کردن هر بخش: «SECTION nn» را جست‌وجو کن (همان اسم در main.js هم هست)
    ========================================================================== */
 /* BASE — ریست‌ها، متغیرهای رنگ، اسکرول‌بار و استایل‌های سراسری تگ‌ها (داخل @layer base) */
@@ -477,4 +477,3 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
 .mg-callbox button:hover { transform: translateY(-2px); }
 .mg-callbox .yes { background: var(--brand-green); border-color: var(--brand-green); color: #fff; }
 
-/* ==========================================================================
