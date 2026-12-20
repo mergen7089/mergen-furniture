@@ -42,5 +42,4 @@ try {
     render(); restart();
   }
 } catch (e) { console.error('MERGEN JS [SECTION 16B CONSOLE SLIDER]:', e); }
-
 }
