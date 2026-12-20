@@ -1,6 +1,5 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeHorizontalLayered() {
-/* ==========================================================
    SECTION 05 HORIZONTAL LAYERED
    ========================================================== */
 try {
@@ -48,4 +47,5 @@ try {
 
 } catch (e) { console.error('MERGEN JS [SECTION 05 HORIZONTAL LAYERED]:', e); }
 
+/* ==========================================================
 }
