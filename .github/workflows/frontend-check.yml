@@ -1,0 +1,34 @@
+name: Frontend checks
+
+on:
+  push:
+    branches:
+      - chatgpt/clean-frontend
+  pull_request:
+    branches:
+      - chatgpt/clean-frontend
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+
+      - name: آماده‌سازی Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: نصب وابستگی‌ها و همگام‌سازی lockfile
+        run: npm install
+
+      - name: بررسی نحو JavaScript
+        run: find dist/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: ساخت CSS نسخه استاتیک
+        run: npm run legacy:build
+
+      - name: ساخت برنامه Laravel و Vue با Vite
+        run: npm run build
