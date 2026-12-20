@@ -1,5 +1,6 @@
 import { PAGES } from '../core/registry.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · FOOTER LINKS (قوانین · مرجوعی · ارسال · حریم خصوصی · درباره ما · رهگیری سفارش)  —  فایل: footer-links.html
    ---------------------------------------------------------------------------- */
 PAGES['footer-links'] = function () {
@@ -46,5 +47,3 @@ const goHash=()=>{try{if(location.hash){const el=document.querySelector(location
 goHash(); window.addEventListener('load',goHash); window.addEventListener('hashchange',goHash);
 } catch (e) { console.error('MERGEN JS [PAGE footer-links]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
