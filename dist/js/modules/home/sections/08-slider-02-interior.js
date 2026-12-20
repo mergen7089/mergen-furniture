@@ -1,6 +1,5 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeInteriorSlider() {
-/* ==========================================================
    SECTION 06 SLIDER 02 / INTERIOR DETAILS
    ========================================================== */
 try {
@@ -160,4 +159,5 @@ try {
     })();
 } catch (e) { console.error('MERGEN JS [SECTION 06 SLIDER 02 / INTERIOR DETAILS]:', e); }
 
+/* ==========================================================
 }
