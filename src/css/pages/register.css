@@ -1,4 +1,4 @@
-   PAGE · REGISTER  —  فایل: register.html
+/*   PAGE · REGISTER  —  فایل: register.html
    همه‌ی قوانین این صفحه با [data-page="register"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
    ========================================================================== */
 [data-page="register"] {
@@ -97,4 +97,3 @@ html:not(.dark)[data-page="register"] .bg-scene {
 [data-page="register"] .reg-login-btn { display: inline-flex; align-items: center; margin-inline: 8px; padding: 9px 22px; border: 1px solid rgba(121,214,170,.55); border-radius: 14px; color: #79d6aa; background: linear-gradient(#1f9d6b, #1f9d6b) no-repeat right center / 0% 100%; transition: background-size .5s cubic-bezier(.2,.8,.2,1), color .4s, border-color .4s, transform .4s; }
 [data-page="register"] .reg-login-btn:hover { background-size: 100% 100%; color: #fff; border-color: #1f9d6b; transform: translateY(-2px); }
 
-/* ==========================================================================
