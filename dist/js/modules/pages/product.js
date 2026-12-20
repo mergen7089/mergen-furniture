@@ -6,7 +6,7 @@ import { products } from '../data/products.js';
    ---------------------------------------------------------------------------- */
 PAGES['product'] = function () {
 try {
-document.addEventListener("DOMContentLoaded", () => {
+
 
     /* =========================================
        PRODUCT
@@ -647,6 +647,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-});
 } catch (e) { console.error('MERGEN JS [PAGE product]:', e); }
 };
