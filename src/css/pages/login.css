@@ -1,4 +1,4 @@
-   PAGE · LOGIN  —  فایل: login.html
+/*   PAGE · LOGIN  —  فایل: login.html
    همه‌ی قوانین این صفحه با [data-page="login"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
    ========================================================================== */
 [data-page="login"] {
@@ -396,4 +396,3 @@ html:not(.dark)[data-page="login"] .side-copy p {
 [data-page="login"] .brand a { display: block; width: 100%; height: 100%; }
 [data-page="login"] .brand img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ==========================================================================
