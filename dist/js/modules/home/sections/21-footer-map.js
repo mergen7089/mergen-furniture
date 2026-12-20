@@ -18,5 +18,4 @@ plan.addEventListener('mousemove',e=>{const b=plan.getBoundingClientRect();
         plan.addEventListener('mouseleave',()=>rooms.forEach(r=>r.style.transform=''));
     })();
 } catch (e) { console.error('MERGEN JS [SECTION 18 FOOTER — افکت هاور نقشه اتاق‌ها]:', e); }
-
 }
