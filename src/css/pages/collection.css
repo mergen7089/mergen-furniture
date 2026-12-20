@@ -1,4 +1,4 @@
-   PAGE · COLLECTION (موقت)  —  فایل: collection.html
+/*   PAGE · COLLECTION (موقت)  —  فایل: collection.html
    همه‌ی قوانین این صفحه با [data-page="collection"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
    ========================================================================== */
 [data-page="collection"] {
@@ -111,4 +111,3 @@ html[data-page="collection"] {
   animation: collection-reveal .8s ease forwards;
 }
 
-/* ==========================================================================
