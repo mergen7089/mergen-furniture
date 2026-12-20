@@ -1,0 +1,11 @@
+/* استایل هر صفحه فقط در فایل مخصوص خودش نگهداری می‌شود. */
+@import "./footer-links.css";
+@import "./login.css";
+@import "./register.css";
+@import "./preview.css";
+@import "./wishlist.css";
+@import "./cart.css";
+@import "./compare.css";
+@import "./collection.css";
+@import "./product.css";
+@import "./baby-collection.css";
