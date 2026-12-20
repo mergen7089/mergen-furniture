@@ -1,34 +1,41 @@
 /*
  * MERGEN — JavaScript entry point
- * این فایل فقط ماژول‌های موردنیاز را بارگذاری می‌کند و راه‌انداز صفحه را اجرا می‌کند.
- * منطق هر صفحه در modules/pages و داده‌های مشترک در modules/data قرار دارد.
+ * این فایل فقط رفتارهای عمومی را بارگذاری می‌کند و ماژول صفحه جاری را به‌صورت تنبل اجرا می‌کند.
+ * منطق صفحه‌ها و سکشن‌ها در فایل‌های مستقل modules نگهداری می‌شود.
  */
 import './modules/core/boot.js';
-
-import './modules/pages/home.js';
-import './modules/pages/footer-links.js';
-import './modules/pages/login.js';
-import './modules/pages/register.js';
-import './modules/pages/preview.js';
-import './modules/pages/wishlist.js';
-import './modules/pages/cart.js';
-import './modules/pages/compare.js';
-import './modules/pages/collection.js';
-import './modules/pages/product.js';
-import './modules/pages/baby-collection.js';
-
 import { PAGE, PAGES } from './modules/core/registry.js';
 
-// کد صفحه پس از آماده‌شدن DOM اجرا می‌شود؛ هر صفحه فقط راه‌انداز خودش را دارد.
-const runCurrentPage = () => {
-    const initialize = PAGES[PAGE];
+// هر صفحه فقط فایل خودش را دریافت می‌کند؛ کد صفحات دیگر دانلود و اجرا نمی‌شود.
+const pageModules = {
+    home: () => import('./modules/pages/home.js'),
+    'footer-links': () => import('./modules/pages/footer-links.js'),
+    login: () => import('./modules/pages/login.js'),
+    register: () => import('./modules/pages/register.js'),
+    preview: () => import('./modules/pages/preview.js'),
+    wishlist: () => import('./modules/pages/wishlist.js'),
+    cart: () => import('./modules/pages/cart.js'),
+    compare: () => import('./modules/pages/compare.js'),
+    collection: () => import('./modules/pages/collection.js'),
+    product: () => import('./modules/pages/product.js'),
+    'baby-collection': () => import('./modules/pages/baby-collection.js'),
+};
 
-    if (typeof initialize !== 'function') {
+// ابتدا ماژول صفحه بارگذاری می‌شود تا راه‌اندازش در رجیستری ثبت شود؛ سپس اجرا می‌شود.
+const runCurrentPage = async () => {
+    const loadPage = pageModules[PAGE];
+
+    if (typeof loadPage !== 'function') {
         return;
     }
 
     try {
-        initialize();
+        await loadPage();
+        const initialize = PAGES[PAGE];
+
+        if (typeof initialize === 'function') {
+            initialize();
+        }
     } catch (error) {
         console.error(`MERGEN JS [${PAGE}]:`, error);
     }
