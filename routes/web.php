@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\\Support\\Facades\\Route;
+use Illuminate\Support\Facades\Route;
 
 // فعلاً هر مسیر فقط پوسته Vue را با شناسه صفحه موردنظر نمایش می‌دهد.
 // منطق و محتوای هر صفحه در resources/js/pages نگهداری می‌شود.
