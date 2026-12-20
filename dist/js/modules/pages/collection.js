@@ -1,6 +1,7 @@
 import { PAGES } from '../core/registry.js';
 import { products } from '../data/products.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · COLLECTION (موقت)  —  فایل: collection.html
    ---------------------------------------------------------------------------- */
 PAGES['collection'] = function () {
@@ -359,5 +360,3 @@ try {
 
 } catch (e) { console.error('MERGEN JS [PAGE collection]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
