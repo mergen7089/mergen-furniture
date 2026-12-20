@@ -1,4 +1,4 @@
-   SECTION 15 MATERIAL LIBRARY / OFF-CANVAS / SUPPORT
+/*   SECTION 15 MATERIAL LIBRARY / OFF-CANVAS / SUPPORT
    ========================================================================== */
 @layer components {
   .c-mm-tab {
@@ -68,4 +68,3 @@
 /* دکمه‌ی «مشاهده متریال و کالیته» کمی به سمت راست کشیده شد (فقط دسکتاپ) */
 @media (min-width: 1001px) { #materialsOpen { margin-left: clamp(60px, 12vw, 240px); } }
 
-/* ==========================================================================
