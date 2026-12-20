@@ -1,7 +1,5 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeCollectionShowcase() {
-/* SECTION 09 CONTACT / SOCIALS — بدون جاوااسکریپت اختصاصی */
-
 /* ==========================================================
    SECTION 10 COLLECTION SHOWCASE
    ========================================================== */
@@ -20,4 +18,5 @@ const vcCollections=[
     let autoPlay=setInterval(()=>selectCollection((currentIndex+1)%vcCollections.length),7000);const collectionHero=document.getElementById('hero');collectionHero.addEventListener('mouseenter',()=>clearInterval(autoPlay));collectionHero.addEventListener('mouseleave',()=>{clearInterval(autoPlay);autoPlay=setInterval(()=>selectCollection((currentIndex+1)%vcCollections.length),7000)});
 } catch (e) { console.error('MERGEN JS [SECTION 10 COLLECTION SHOWCASE]:', e); }
 
+/* ==========================================================
 }
