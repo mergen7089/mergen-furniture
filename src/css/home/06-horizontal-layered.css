@@ -1,4 +1,4 @@
-   SECTION 05 HORIZONTAL LAYERED
+/*   SECTION 05 HORIZONTAL LAYERED
    ========================================================================== */
 .mg-hlayer h3 {
   font-size: clamp(34px,5vw,68px);
@@ -153,4 +153,3 @@ html:not(.dark) .mg-hlayer small {
   }
 }
 
-/* ==========================================================================
