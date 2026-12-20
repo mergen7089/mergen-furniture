@@ -105,7 +105,7 @@
         const phone = phoneField.value.trim()
           .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
           .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
-        const normalizedPhone = phone.replace(/[\\s()\\-]/g, '');
+        const normalizedPhone = phone.replace(/[\s()-]/g, '');
         const email = emailField.value.trim();
 
         if (!name) {
@@ -113,7 +113,7 @@
           nameField.focus();
           return;
         }
-        if (!/^\\+?[0-9]{8,15}$/.test(normalizedPhone)) {
+        if (!/^\+?[0-9]{8,15}$/.test(normalizedPhone)) {
           error.textContent = 'شماره تماس باید ۸ تا ۱۵ رقم داشته باشد؛ کد کشور اختیاری است.';
           phoneField.focus();
           return;
@@ -128,9 +128,6 @@
         toast.textContent = 'اطلاعات فرم بررسی شد؛ این پیش‌نمایش ذخیره یا ارسال نشده است.';
         toast.classList.add('show');
         window.setTimeout(() => toast.classList.remove('show'), 5000);
-      });
-      renderStep();
-        document.getElementById('fileName').textContent = '';
       });
       renderStep();
     })();
