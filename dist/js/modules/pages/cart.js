@@ -1,5 +1,6 @@
 import { PAGES } from '../core/registry.js';
 
+/* ----------------------------------------------------------------------------
    PAGE · CART  —  فایل: cart.html
    ---------------------------------------------------------------------------- */
 PAGES['cart'] = function () {
@@ -879,5 +880,3 @@ window.changeQuantity = changeQuantity;
 window.removeItem = removeItem;
 } catch (e) { console.error('MERGEN JS [PAGE cart]:', e); }
 };
-
-/* ----------------------------------------------------------------------------
