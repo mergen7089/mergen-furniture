@@ -1,5 +1,6 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomeLayeredScroll() {
+/* ==========================================================
    SECTION 03 LAYERED SCROLL
    ========================================================== */
 try {
@@ -34,6 +35,4 @@ if(layers.length){
 }
 }
 } catch (e) { console.error('MERGEN JS [SECTION 03 LAYERED SCROLL]:', e); }
-
-/* ==========================================================
 }
