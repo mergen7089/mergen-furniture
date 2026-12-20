@@ -1,4 +1,4 @@
-   SECTION 15B GROWING ROOM
+/*   SECTION 15B GROWING ROOM
    ========================================================================== */
 /* (این بخش استایل دستی ندارد؛ همه با کلاس‌های Tailwind داخل HTML است) */
 
@@ -14,4 +14,3 @@ html:not(.dark) #mg-growing-room [class*="bg-white/"]:not(.mg-grow-media *) { ba
 html:not(.dark) #mg-growing-room [class*="bg-black/"]:not(.mg-grow-media *) { background-color: rgba(36,28,21,.06) !important; }
 html:not(.dark) #mg-growing-room .mg-grow-media { border-color: var(--line); box-shadow: 0 24px 70px rgba(36,28,21,.16); }
 
-/* ==========================================================================
