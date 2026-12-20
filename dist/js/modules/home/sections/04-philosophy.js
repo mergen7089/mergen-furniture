@@ -1,6 +1,5 @@
 // راه‌انداز مستقل این بخش از صفحه اصلی مرگن.
 export function initHomePhilosophy() {
-/* ==========================================================
    SECTION 02 PHILOSOPHY
    ========================================================== */
 try {
@@ -9,4 +8,5 @@ if(phil){const io=new IntersectionObserver(es=>es.forEach(e=>phil.classList.togg
 {threshold:.28});io.observe(phil);}
 } catch (e) { console.error('MERGEN JS [SECTION 02 PHILOSOPHY]:', e); }
 
+/* ==========================================================
 }
