@@ -1,5 +1,5 @@
 <?php
 
 return [
-    // سرویس‌پرووایدرهای اختصاصی مرگن در آینده در این آرایه ثبت می‌شوند.
+    App\Providers\AppServiceProvider::class,
 ];
