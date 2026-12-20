@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-page="custom-order">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سفارش اختصاصی | MERGEN Furniture</title>
+  <meta name="description" content="طراحی و ساخت مبلمان و دکوراسیون اختصاصی با امضای مرگن.">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./fonts/vazirmatn/vazirmatn.css">
+  <link rel="stylesheet" href="./css/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="./css/swiper-bundle.min.css">
+  <style>
+    :root {
+      --co-bg:#07100d; --co-surface:#0b1511; --co-panel:#101d17;
+      --co-ink:#f4f7f4; --co-muted:#a9b7af; --co-line:rgba(169,183,175,.15);
+      --co-accent:#79d6aa; --co-accent-2:#c4a879; --co-shadow:0 30px 90px rgba(0,0,0,.28);
+    }
+    html:not(.dark) {
+      --co-bg:#FBF0DD; --co-surface:#fff; --co-panel:#F8E8CC;
+      --co-ink:#241C15; --co-muted:#7C6C58; --co-line:rgba(36,28,21,.12);
+      --co-accent:#D95D43; --co-accent-2:#8B6946; --co-shadow:0 30px 90px rgba(77,48,20,.10);
+    }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--co-bg); color:var(--co-ink); font-family:Vazirmatn,Tahoma,sans-serif; overflow-x:hidden; }
+    body, button, input, textarea, select { font-family:Vazirmatn,Tahoma,sans-serif; }
+    * { box-sizing:border-box; }
+    a { color:inherit; text-decoration:none; }
+    button { color:inherit; }
+    .co-wrap { width:min(1320px, calc(100% - 64px)); margin-inline:auto; }
+    .co-header { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--co-line); position:relative; z-index:20; }
+    .co-logo { direction:ltr; line-height:.85; text-align:center; font-family:Arial,sans-serif; letter-spacing:-1.5px; font-size:27px; font-weight:700; }
+    .co-logo small { display:block; font-size:10px; font-weight:400; letter-spacing:3px; margin-top:8px; }
+    .co-nav { display:flex; align-items:center; gap:34px; color:var(--co-muted); font-size:12px; }
+    .co-nav a:hover { color:var(--co-accent); }
+    .co-actions { display:flex; gap:10px; align-items:center; }
+    .co-icon { width:42px; height:42px; border:1px solid var(--co-line); border-radius:50%; background:transparent; display:grid; place-items:center; cursor:pointer; transition:.25s; }
+    .co-icon:hover { border-color:var(--co-accent); color:var(--co-accent); }
+    .co-kicker { color:var(--co-accent); font-size:10px; letter-spacing:.24em; }
+    .co-hero { min-height:690px; height:min(790px,calc(100svh - 88px)); position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; }
+    .co-hero:before { content:""; position:absolute; inset:0; z-index:-2; background:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90") center 54%/cover; transform:scale(1.025); }
+    .co-hero:after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(270deg,rgba(4,12,9,.96) 0%,rgba(4,12,9,.78) 39%,rgba(4,12,9,.18) 100%),linear-gradient(0deg,rgba(4,12,9,.6),transparent 55%); }
+    html:not(.dark) .co-hero:after { background:linear-gradient(270deg,rgba(35,26,18,.88) 0%,rgba(35,26,18,.58) 42%,rgba(35,26,18,.12) 100%),linear-gradient(0deg,rgba(35,26,18,.42),transparent 55%); }
+    .co-hero-copy { max-width:690px; padding-block:90px; }
+    .co-hero h1 { font-size:clamp(48px,7.2vw,100px); line-height:1.23; font-weight:400; letter-spacing:-.045em; margin:24px 0; }
+    .co-hero h1 em { color:#b6d9c4; font-style:normal; }
+    html:not(.dark) .co-hero h1 em { color:#f0b39f; }
+    .co-hero p { max-width:490px; color:rgba(255,255,255,.72); font-size:14px; line-height:2.3; }
+    .co-hero-cta { display:inline-flex; align-items:center; gap:22px; margin-top:32px; font-size:12px; color:#fff; }
+    .co-hero-cta span:first-child { width:55px; height:1px; background:var(--co-accent); transition:.3s; }
+    .co-hero-cta:hover span:first-child { width:90px; }
+    .co-hero-index { position:absolute; bottom:42px; left:0; color:rgba(255,255,255,.55); font:10px Arial,sans-serif; letter-spacing:.25em; direction:ltr; }
+    .co-scroll { position:absolute; bottom:35px; right:0; color:rgba(255,255,255,.5); font-size:9px; letter-spacing:.18em; display:flex; align-items:center; gap:14px; }
+    .co-scroll:after { content:""; width:45px; height:1px; background:var(--co-accent); }
+    .co-section { padding:125px 0; }
+    .co-section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:55px; }
+    .co-section h2 { font-size:clamp(34px,4.5vw,62px); line-height:1.35; font-weight:400; margin:15px 0 0; letter-spacing:-.04em; }
+    .co-section-intro { max-width:370px; color:var(--co-muted); font-size:12px; line-height:2.2; }
+    .co-category-section { background:var(--co-surface); }
+    .co-category-swiper { overflow:visible; }
+    .co-category-card { display:block; position:relative; height:420px; overflow:hidden; background:var(--co-panel); }
+    .co-category-card img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s; filter:brightness(.72); }
+    .co-category-card:hover img,.co-category-card.is-selected img { transform:scale(1.06); filter:brightness(.52); }
+    .co-category-card:after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(0deg,rgba(0,0,0,.8),transparent); pointer-events:none; }
+    .co-category-card .co-card-content { position:absolute; z-index:2; bottom:28px; right:28px; left:28px; color:#fff; }
+    .co-card-number { font:10px Arial,sans-serif; color:#c9b58f; letter-spacing:.2em; }
+    .co-card-content h3 { font-size:25px; font-weight:400; margin:12px 0 6px; }
+    .co-card-content p { font-size:10px; color:rgba(255,255,255,.65); margin:0; }
+    .co-category-card .co-select-mark { position:absolute; top:20px; left:20px; z-index:3; width:34px; height:34px; border:1px solid #ffffff80; border-radius:50%; display:grid; place-items:center; color:white; opacity:0; transition:.25s; }
+    .co-category-card.is-selected .co-select-mark { opacity:1; background:var(--co-accent); border-color:var(--co-accent); color:#07100d; }
+    .co-swiper-controls { display:flex; gap:10px; direction:ltr; }
+    .co-swiper-controls button { width:43px; height:43px; border:1px solid var(--co-line); border-radius:50%; background:transparent; cursor:pointer; }
+    .co-swiper-controls button:hover { color:var(--co-accent); border-color:var(--co-accent); }
+    .co-process { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--co-line); border-bottom:1px solid var(--co-line); }
+    .co-process article { padding:38px 34px 40px 30px; min-height:230px; border-left:1px solid var(--co-line); position:relative; }
+    .co-process article:last-child { border-left:0; }
+    .co-process .num { font:11px Arial,sans-serif; color:var(--co-accent); letter-spacing:.18em; }
+    .co-process h3 { font-size:20px; font-weight:400; margin:32px 0 12px; }
+    .co-process p { color:var(--co-muted); font-size:11px; line-height:2.2; max-width:270px; margin:0; }
+    .co-form-section { background:var(--co-surface); }
+    .co-form-layout { display:grid; grid-template-columns:.78fr 1.22fr; gap:8%; align-items:start; }
+    .co-form-aside { position:sticky; top:35px; }
+    .co-form-aside h2 { font-size:clamp(38px,4.5vw,64px); line-height:1.35; font-weight:400; margin:20px 0; }
+    .co-form-aside p { color:var(--co-muted); font-size:12px; line-height:2.4; max-width:340px; }
+    .co-aside-note { margin-top:55px; padding-top:22px; border-top:1px solid var(--co-line); display:flex; gap:15px; align-items:center; color:var(--co-muted); font-size:10px; }
+    .co-aside-note i { color:var(--co-accent); font-size:20px; }
+    .co-form-panel { background:var(--co-bg); border:1px solid var(--co-line); padding:clamp(24px,4vw,52px); box-shadow:var(--co-shadow); }
+    .co-progress-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; color:var(--co-muted); font-size:10px; }
+    .co-progress-track { height:2px; background:var(--co-line); margin-bottom:40px; }
+    .co-progress-bar { width:33.333%; height:100%; background:var(--co-accent); transition:width .35s; }
+    .co-step { display:none; animation:coFade .35s ease; }
+    .co-step.active { display:block; }
+    @keyframes coFade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    .co-step h3 { font-size:24px; font-weight:400; margin:0 0 8px; }
+    .co-step-desc { color:var(--co-muted); font-size:11px; margin:0 0 30px; line-height:2; }
+    .co-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px 16px; }
+    .co-field.full { grid-column:1/-1; }
+    .co-field label { display:block; color:var(--co-muted); font-size:10px; margin-bottom:9px; }
+    .co-field input,.co-field select,.co-field textarea { width:100%; border:1px solid var(--co-line); background:var(--co-surface); color:var(--co-ink); border-radius:0; padding:14px 15px; font:12px Vazirmatn,Tahoma,sans-serif; outline:none; transition:border .2s; }
+    .co-field input:focus,.co-field select:focus,.co-field textarea:focus { border-color:var(--co-accent); }
+    .co-field input::placeholder,.co-field textarea::placeholder { color:var(--co-muted); opacity:.65; }
+    .co-field textarea { min-height:115px; resize:vertical; }
+    .co-choice-row { display:flex; flex-wrap:wrap; gap:9px; }
+    .co-choice { position:relative; }
+    .co-choice input { position:absolute; opacity:0; pointer-events:none; }
+    .co-choice label { border:1px solid var(--co-line); padding:11px 16px; font-size:10px; color:var(--co-muted); cursor:pointer; transition:.2s; display:block; }
+    .co-choice input:checked+label { border-color:var(--co-accent); color:var(--co-accent); background:color-mix(in srgb,var(--co-accent) 8%,transparent); }
+    .co-upload { border:1px dashed var(--co-line); padding:20px; display:flex; align-items:center; gap:14px; cursor:pointer; color:var(--co-muted); font-size:10px; }
+    .co-upload i { color:var(--co-accent); font-size:20px; }
+    .co-upload input { display:none; }
+    .co-file-name { font-size:10px; color:var(--co-accent); margin-top:8px; }
+    .co-form-error { color:#d96c58; font-size:10px; min-height:20px; margin-top:15px; }
+    .co-form-actions { display:flex; justify-content:space-between; align-items:center; margin-top:25px; padding-top:23px; border-top:1px solid var(--co-line); }
+    .co-btn { border:1px solid var(--co-accent); background:var(--co-accent); color:#07100d; padding:14px 24px; min-width:145px; font-size:11px; cursor:pointer; transition:.25s; }
+    .co-btn:hover { filter:brightness(1.08); transform:translateY(-2px); }
+    .co-btn.secondary { background:transparent; color:var(--co-ink); border-color:var(--co-line); }
+    .co-btn:disabled { opacity:.35; cursor:not-allowed; transform:none; }
+    .co-faq-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:10%; }
+    .co-faq-list details { border-bottom:1px solid var(--co-line); padding:22px 0; }
+    .co-faq-list summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-size:13px; }
+    .co-faq-list summary::-webkit-details-marker { display:none; }
+    .co-faq-list summary:after { content:"+"; color:var(--co-accent); font:20px Arial,sans-serif; }
+    .co-faq-list details[open] summary:after { content:"−"; }
+    .co-faq-list p { color:var(--co-muted); font-size:11px; line-height:2.2; max-width:650px; margin:15px 0 0; }
+    .co-footer { padding:35px 0; border-top:1px solid var(--co-line); color:var(--co-muted); font-size:10px; }
+    .co-footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .co-footer-logo { font:700 18px Arial,sans-serif; letter-spacing:2px; direction:ltr; color:var(--co-ink); }
+    .co-toast { position:fixed; z-index:99; bottom:24px; left:24px; background:var(--co-panel); color:var(--co-ink); border:1px solid var(--co-line); padding:14px 20px; font-size:11px; box-shadow:var(--co-shadow); opacity:0; transform:translateY(12px); pointer-events:none; transition:.3s; }
+    .co-toast.show { opacity:1; transform:none; }
+    @media(max-width:900px) {
+      .co-wrap { width:min(100% - 40px,720px); }
+      .co-nav { display:none; }
+      .co-hero { min-height:640px; height:calc(88svh - 70px); }
+      .co-hero:after { background:linear-gradient(0deg,rgba(4,12,9,.9),rgba(4,12,9,.38)); }
+      .co-section { padding:85px 0; }
+      .co-form-layout,.co-faq-grid { grid-template-columns:1fr; gap:45px; }
+      .co-form-aside { position:static; }
+      .co-aside-note { margin-top:25px; }
+      .co-category-card { height:380px; }
+    }
+    @media(max-width:600px) {
+      .co-wrap { width:calc(100% - 36px); }
+      .co-header { height:72px; }
+      .co-logo { font-size:23px; }
+      .co-logo small { font-size:8px; }
+      .co-hero { min-height:610px; height:calc(90svh - 72px); }
+      .co-hero-copy { padding-block:55px; }
+      .co-hero h1 { font-size:clamp(46px,13vw,66px); }
+      .co-hero p { font-size:12px; }
+      .co-section-head { display:block; margin-bottom:32px; }
+      .co-section-intro { margin-top:20px; }
+      .co-category-card { height:340px; }
+      .co-process { grid-template-columns:1fr; }
+      .co-process article { min-height:0; padding:27px 10px; border-left:0; border-bottom:1px solid var(--co-line); }
+      .co-process article:last-child { border-bottom:0; }
+      .co-process h3 { margin:16px 0 8px; }
+      .co-fields { grid-template-columns:1fr; }
+      .co-field.full { grid-column:auto; }
+      .co-form-panel { padding:22px 17px; }
+      .co-form-actions { gap:10px; }
+      .co-btn { min-width:0; padding:13px 16px; }
+      .co-footer-inner { align-items:flex-start; flex-direction:column; }
+      .co-hero-index,.co-scroll { bottom:20px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="co-wrap">
+    <header class="co-header">
+      <a class="co-logo" href="./index.html" aria-label="MERGEN خانه">MERGEN<small>FURNITURE</small></a>
+      <nav class="co-nav" aria-label="منوی اصلی">
+        <a href="./index.html">خانه</a>
+        <a href="./collection.html">مجموعه محصولات</a>
+        <a href="#process">مراحل همکاری</a>
+        <a href="#faq">پرسش‌های متداول</a>
+      </nav>
+      <div class="co-actions">
+        <button class="co-icon" id="themeToggle" type="button" aria-label="تغییر تم" title="تغییر تم"><i class="fa-regular fa-sun"></i></button>
+        <a class="co-icon" href="./index.html" aria-label="بازگشت به خانه"><i class="fa-solid fa-arrow-left"></i></a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="co-hero">
+      <div class="co-wrap">
+        <div class="co-hero-copy">
+          <div class="co-kicker">MERGEN / BESPOKE DESIGN</div>
+          <h1>برای فضای تو،<br><em>یک امضای متفاوت.</em></h1>
+          <p>از اولین ایده تا آخرین جزئیات ساخت؛ محصولی را طراحی می‌کنیم که با فضا، سلیقه و شیوه زندگی تو هماهنگ باشد. نه یک انتخاب آماده، بلکه یک طراحی اختصاصی.</p>
+          <a class="co-hero-cta" href="#project-type"><span></span><span>شروع طراحی سفارش اختصاصی</span><i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+        <div class="co-scroll">SCROLL TO EXPLORE</div>
+        <div class="co-hero-index">01 — BESPOKE / 2026</div>
+      </div>
+    </section>
+
+    <section class="co-section co-category-section" id="project-type">
+      <div class="co-wrap">
+        <div class="co-section-head">
+          <div><div class="co-kicker">01 / DEFINE YOUR PROJECT</div><h2>از کجا شروع کنیم؟</h2></div>
+          <p class="co-section-intro">نوع پروژه‌ات را انتخاب کن. این فقط نقطه شروع گفت‌وگوست؛ جزئیات و ابعاد در مرحله بعد مشخص می‌شوند.</p>
+        </div>
+        <div class="swiper co-category-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <button class="co-category-card is-selected" type="button" data-project="مبلمان و نشیمن" aria-pressed="true">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="مبلمان و نشیمن" loading="lazy">
+                <span class="co-select-mark"><i class="fa-solid fa-check"></i></span>
+                <span class="co-card-content"><span class="co-card-number">01 / LIVING</span><h3>مبلمان و نشیمن</h3><p>مبل، صندلی و فضای پذیرایی</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="co-category-card" type="button" data-project="سرویس خواب" aria-pressed="false">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="سرویس خواب" loading="lazy">
+                <span class="co-select-mark"><i class="fa-solid fa-check"></i></span>
+                <span class="co-card-content"><span class="co-card-number">02 / BEDROOM</span><h3>سرویس خواب</h3><p>تخت، پاتختی و میز آرایش</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="co-category-card" type="button" data-project="کابینت و آشپزخانه" aria-pressed="false">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="کابینت و آشپزخانه" loading="lazy">
+                <span class="co-select-mark"><i class="fa-solid fa-check"></i></span>
+                <span class="co-card-content"><span class="co-card-number">03 / KITCHEN</span><h3>کابینت و آشپزخانه</h3><p>طراحی و اجرای فضای کاربردی</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="co-category-card" type="button" data-project="میز و کنسول" aria-pressed="false">
+                <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85" alt="میز و کنسول" loading="lazy">
+                <span class="co-select-mark"><i class="fa-solid fa-check"></i></span>
+                <span class="co-card-content"><span class="co-card-number">04 / OBJECTS</span><h3>میز و کنسول</h3><p>قطعات شاخص و کاربردی</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="co-category-card" type="button" data-project="دکوراسیون داخلی" aria-pressed="false">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="دکوراسیون داخلی" loading="lazy">
+                <span class="co-select-mark"><i class="fa-solid fa-check"></i></span>
+                <span class="co-card-content"><span class="co-card-number">05 / INTERIOR</span><h3>دکوراسیون داخلی</h3><p>طراحی هماهنگ برای کل فضا</p></span>
+              </button>
+            </div>
+          </div>
+          <div class="co-swiper-controls" style="margin-top:25px">
+            <button class="co-prev" type="button" aria-label="قبلی"><i class="fa-solid fa-arrow-left"></i></button>
+            <button class="co-next" type="button" aria-label="بعدی"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="co-section" id="process">
+      <div class="co-wrap">
+        <div class="co-section-head">
+          <div><div class="co-kicker">02 / THE PROCESS</div><h2>ایده، طراحی،<br>ساخت.</h2></div>
+          <p class="co-section-intro">فرآیند همکاری باید روشن و قابل پیگیری باشد. هر مرحله با هماهنگی تو جلو می‌رود و قبل از ورود به مرحله بعد، جزئیات بررسی می‌شوند.</p>
+        </div>
+        <div class="co-process">
+          <article><span class="num">01 — DISCOVER</span><h3>شناخت نیاز و فضا</h3><p>درباره کاربرد، ابعاد، محدودیت‌های فضا و تصویری که در ذهن داری گفت‌وگو می‌کنیم.</p></article>
+          <article><span class="num">02 — DESIGN</span><h3>طراحی و انتخاب متریال</h3><p>فرم، تناسبات، رنگ و متریال پیشنهادی بررسی می‌شوند تا مسیر ساخت شفاف باشد.</p></article>
+          <article><span class="num">03 — CRAFT</span><h3>ساخت و تحویل</h3><p>پس از تأیید نهایی جزئیات و برآورد، پروژه وارد مرحله ساخت و کنترل کیفیت می‌شود.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="co-section co-form-section" id="brief">
+      <div class="co-wrap co-form-layout">
+        <aside class="co-form-aside">
+          <div class="co-kicker">03 / YOUR BRIEF</div>
+          <h2>جزئیات ایده‌ات را با ما در میان بگذار.</h2>
+          <p>لازم نیست از همین ابتدا همه چیز دقیق و قطعی باشد. اطلاعات اولیه کمک می‌کند گفت‌وگو را از جای درست شروع کنیم.</p>
+          <div class="co-aside-note"><i class="fa-regular fa-lightbulb"></i><span>اگر عکس یا نمونه‌ای از چیزی که دوست داری داری، در مرحله دوم اضافه‌اش کن.</span></div>
+        </aside>
+
+        <div class="co-form-panel">
+          <div class="co-progress-top"><span id="stepLabel">مرحله ۱ از ۳</span><span id="stepPercent">۳۳٪</span></div>
+          <div class="co-progress-track"><div class="co-progress-bar" id="progressBar"></div></div>
+
+          <form id="customOrderForm" novalidate>
+            <section class="co-step active" data-step="1">
+              <h3>ماهیت پروژه</h3>
+              <p class="co-step-desc">ابتدا نوع پروژه و سبک مورد علاقه‌ات را مشخص کن.</p>
+              <div class="co-field full" style="margin-bottom:24px">
+                <label>نوع پروژه</label>
+                <div class="co-choice-row" id="projectChoices">
+                  <span class="co-choice"><input type="radio" name="project" id="p1" value="مبلمان و نشیمن" checked><label for="p1">مبلمان و نشیمن</label></span>
+                  <span class="co-choice"><input type="radio" name="project" id="p2" value="سرویس خواب"><label for="p2">سرویس خواب</label></span>
+                  <span class="co-choice"><input type="radio" name="project" id="p3" value="کابینت و آشپزخانه"><label for="p3">کابینت و آشپزخانه</label></span>
+                  <span class="co-choice"><input type="radio" name="project" id="p4" value="میز و کنسول"><label for="p4">میز و کنسول</label></span>
+                  <span class="co-choice"><input type="radio" name="project" id="p5" value="دکوراسیون داخلی"><label for="p5">دکوراسیون داخلی</label></span>
+                  <span class="co-choice"><input type="radio" name="project" id="p6" value="سایر"><label for="p6">سایر</label></span>
+                </div>
+              </div>
+              <div class="co-field full">
+                <label for="style">سبک مورد علاقه</label>
+                <select id="style" name="style">
+                  <option value="">هنوز مطمئن نیستم</option><option>مدرن و مینیمال</option><option>معاصر و لوکس</option><option>نئوکلاسیک</option><option>صنعتی</option><option>طراحی اختصاصی بدون سبک مشخص</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="co-step" data-step="2">
+              <h3>ابعاد و جزئیات</h3>
+              <p class="co-step-desc">هر مقدار اطلاعاتی که فعلاً در دسترس داری وارد کن؛ موارد نامشخص را خالی بگذار.</p>
+              <div class="co-fields">
+                <div class="co-field"><label for="dimensions">ابعاد تقریبی</label><input id="dimensions" name="dimensions" placeholder="مثلاً ۲۴۰ × ۱۸۰ سانتی‌متر"></div>
+                <div class="co-field"><label for="material">متریال یا رنگ مدنظر</label><input id="material" name="material" placeholder="مثلاً چوب گردو، سبز تیره..."></div>
+                <div class="co-field full">
+                  <label>سطح بودجه تقریبی</label>
+                  <div class="co-choice-row">
+                    <span class="co-choice"><input type="radio" name="budget" id="b1" value="اقتصادی"><label for="b1">اقتصادی</label></span>
+                    <span class="co-choice"><input type="radio" name="budget" id="b2" value="متوسط"><label for="b2">متوسط</label></span>
+                    <span class="co-choice"><input type="radio" name="budget" id="b3" value="ویژه"><label for="b3">ویژه</label></span>
+                    <span class="co-choice"><input type="radio" name="budget" id="b4" value="نیاز به مشاوره"><label for="b4">نیاز به مشاوره</label></span>
+                  </div>
+                </div>
+                <div class="co-field full"><label for="description">توضیحات تکمیلی</label><textarea id="description" name="description" placeholder="چه چیزی برایت مهم است؟ درباره فضا، کاربرد یا جزئیات ایده‌ات بنویس..."></textarea></div>
+                <div class="co-field full">
+                  <label>تصویر مرجع (اختیاری)</label>
+                  <label class="co-upload" for="referenceFile"><i class="fa-solid fa-paperclip"></i><span>برای انتخاب تصویر کلیک کن <small style="display:block;opacity:.65;margin-top:5px">JPG، PNG یا WEBP — حداکثر ۸ مگابایت</small></span><input type="file" id="referenceFile" name="referenceFile" accept="image/jpeg,image/png,image/webp"></label>
+                  <div class="co-file-name" id="fileName"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="co-step" data-step="3">
+              <h3>راه ارتباطی</h3>
+              <p class="co-step-desc">اطلاعات تماس را وارد کن تا برای بررسی اولیه پروژه امکان ارتباط وجود داشته باشد.</p>
+              <div class="co-fields">
+                <div class="co-field"><label for="fullName">نام و نام خانوادگی *</label><input id="fullName" name="fullName" autocomplete="name" placeholder="نام شما" required></div>
+                <div class="co-field"><label for="phone">شماره تماس *</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx" required></div>
+                <div class="co-field"><label for="city">شهر محل پروژه</label><input id="city" name="city" placeholder="مثلاً گنبد کاووس"></div>
+                <div class="co-field"><label for="contactTime">زمان مناسب تماس</label><select id="contactTime" name="contactTime"><option value="">فرقی ندارد</option><option>صبح</option><option>ظهر</option><option>عصر</option></select></div>
+                <div class="co-field full"><label for="email">ایمیل (اختیاری)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+              </div>
+            </section>
+
+            <div class="co-form-error" id="formError" role="alert"></div>
+            <div class="co-form-actions">
+              <button class="co-btn secondary" type="button" id="prevStep" disabled>مرحله قبل</button>
+              <button class="co-btn" type="button" id="nextStep">ادامه <i class="fa-solid fa-arrow-left" style="margin-right:10px"></i></button>
+              <button class="co-btn" type="submit" id="submitBrief" hidden>ثبت پیش‌نمایش درخواست <i class="fa-solid fa-check" style="margin-right:10px"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="co-section" id="faq">
+      <div class="co-wrap co-faq-grid">
+        <div><div class="co-kicker">04 / FAQ</div><h2>پیش از شروع،<br>بدانیم.</h2><p class="co-section-intro" style="margin-top:20px">چند پاسخ کوتاه برای پرسش‌هایی که معمولاً در شروع یک سفارش اختصاصی مطرح می‌شوند.</p></div>
+        <div class="co-faq-list">
+          <details><summary>آیا می‌توانم فقط یک ایده یا عکس اولیه ارائه کنم؟</summary><p>بله. برای شروع، یک توضیح کوتاه یا تصویر مرجع کافی است. جزئیات فنی در گفت‌وگوی بعدی روشن می‌شوند.</p></details>
+          <details><summary>هزینه طراحی و ساخت چگونه مشخص می‌شود؟</summary><p>هزینه به نوع پروژه، ابعاد، متریال، یراق‌آلات و پیچیدگی اجرا وابسته است. پس از بررسی نیازها می‌توان برآورد دقیق‌تری ارائه کرد.</p></details>
+          <details><summary>آیا امکان انتخاب رنگ و متریال وجود دارد؟</summary><p>بله. رنگ و متریال با توجه به طرح، کاربرد، بودجه و شرایط اجرا بررسی و نهایی می‌شوند.</p></details>
+          <details><summary>بعد از ارسال این فرم چه اتفاقی می‌افتد؟</summary><p>در نسخه فعلی این صفحه، فرم فقط برای نمایش و بررسی رابط کاربری است و اطلاعات را به جایی ارسال نمی‌کند. پس از اتصال به سامانه واقعی، روند پیگیری در همین بخش تعریف خواهد شد.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="co-footer">
+    <div class="co-wrap co-footer-inner"><a class="co-footer-logo" href="./index.html">MERGEN</a><span>طراحی برای زندگی متفاوت.</span><a href="./index.html">بازگشت به وب‌سایت <i class="fa-solid fa-arrow-left"></i></a></div>
+  </footer>
+  <div class="co-toast" id="toast" role="status">پیش‌نمایش درخواست آماده شد؛ در این نسخه اطلاعات ارسال نمی‌شود.</div>
+
+  <script src="./js/vendor/swiper-bundle.min.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('mergen-theme');
+      if (savedTheme === 'light') root.classList.remove('dark');
+      else root.classList.add('dark');
+
+      const themeButton = document.getElementById('themeToggle');
+      const paintThemeIcon = () => {
+        themeButton.innerHTML = root.classList.contains('dark')
+          ? '<i class="fa-regular fa-sun"></i>'
+          : '<i class="fa-regular fa-moon"></i>';
+      };
+      paintThemeIcon();
+      themeButton.addEventListener('click', () => {
+        root.classList.toggle('dark');
+        localStorage.setItem('mergen-theme', root.classList.contains('dark') ? 'dark' : 'light');
+        paintThemeIcon();
+      });
+
+      if (window.Swiper) {
+        new Swiper('.co-category-swiper', {
+          slidesPerView: 1.15, spaceBetween: 14, speed: 750,
+          navigation: { nextEl: '.co-next', prevEl: '.co-prev' },
+          breakpoints: { 600: { slidesPerView: 2, spaceBetween: 18 }, 900: { slidesPerView: 3, spaceBetween: 22 }, 1200: { slidesPerView: 3.25, spaceBetween: 24 } }
+        });
+      }
+
+      const projectRadios = [...document.querySelectorAll('input[name="project"]')];
+      document.querySelectorAll('[data-project]').forEach(card => {
+        card.addEventListener('click', () => {
+          const value = card.dataset.project;
+          const radio = projectRadios.find(item => item.value === value);
+          if (radio) radio.checked = true;
+          document.querySelectorAll('.co-category-card').forEach(item => {
+            const active = item === card;
+            item.classList.toggle('is-selected', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+      projectRadios.forEach(radio => radio.addEventListener('change', () => {
+        document.querySelectorAll('.co-category-card').forEach(card => {
+          const active = card.dataset.project === radio.value;
+          card.classList.toggle('is-selected', active);
+          card.setAttribute('aria-pressed', String(active));
+        });
+      }));
+
+      let currentStep = 1;
+      const steps = [...document.querySelectorAll('.co-step')];
+      const progress = document.getElementById('progressBar');
+      const prev = document.getElementById('prevStep');
+      const next = document.getElementById('nextStep');
+      const submit = document.getElementById('submitBrief');
+      const error = document.getElementById('formError');
+      const form = document.getElementById('customOrderForm');
+      const renderStep = () => {
+        steps.forEach(step => step.classList.toggle('active', Number(step.dataset.step) === currentStep));
+        progress.style.width = `${currentStep / 3 * 100}%`;
+        document.getElementById('stepLabel').textContent = `مرحله ${currentStep} از ۳`;
+        document.getElementById('stepPercent').textContent = `${Math.round(currentStep / 3 * 100)}٪`;
+        prev.disabled = currentStep === 1;
+        next.hidden = currentStep === 3;
+        submit.hidden = currentStep !== 3;
+        error.textContent = '';
+      };
+      next.addEventListener('click', () => {
+        if (currentStep < 3) { currentStep++; renderStep(); }
+      });
+      prev.addEventListener('click', () => {
+        if (currentStep > 1) { currentStep--; renderStep(); }
+      });
+      const fileInput = document.getElementById('referenceFile');
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+        if (!file) { document.getElementById('fileName').textContent = ''; return; }
+        if (file.size > 8 * 1024 * 1024) {
+          fileInput.value = '';
+          document.getElementById('fileName').textContent = '';
+          error.textContent = 'حجم فایل نباید بیشتر از ۸ مگابایت باشد.';
+          return;
+        }
+        document.getElementById('fileName').textContent = file.name;
+        error.textContent = '';
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        if (!name || !phone) {
+          error.textContent = 'لطفاً نام و شماره تماس را وارد کن.';
+          return;
+        }
+        if (!/^[0-9۰-۹+\-\s()]{8,20}$/.test(phone)) {
+          error.textContent = 'شماره تماس واردشده معتبر به نظر نمی‌رسد.';
+          return;
+        }
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 4200);
+        form.reset();
+        currentStep = 1;
+        renderStep();
+        document.getElementById('fileName').textContent = '';
+      });
+      renderStep();
+    })();
+  </script>
+</body>
+</html>
