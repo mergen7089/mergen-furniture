@@ -28,6 +28,7 @@ jobs:
         run: npm install
 
       - name: ثبت lockfile همگام‌شده
+        if: github.event_name == 'push'
         run: |
           if ! git diff --quiet -- package-lock.json; then
             git config user.name "github-actions[bot]"
