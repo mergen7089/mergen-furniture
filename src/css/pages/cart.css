@@ -1,0 +1,13 @@
+/* ==========================================================================
+   PAGE · CART  —  فایل: cart.html
+   فقط قوانین پیچیده (پس‌زمینه‌ی متحرک، ring کادرها) اینجاست؛ بقیه‌ی استایل با Tailwind در HTML است
+   ========================================================================== */
+/* ---- پس‌زمینه‌ی جدید (شفق متحرک + شبکه‌ی معماری) ---- */
+[data-page="cart"] main > .pointer-events-none.absolute.inset-0 > * { display: none; }
+[data-page="cart"] main > .pointer-events-none.absolute.inset-0::before { content: ''; position: absolute; inset: -20%; background: radial-gradient(40% 35% at 18% 22%, rgba(121,214,170,.30), transparent 70%), radial-gradient(38% 34% at 82% 30%, rgba(255,106,77,.18), transparent 70%), radial-gradient(45% 40% at 55% 85%, rgba(28,75,61,.22), transparent 72%); filter: blur(30px); animation: cart-aurora 18s ease-in-out infinite alternate; }
+[data-page="cart"] main > .pointer-events-none.absolute.inset-0::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(23,37,31,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(23,37,31,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 75%); }
+html.dark[data-page="cart"] main > .pointer-events-none.absolute.inset-0::after { background-image: linear-gradient(rgba(121,214,170,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(121,214,170,.07) 1px, transparent 1px); }
+@keyframes cart-aurora { to { transform: translate3d(4%, 3%, 0) rotate(6deg) scale(1.08); } }
+/* ---- کادرها: نور متحرک + نوار سبز چرخان + سایه (قوانین مشترک در PART 1 → mg-ring) ---- */
+[data-page="cart"] main :is([class*="rounded-[26px]"], [class*="rounded-[28px]"], [class*="rounded-[30px]"]):not(#checkoutPanel) { position: relative; box-shadow: 0 28px 80px rgba(23,37,31,.16), 0 0 46px rgba(121,214,170,.14); }
+html.dark[data-page="cart"] main :is([class*="rounded-[26px]"], [class*="rounded-[28px]"], [class*="rounded-[30px]"]):not(#checkoutPanel) { box-shadow: 0 28px 80px rgba(0,0,0,.45), 0 0 46px rgba(121,214,170,.12); }

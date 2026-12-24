@@ -1,0 +1,28 @@
+/* ==========================================================================
+   PAGE · LOGIN  —  فایل: login.html
+   بیشتر استایل صفحه با کلاس‌های Tailwind داخل HTML است. این‌جا فقط چیزهایی مانده که با
+   utility نمی‌شود: keyframes، پس‌زمینه‌ی متحرک صحنه (::before/::after) و حلقه‌ی چرخان دور کارت.
+   ========================================================================== */
+@keyframes login-orbit { to { transform: rotate(360deg) } }
+@keyframes login-cardIn { from { opacity: 0; transform: translateY(70px) scale(.94); filter: blur(12px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes login-copyIn { from { opacity: 0; transform: translateX(-35px); filter: blur(8px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes login-breath { to { transform: scale(1.08) translate(1%, -1%) } }
+@keyframes login-float { 50% { transform: translateY(-4px) } }
+
+/* ---- صحنه: پس‌زمینه‌ی تیره‌ی شبکه‌دار + نور متحرک ---- */
+[data-page="login"] .scene { min-height: 100svh; position: relative; isolation: isolate; overflow: hidden; background: #07100c; }
+[data-page="login"] .scene:before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(900px 520px at 78% 16%, rgba(121,214,170,.13), transparent 60%), radial-gradient(700px 520px at 10% 90%, rgba(35,83,62,.30), transparent 62%), linear-gradient(rgba(130,160,145,.05) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(130,160,145,.05) 1px, transparent 1px) 0 0 / 64px 64px, #07100c; }
+[data-page="login"] .scene:after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 38%, rgba(121,214,170,.07) 50%, transparent 62%); animation: mg-sweep 9s ease-in-out infinite; }
+[data-page="login"] .grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
+
+/* ---- کارت: حلقه‌ی نورانی چرخان دور کارت ---- */
+[data-page="login"] .card { width: min(460px, 100%); position: relative; padding: 2px; border-radius: 30px; overflow: hidden; box-shadow: 0 35px 100px rgba(0,0,0,.52), 0 0 70px rgba(35,83,62,.12); animation: login-cardIn 1.1s cubic-bezier(.16,1,.3,1) both; }
+[data-page="login"] .card::before { content: ""; position: absolute; width: 170%; height: 170%; left: -35%; top: -35%; background: conic-gradient(from 0deg, transparent 0 72%, #294b3c 77%, #b8e4c9 79%, #294b3c 81%, transparent 86%); animation: login-orbit 5.5s linear infinite; }
+[data-page="login"] .card::after { content: ""; position: absolute; inset: 2px; border-radius: 28px; background: rgba(9,15,12,.95); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+
+/* ---- تم روشن ---- */
+html:not(.dark)[data-page="login"] .scene:before { background: linear-gradient(90deg, rgba(242,239,231,.78), rgba(242,239,231,.28) 45%, rgba(242,239,231,.68)); }
+html:not(.dark)[data-page="login"] .scene:after { background: radial-gradient(circle at 73% 45%, rgba(41,75,60,.13), transparent 28%), radial-gradient(circle at 25% 70%, rgba(255,255,255,.3), transparent 20%); }
+html:not(.dark)[data-page="login"] .scene { background-color: #f3f0e8; }
+html:not(.dark)[data-page="login"] .card::after { background: rgba(250,249,245,.78); }
+html:not(.dark)[data-page="login"] .card { box-shadow: 0 35px 100px rgba(25,35,28,.18), 0 0 70px rgba(35,83,62,.10); }

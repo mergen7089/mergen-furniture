@@ -12,7 +12,32 @@
     <link href="./css/vendor/owlcarousel/owl.carousel.min.css" rel="stylesheet">
     <script src="./js/vendor/jquery.min.js"></script>
     <script src="./js/vendor/owl.carousel.min.js"></script>
-    <script src="./js/main.js"></script>
+    <script src="./js/core/boot.js"></script>
+    <script src="./js/shared/header.js"></script>
+    <script src="./js/shared/header-search.js"></script>
+    <script src="./js/shared/footer-rooms.js"></script>
+    <script src="./js/shared/footer-map.js"></script>
+    <script src="./js/home/00-home.js"></script>
+            <script src="./js/home/02-hero.js"></script>
+    <script src="./js/home/03-philosophy.js"></script>
+    <script src="./js/home/04-layered-scroll.js"></script>
+    <script src="./js/home/05-slider-01.js"></script>
+    <script src="./js/home/06-horizontal-layered.js"></script>
+    <script src="./js/home/07-slider-02-interior.js"></script>
+    <script src="./js/home/08-sofaspace.js"></script>
+    <script src="./js/home/09-orbit-slider.js"></script>
+    <script src="./js/home/11-collection-showcase.js"></script>
+    <script src="./js/home/12-signature-v3.js"></script>
+    <script src="./js/home/13-shopping-guide.js"></script>
+    <script src="./js/home/14-mergen-experience.js"></script>
+    <script src="./js/home/15-slider-03-custom.js"></script>
+    <script src="./js/home/16-material-library.js"></script>
+    <script src="./js/home/17-growing-room.js"></script>
+    <script src="./js/home/18-about-brand-story.js"></script>
+    <script src="./js/home/19-console-slider.js"></script>
+    <script src="./js/home/20-faq.js"></script>
+            <script src="./js/core/start.js"></script>
+<script src="./js/core/theme-init.js"></script>
 </head>
 
 <body>
@@ -37,14 +62,14 @@
                     <button class="mega-nav c-mega-nav" data-mega="products">سرویس ناهارخوری</button>
                     <button class="mega-nav c-mega-nav" data-mega="tables">انواع میز</button>
                     <button class="mega-nav c-mega-nav" data-mega="interior">کنسول و استند</button>
-                    <a href="#collection" class="c-a">محصولات سفارشی</a>
+                    <a href="#collection" class="c-mega-nav">محصولات سفارشی</a>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr] mx900:hidden">
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>
                     <button class="lang-toggle c-lang" aria-label="Language" title="English">
                         <i class="fa-solid fa-globe"></i><span class="lang-label">EN</span>
                     </button>
-                    <button id="themeToggle" class="c-button"><i class="fa-regular fa-moon"></i></button>
+                    <div class="theme-seg" role="group" aria-label="تم سایت"><button type="button" data-theme-set="dark" aria-label="تم تاریک"><i class="fa-regular fa-moon"></i></button><button type="button" data-theme-set="light" aria-label="تم روشن"><i class="fa-solid fa-sun"></i></button></div>
                     <button data-href="wishlist.html" class="c-button hdr-opt"><i class="fa-regular fa-heart"></i></button>
                     <button data-href="login.html" class="c-button hdr-opt"><i class="fa-regular fa-user"></i></button>
                     <button data-href="https://www.google.com/maps/search/?api=1&amp;query=Gonbad%20Kavus" data-blank class="c-button hdr-opt"><i class="fa-solid fa-location-dot"></i></button>
@@ -67,10 +92,9 @@
         <aside id="sideMenu" aria-hidden="true" aria-label="منوی اصلی"
             class="fixed top-0 right-0 z-[5000] h-full w-[min(410px,88vw)] flex flex-col overflow-y-auto bg-(color:--surface) text-(color:--ink) border-l border-(color:--line) shadow-[-30px_0_80px_rgba(0,0,0,.35)] translate-x-full invisible [transition:translate_.55s_cubic-bezier(.2,.8,.2,1),visibility_0s_linear_.55s] [&.open]:translate-x-0 [&.open]:visible [&.open]:[transition:translate_.55s_cubic-bezier(.2,.8,.2,1),visibility_0s]">
             <div class="flex items-center justify-between h-[94px] shrink-0 px-[28px] border-b border-(color:--line)">
-                <a href="#top" class="[direction:ltr] text-center leading-[.9]"><b
+                <div class="flex items-center gap-[12px]"><a href="#top" class="[direction:ltr] text-center leading-[.9]"><b
                         class="block text-[26px] font-bold tracking-[-1.5px] font-[family-name:Arial]">MERGEN</b><small
-                        class="block mt-[4px] text-[12px] tracking-[2px] font-[family-name:Arial]">Furniture</small></a>
-                <button id="sideClose" aria-label="بستن منو" class="c-side-close"><i class="fa-solid fa-xmark"></i></button>
+                        class="block mt-[4px] text-[12px] tracking-[2px] font-[family-name:Arial]">Furniture</small></a><img src="./img/logo.jpg" alt="MERGEN" class="h-[44px] w-[44px] rounded-full object-cover"></div><button id="sideClose" aria-label="بستن منو" class="c-side-close"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <nav class="flex flex-col flex-1 px-[28px] py-[10px]">
                 <a href="#top" class="c-side-link"><span class="c-side-num">01</span><span>خانه</span></a>
@@ -92,8 +116,7 @@
                     <div class="flex items-center gap-[10px] [direction:ltr]">
                         <button class="lang-toggle c-lang" aria-label="Language" title="English"><i
                                 class="fa-solid fa-globe"></i><span class="lang-label">EN</span></button>
-                        <button id="themeToggleSide" class="c-button" aria-label="Theme"><i
-                                class="fa-regular fa-moon"></i></button>
+                        <div class="theme-seg" role="group" aria-label="تم سایت"><button type="button" data-theme-set="dark" aria-label="تم تاریک"><i class="fa-regular fa-moon"></i></button><button type="button" data-theme-set="light" aria-label="تم روشن"><i class="fa-solid fa-sun"></i></button></div>
                     </div>
                 </div>
             </div>
@@ -151,7 +174,7 @@
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>
                     <button class="lang-toggle c-lang" aria-label="Language" title="English"><i
                             class="fa-solid fa-globe"></i><span class="lang-label">EN</span></button>
-                    <button id="themeToggleSticky" class="c-button"><i class="fa-regular fa-moon"></i></button>
+                    <div class="theme-seg" role="group" aria-label="تم سایت"><button type="button" data-theme-set="dark" aria-label="تم تاریک"><i class="fa-regular fa-moon"></i></button><button type="button" data-theme-set="light" aria-label="تم روشن"><i class="fa-solid fa-sun"></i></button></div>
                     <button data-href="login.html" class="c-button"><i class="fa-regular fa-user"></i></button>
                     <button data-href="cart.html" class="c-button"><i class="fa-solid fa-bag-shopping"></i></button>
                 </div>
@@ -164,7 +187,7 @@
                 <article class="mergen-slide c-mergen-slide"
                     data-desc="مشاهده فرم، متریال و عملکرد را در یک تجربه واحد."
                     data-kicker="پروژه مسکونی" data-title="فضا برای زندگی کردن">
-                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero1.png')"></div>
+                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero1.webp')"></div>
                     <div class="c-div">
                         <div class="hero-kicker c-hero-kicker">پروژه مسکونی</div>
                         <h1 class="hero-title c-hero-title">فضاهایی برای<br><span class="text-[#55d59f]">زندگی کردن.</span></h1>
@@ -176,7 +199,7 @@
                 <article class="mergen-slide c-mergen-slide"
                     data-desc="ترکیب چوب، نور و خطوط ساده برای ساخت فضایی گرم " data-kicker="طراحی داخلی"
                     data-title="فضا برای آسایش روان">
-                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero2.png')"></div>
+                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero2.webp')"></div>
                     <div class="c-div">
                         <div class="hero-kicker c-hero-kicker">طراحی داخلی</div>
                         <h1 class="hero-title c-hero-title">سادگی،<br><span class="text-[#55d59f]">با جزئیات.</span></h1>
@@ -187,7 +210,7 @@
                 </article>
                 <article class="mergen-slide c-mergen-slide" data-desc="طراحی و اجرای یکپارچه برای ایجاد هویت بصری متمایز."
                     data-kicker="پروژه مسکونی" data-title="فضا برای باهم بودن">
-                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero3.png')"></div>
+                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero3.webp')"></div>
                     <div class="c-div">
                         <div class="hero-kicker c-hero-kicker">پروژه تجاری</div>
                         <h1 class="hero-title c-hero-title">هویت،<br><span class="text-[#55d59f]">در فضا.</span></h1>
@@ -198,7 +221,7 @@
                 </article>
                 <article class="mergen-slide c-mergen-slide" data-desc="جزئیات دقیق، نورپردازی هدفمند و اجرای سفارشی."
                     data-kicker="پروژه تجاری" data-title="فضا برای تصمیم گیری">
-                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero4.png')"></div>
+                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero4.webp')"></div>
                     <div class="c-div">
                         <div class="hero-kicker c-hero-kicker">مبلمان سفارشی</div>
                         <h1 class="hero-title c-hero-title">یک اتاق،<br><span class="text-[#55d59f]">یک شخصیت.</span></h1>
@@ -208,7 +231,7 @@
                 </article>
                 <article class="mergen-slide c-mergen-slide" data-desc="رعابت اصول فضاسازی در طراحی استفاده از ترکیب رنگ"
                     data-kicker="سرویس سفارشی" data-title="فضا برای ساخت آینده">
-                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero5.png')"></div>
+                    <div class="slide-bg c-slide-bg" style="background-image:url('./img/hero5.webp')"></div>
                     <div class="c-div">
                         <div class="hero-kicker c-hero-kicker">مبلمان سفارشی</div>
                         <h1 class="hero-title c-hero-title">یک اتاق،<br><span class="text-[#55d59f]">یک شخصیت.</span></h1>
@@ -240,24 +263,24 @@
             </div>
         </section>
         <!-- 02 MERGEN PHILOSOPHY -->
-        <section class="mg-philosophy group/philosophy overflow-hidden relative min-h-[50vh] h-[50vh] bg-[#07100d] text-[#f5f3ee] mx700:min-h-[480px] mx700:h-[60vh]"
+        <section class="mg-philosophy group/philosophy overflow-hidden relative min-h-[50vh] h-[50vh] bg-[#07100d] text-[#f5f3ee] light:bg-[#f6f1e8] light:text-[#17251F] mx700:min-h-[480px] mx700:h-[60vh]"
             id="philosophy">
             <div class="inset-0 absolute bg-cover bg-center [transform:translate3d(12%,0,0)_scale(1.04)] opacity-0 [transition:opacity_.9s_ease,transform_1.1s_cubic-bezier(.2,.8,.2,1)] [clip-path:inset(0)] group-[.is-active]/philosophy:opacity-100 group-[.is-active]/philosophy:[animation:mgPhilA_6.8s_cubic-bezier(.2,.75,.2,1)_both]"
                 style="background-image:url('./img/phylsophy1.jpg')"></div>
             <div class="inset-0 absolute bg-cover bg-center [transform:translate3d(-12%,0,0)_scale(1.04)] opacity-0 [transition:opacity_.9s_ease,transform_1.1s_cubic-bezier(.2,.8,.2,1)] [clip-path:inset(0)] group-[.is-active]/philosophy:opacity-100 group-[.is-active]/philosophy:[animation:mgPhilB_6.8s_cubic-bezier(.2,.75,.2,1)_3.4s_both]"
                 style="background-image:url('./img/phylsophy2.jpg')"></div>
-            <div class="inset-0 absolute bg-[image:linear-gradient(90deg,rgba(5,12,9,.94)_0%,rgba(5,12,9,.72)_42%,rgba(5,12,9,.18)_100%)] mx700:bg-[image:linear-gradient(90deg,rgba(5,12,9,.88),rgba(5,12,9,.35))]">
+            <div class="inset-0 absolute bg-[image:linear-gradient(90deg,rgba(5,12,9,.94)_0%,rgba(5,12,9,.72)_42%,rgba(5,12,9,.18)_100%)] mx700:bg-[image:linear-gradient(90deg,rgba(5,12,9,.88),rgba(5,12,9,.35))] light:bg-[image:linear-gradient(90deg,rgba(246,241,232,.96)_0%,rgba(246,241,232,.8)_42%,rgba(246,241,232,.2)_100%)]">
             </div>
             <div class="m-auto py-[clamp(40px,6vw,90px)] px-[5vw] relative z-[2] h-full max-w-[1400px] flex flex-col justify-center mg-phil-copy">
                 <span
-                    class="mg-kicker block text-[10px] tracking-[.32em] text-[#79d6aa] font-semibold light:text-[#5a3b24]! light:before:bg-[#5a3b24]! before:content-none">MERGEN
+                    class="mg-kicker block text-[10px] tracking-[.32em] text-(color:--accent) font-semibold light:text-[#5a3b24]! light:before:bg-[#5a3b24]! before:content-none">MERGEN
                     / PHILOSOPHY</span>
                 <h2 class="my-[16px] mx-0 text-[length:clamp(42px,6vw,86px)] leading-[1.02] font-light">فرم، عملکرد و<br><em
-                        class="not-italic text-[#79d6aa]">احساس.</em></h2>
-                <p class="max-w-[520px] text-[rgba(245,243,238,.62)] leading-[2] text-[14px]">ما فقط محصول نمی‌سازیم؛ جزئیات را
+                        class="not-italic text-(color:--accent)">احساس.</em></h2>
+                <p class="max-w-[520px] text-[rgba(245,243,238,.62)] light:text-[rgba(23,37,31,.72)] leading-[2] text-[14px]">ما فقط محصول نمی‌سازیم؛ جزئیات را
                     طوری کنار هم قرار می‌دهیم که یک فضای واقعی و ماندگار شکل بگیرد.</p>
                 <div
-                    class="gap-[28px] flex mt-[28px] text-[10px] tracking-[.3em] text-[rgba(245,243,238,.48)] mx700:gap-[14px] mx700:flex-wrap">
+                    class="gap-[28px] flex mt-[28px] text-[10px] tracking-[.3em] text-[rgba(245,243,238,.48)] light:text-[rgba(23,37,31,.6)] mx700:gap-[14px] mx700:flex-wrap">
                     <span>FORM</span><span class="c-span">FUNCTION</span><span class="c-span">EMOTION</span>
                 </div>
             </div>
@@ -287,7 +310,7 @@
                 </div>
             </div>
             <div class="layer-section" data-layer="">
-                <div class="layer-bg" style="background-image:url('./img/bedroom.png')"></div>
+                <div class="layer-bg" style="background-image:url('./img/bedroom.webp')"></div>
                 <div class="layer-content">
                     <div class="layer-inner">
                         <div class="layer-no">03 / BEDROOM</div>
@@ -298,7 +321,7 @@
                 </div>
             </div>
             <div class="layer-section" data-layer="">
-                <div class="layer-bg" style="background-image:url('./img/babyroom.png')"></div>
+                <div class="layer-bg" style="background-image:url('./img/babyroom.webp')"></div>
                 <div class="layer-content">
                     <div class="layer-inner">
                         <div class="layer-no">04 / BABYROOM</div>
@@ -309,7 +332,7 @@
                 </div>
             </div>
             <div class="layer-section" data-layer="">
-                <div class="layer-bg" style="background-image:url('./img/meetingroom.png')"></div>
+                <div class="layer-bg" style="background-image:url('./img/meetingroom.webp')"></div>
                 <div class="layer-content">
                     <div class="layer-inner">
                         <div class="layer-no">05 / MEETING</div>
@@ -320,7 +343,7 @@
                 </div>
             </div>
             <div class="layer-section" data-layer="">
-                <div class="layer-bg" style="background-image:url('./img/interior.png')"></div>
+                <div class="layer-bg" style="background-image:url('./img/interior.webp')"></div>
                 <div class="layer-content">
                     <div class="layer-inner">
                         <div class="layer-no">06 / INTERIOR</div>
@@ -470,7 +493,7 @@
                     <p>با اسکرول، جدیدترین مدل های مبلمان را مشاهده کنید.</p>
                 </div>
                 <div class="mg-ms-visual">
-                    <div class="mg-ms-image" style="background-image:url('./img/workshop.jpg')"></div>
+                    <div class="mg-ms-image" style="background-image:url('./img/workshop.webp')"></div>
                     <div class="mg-ms-stage">
                         <small>01 / MATERIAL</small><strong>انتخاب متریال</strong><span>شروع با انتخاب دقیق متریال و رنگ.</span>
                     </div>
@@ -562,7 +585,7 @@
                     <div>
                         <div class="eyebrow c-eyebrow">MERGEN / CONTACT</div>
                         <h2 class="section-title c-section-title">راه‌های <span
-                                class="text-[#10b981] light:text-(color:--brown-deep)!">ارتباط</span> با مرگن.</h2>
+                                class="text-(color:--emerald) light:text-(color:--brown-deep)!">ارتباط</span> با مرگن.</h2>
                     </div>
                     <p
                         class="m-0 max-w-[430px] text-[rgba(255,255,255,.42)] text-[13px] leading-[2.2] light:text-(color:--ink-soft)">
@@ -610,7 +633,7 @@
                     <div
                         class="p-[22px] border border-[rgba(255,255,255,.07)] border-solid rounded-[22px] bg-[image:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))] [backdrop-filter:blur(15px)] mx600:p-[15px] light:border-(color:--line) light:bg-[image:linear-gradient(145deg,#fff,var(--surface-2))]">
                         <div
-                            class="px-[4px] flex justify-between items-center pt-0 pb-[16px] border-b-[1px] [border-bottom-style:solid] border-b-[rgba(255,255,255,.07)] text-[#10b981] text-[9px] tracking-[.2em] light:border-(color:--line) light:text-(color:--brown-deep)!">
+                            class="px-[4px] flex justify-between items-center pt-0 pb-[16px] border-b-[1px] [border-bottom-style:solid] border-b-[rgba(255,255,255,.07)] text-(color:--emerald) text-[9px] tracking-[.2em] light:border-(color:--line) light:text-(color:--brown-deep)!">
                             <span>CONNECT / 10</span>
                             <small
                                 class="text-[rgba(255,255,255,.3)] text-[9px] tracking-[0] light:text-(color:--ink-soft)">شبکه‌های
@@ -665,11 +688,11 @@
                             <a class="group/mc-social-line c-a-5" href="#"><i class="fa-brands fa-tumblr c-fa-brands"></i><span
                                     class="text-[11px]">Tumbler</span><small class="c-small-2">ارتباط مستقیم</small><b
                                     class="c-b-2">↗</b></a>
-                            <a class="group/mc-social-line gap-[10px] grid grid-cols-[32px_1fr_auto_18px] items-center min-h-[62px] border-b-[0] [border-bottom-style:none] border-b-current text-[#fff] no-underline [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),padding_.55s_cubic-bezier(.2,.8,.2,1),color_.4s_ease,border-color_.4s_ease] will-change-[transform] mx600:grid-cols-[32px_1fr_auto_16px] mx600:border-b-[1px] mx600:[border-bottom-style:solid] mx600:border-b-[rgba(255,255,255,.055)] hover:border-[rgba(16,185,129,.18)] hover:text-[#fff] hover:[transform:translateX(-5px)] hover:pr-[5px] light:border-(color:--line) light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.32)] light:hover:text-(color:--ink) hover:mx600:border-b-[rgba(255,255,255,.055)] hover:light:border-(color:--line) hover:light:text-(color:--ink) light:mx600:border-b-(color:--line) hover:light:mx600:border-b-[rgba(255,106,77,.32)]"
+                            <a class="group/mc-social-line gap-[10px] grid grid-cols-[32px_1fr_auto_18px] items-center min-h-[62px] border-b-[0] [border-bottom-style:none] border-b-current text-[#fff] no-underline [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),padding_.55s_cubic-bezier(.2,.8,.2,1),color_.4s_ease,border-color_.4s_ease] will-change-[transform] mx600:grid-cols-[32px_1fr_auto_16px] mx600:border-b-[1px] mx600:[border-bottom-style:solid] mx600:border-b-[rgba(255,255,255,.055)] hover:border-[color-mix(in_srgb,var(--accent)_18%,transparent)] hover:text-[#fff] hover:[transform:translateX(-5px)] hover:pr-[5px] light:border-(color:--line) light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.32)] light:hover:text-(color:--ink) hover:mx600:border-b-[rgba(255,255,255,.055)] hover:light:border-(color:--line) hover:light:text-(color:--ink) light:mx600:border-b-(color:--line) hover:light:mx600:border-b-[rgba(255,106,77,.32)]"
                                 href="#"><i class="fa-brands fa-vimeo-v c-fa-brands"></i><span
                                     class="text-[11px]">Vimeo</span><small class="c-small-2">ارتباط مستقیم</small><b
                                     class="c-b-2">↗</b></a>
-                            <a class="group/mc-social-line gap-[10px] grid grid-cols-[32px_1fr_auto_18px] items-center min-h-[62px] border-b-[0] [border-bottom-style:none] border-b-current text-[#fff] no-underline [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),padding_.55s_cubic-bezier(.2,.8,.2,1),color_.4s_ease,border-color_.4s_ease] will-change-[transform] mx600:grid-cols-[32px_1fr_auto_16px] mx600:border-b-[0] mx600:[border-bottom-style:none] mx600:border-b-current hover:border-[rgba(16,185,129,.18)] hover:text-[#fff] hover:[transform:translateX(-5px)] hover:pr-[5px] light:border-(color:--line) light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.32)] light:hover:text-(color:--ink) hover:mx600:border-b-current hover:light:border-(color:--line) hover:light:text-(color:--ink) light:mx600:border-b-(color:--line) hover:light:mx600:border-b-[rgba(255,106,77,.32)]"
+                            <a class="group/mc-social-line gap-[10px] grid grid-cols-[32px_1fr_auto_18px] items-center min-h-[62px] border-b-[0] [border-bottom-style:none] border-b-current text-[#fff] no-underline [transition:transform_.55s_cubic-bezier(.2,.8,.2,1),padding_.55s_cubic-bezier(.2,.8,.2,1),color_.4s_ease,border-color_.4s_ease] will-change-[transform] mx600:grid-cols-[32px_1fr_auto_16px] mx600:border-b-[0] mx600:[border-bottom-style:none] mx600:border-b-current hover:border-[color-mix(in_srgb,var(--accent)_18%,transparent)] hover:text-[#fff] hover:[transform:translateX(-5px)] hover:pr-[5px] light:border-(color:--line) light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.32)] light:hover:text-(color:--ink) hover:mx600:border-b-current hover:light:border-(color:--line) hover:light:text-(color:--ink) light:mx600:border-b-(color:--line) hover:light:mx600:border-b-[rgba(255,106,77,.32)]"
                                 href="#"><i class="fa-brands fa-threads c-fa-brands"></i><span
                                     class="text-[11px]">Threads</span><small class="c-small-2">ارتباط مستقیم</small><b
                                     class="c-b-2">↗</b></a>
@@ -791,11 +814,11 @@
                     <span>INTERIOR DESIGN &amp; FURNITURE</span>
                 </div>
                 <nav>
-                    <a>خانه</a>
-                    <a class="active">محصولات</a>
-                    <a>پروژه‌ها</a>
-                    <a>درباره ما</a>
-                    <a>تماس با ما</a>
+                    <a href="index.html">خانه</a>
+                    <a class="active" href="collection.html">محصولات</a>
+                    <a href="custom-order.html">پروژه‌ها</a>
+                    <a href="#about">درباره ما</a>
+                    <a href="#contact">تماس با ما</a>
                 </nav>
                 <button aria-label="menu" class="menu">☰</button>
             </header>
@@ -857,7 +880,7 @@
                         <div class="eyebrow c-eyebrow">MERGEN / GUIDE</div>
                         <h3 class="text-3xl font-serif mt-3">راهنمای سفارش</h3>
                     </div>
-                    <button id="guideClose">×</button>
+                    <button aria-label="بستن" id="guideClose" class="border border-solid border-[rgba(23,37,31,.14)] w-[42px] h-[42px] rounded-[50%] bg-[#fff] text-[#17251F] text-[25px] cursor-pointer [transition:transform_.45s_ease,background_.45s_ease,border-color_.45s_ease] will-change-[transform] hover:border-[rgba(255,106,77,.35)] hover:bg-[rgba(255,106,77,.12)] hover:[transform:rotate(90deg)]">×</button>
                 </div>
                 <div class="space-y-7">
                     <div
@@ -924,8 +947,8 @@
             <div class="m-auto py-0 px-[40px] relative max-w-[1400px] mx600:py-0 mx600:px-[20px]">
                 <div class="gap-[60px] flex justify-between [align-items:end] mb-[55px] mx1000:gap-[20px] mx1000:items-start mx1000:flex-col mx600:mb-[35px]">
                     <div>
-                        <div class="gap-[12px] flex items-center mb-[20px] text-[#10b981] text-[10px] tracking-[.38em] light:text-[#5a3b24]!">
-                            <span class="w-[40px] h-[1px] bg-[#10b981] light:bg-(color:--accent2)"></span> MERGEN EXPERIENCE
+                        <div class="gap-[12px] flex items-center mb-[20px] text-(color:--emerald) text-[10px] tracking-[.38em] light:text-[#5a3b24]!">
+                            <span class="w-[40px] h-[1px] bg-(color:--emerald) light:bg-(color:--accent2)"></span> MERGEN EXPERIENCE
                         </div>
                         <h2 class="m-0 text-[length:clamp(40px,5vw,72px)] font-light leading-[1.05] tracking-[-.035em] mx600:text-[42px] light:text-(color:--ink)">
                             تجربه‌ای فراتر از <strong class="font-semibold">محصول</strong></h2>
@@ -981,20 +1004,20 @@
                         <div
                             class="inset-x-[32px] absolute top-[30px] flex justify-between [direction:ltr] text-[#ffffff60] text-[9px] tracking-[.25em]">
                             <span id="meVisualIndex">01 / 04</span>
-                            <span id="meVisualLabel" class="text-[#10b981] light:text-[#FFD98A]">EXHIBITION</span>
+                            <span id="meVisualLabel" class="text-(color:--emerald) light:text-[#FFD98A]">EXHIBITION</span>
                         </div>
                         <div
                             class="inset-x-[42px] absolute bottom-[40px] max-w-[560px] mx600:inset-x-[25px] mx600:bottom-[27px]">
-                            <span class="text-[#10b981] text-[9px] tracking-[.25em]">MERGEN / EXPERIENCE</span>
+                            <span class="text-(color:--emerald) text-[9px] tracking-[.25em]">MERGEN / EXPERIENCE</span>
                             <h3 id="meVisualTitle"
                                 class="mx-0 mt-[12px] mb-[10px] not-italic font-normal text-[length:clamp(30px,3.5vw,52px)] leading-[1.1] font-[family-name:Georgia,serif] mx600:text-[30px]">
                                 فضا را قبل از انتخاب لمس کن.</h3>
                             <p id="meVisualDesc" class="m-0 max-w-[480px] text-[#ffffff75] text-[12px] leading-[2]">نمونه‌کارها،
                                 متریال و جزئیات را در فضایی واقعی ببینید و انتخاب دقیق‌تری داشته باشید.</p>
                             <a href="#collection"
-                                class="group/a gap-[12px] will-change-[transform] inline-flex mt-[22px] text-[#fff] text-[11px] no-underline [transition:.3s] hover:text-[#10b981]">شروع
+                                class="group/a gap-[12px] will-change-[transform] inline-flex mt-[22px] text-[#fff] text-[11px] no-underline [transition:.3s] hover:text-(color:--emerald)">شروع
                                 یک پروژه <b
-                                    class="text-[#10b981] [transition:.3s] group-hover/a:[transform:translateX(-5px)]">←</b></a>
+                                    class="text-(color:--emerald) [transition:.3s] group-hover/a:[transform:translateX(-5px)]">←</b></a>
                         </div>
                     </div>
                 </div>
@@ -1113,17 +1136,17 @@
                 <div class="max-w-[650px]">
                     <div class="eyebrow c-eyebrow">MERGEN / MATERIAL LIBRARY</div>
                     <h2 class="section-title c-section-title">متریال را <span
-                            class="text-[#10b981] light:text-(color:--brown-deep)!">لمس کن.</span></h2>
+                            class="text-(color:--emerald) light:text-(color:--brown-deep)!">لمس کن.</span></h2>
                     <p
                         class="mx-0 max-w-[600px] text-[rgba(255,255,255,.42)] text-[13px] leading-[2.2] mt-[20px] mb-0 light:text-(color:--ink-soft)">
                         انواع چوب، سمپل رنگ، روکش وکیوم و کالیته پارچه را یکجا ببینید و برای انتخاب متریال پروژه آماده شوید.</p>
                 </div>
                 <button
-                    class="group/mm-open py-[20px] px-[24px] border border-[rgba(16,185,129,.28)] border-solid gap-[25px] inline-flex items-center [flex:0_0_auto] rounded-[16px] bg-[rgba(16,185,129,.055)] text-[#fff] font-[family-name:inherit] cursor-pointer [transition:transform_.6s_cubic-bezier(.2,.8,.2,1),background_.5s_ease,border-color_.5s_ease,box-shadow_.6s_ease] will-change-[transform] hover:border-[rgba(16,185,129,.48)] hover:bg-[rgba(16,185,129,.1)] hover:[transform:translateY(-4px)] hover:shadow-[0_18px_45px_rgba(0,0,0,.2)] light:border-[rgba(255,106,77,.35)] light:bg-[rgba(255,106,77,.09)] light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.55)] light:hover:bg-[rgba(255,106,77,.16)] hover:light:border-[rgba(255,106,77,.35)] hover:light:bg-[rgba(255,106,77,.09)] mx600:w-full mx600:justify-between"
+                    class="group/mm-open py-[20px] px-[24px] border border-[color-mix(in_srgb,var(--accent)_28%,transparent)] border-solid gap-[25px] inline-flex items-center [flex:0_0_auto] rounded-[16px] bg-[color-mix(in_srgb,var(--accent)_6%,transparent)] text-[#fff] font-[family-name:inherit] cursor-pointer [transition:transform_.6s_cubic-bezier(.2,.8,.2,1),background_.5s_ease,border-color_.5s_ease,box-shadow_.6s_ease] will-change-[transform] hover:border-[color-mix(in_srgb,var(--accent)_48%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] hover:[transform:translateY(-4px)] hover:shadow-[0_18px_45px_rgba(0,0,0,.2)] light:border-[rgba(255,106,77,.35)] light:bg-[rgba(255,106,77,.09)] light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.55)] light:hover:bg-[rgba(255,106,77,.16)] hover:light:border-[rgba(255,106,77,.35)] hover:light:bg-[rgba(255,106,77,.09)] mx600:w-full mx600:justify-between"
                     id="materialsOpen">
                     <span>مشاهده متریال و کالیته</span>
                     <i
-                        class="fa-solid fa-arrow-left text-[#10b981]! [transition:transform_.5s_cubic-bezier(.2,.8,.2,1)]! light:text-(color:--brown-deep)! group-hover/mm-open:[transform:translateX(-6px)]!"></i>
+                        class="fa-solid fa-arrow-left text-(color:--emerald)! [transition:transform_.5s_cubic-bezier(.2,.8,.2,1)]! light:text-(color:--brown-deep)! group-hover/mm-open:[transform:translateX(-6px)]!"></i>
                 </button>
             </div>
         </section>
@@ -1131,14 +1154,14 @@
             class="group/materials-canvas [&.open]:visible [&.open]:opacity-100 [&.open]:pointer-events-auto [&.open]:bg-[rgba(0,0,0,.58)] [&.open]:[backdrop-filter:blur(7px)] [&.open]:[transition-delay:0s] inset-0 invisible opacity-0 pointer-events-none bg-[rgba(0,0,0,.0)] fixed z-[10000] [transition:opacity_.5s_ease,background_.5s_ease,visibility_0s_linear_.5s]"
             id="materialsCanvas">
             <aside
-                class="p-[34px] inset-y-0 overflow-auto absolute right-0 w-[min(620px,92vw)] bg-[image:linear-gradient(160deg,#0b1511,#050907)] border-l-[1px] [border-left-style:solid] border-l-[rgba(16,185,129,.16)] shadow-[-30px_0_100px_rgba(0,0,0,.45)] [transform:translateX(105%)] [transition:transform_.8s_cubic-bezier(.16,1,.3,1)] mx600:py-[24px] mx600:px-[18px] mx600:w-full light:bg-[image:linear-gradient(160deg,#fff,var(--surface-2))] light:border-l-(color:--line) light:text-(color:--ink) group-[.open]/materials-canvas:[transform:translateX(0)]">
+                class="p-[34px] inset-y-0 overflow-auto absolute right-0 w-[min(620px,92vw)] bg-[image:linear-gradient(160deg,#0b1511,#050907)] border-l-[1px] [border-left-style:solid] border-l-[color-mix(in_srgb,var(--accent)_16%,transparent)] shadow-[-30px_0_100px_rgba(0,0,0,.45)] [transform:translateX(105%)] [transition:transform_.8s_cubic-bezier(.16,1,.3,1)] mx600:py-[24px] mx600:px-[18px] mx600:w-full light:bg-[image:linear-gradient(160deg,#fff,var(--surface-2))] light:border-l-(color:--line) light:text-(color:--ink) group-[.open]/materials-canvas:[transform:translateX(0)]">
                 <div class="flex justify-between items-start mb-[30px]">
                     <div>
                         <div class="eyebrow c-eyebrow">MERGEN / MATERIALS</div>
                         <h3 class="text-[30px] font-light mt-[8px]">کتابخانه متریال</h3>
                     </div>
                     <button aria-label="بستن"
-                        class="border border-[rgba(255,255,255,.1)] border-solid w-[42px] h-[42px] rounded-[50%] bg-[rgba(255,255,255,.025)] text-[#fff] text-[25px] cursor-pointer [transition:transform_.45s_ease,background_.45s_ease,border-color_.45s_ease] will-change-[transform] hover:border-[rgba(16,185,129,.3)] hover:bg-[rgba(16,185,129,.1)] hover:[transform:rotate(90deg)] light:border-(color:--line) light:bg-[#fff] light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.35)] light:hover:bg-[rgba(255,106,77,.12)] hover:light:border-(color:--line) hover:light:bg-[#fff]"
+                        class="border border-[rgba(255,255,255,.1)] border-solid w-[42px] h-[42px] rounded-[50%] bg-[rgba(255,255,255,.025)] text-[#fff] text-[25px] cursor-pointer [transition:transform_.45s_ease,background_.45s_ease,border-color_.45s_ease] will-change-[transform] hover:border-[color-mix(in_srgb,var(--accent)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] hover:[transform:rotate(90deg)] light:border-(color:--line) light:bg-[#fff] light:text-(color:--ink) light:hover:border-[rgba(255,106,77,.35)] light:hover:bg-[rgba(255,106,77,.12)] hover:light:border-(color:--line) hover:light:bg-[#fff]"
                         id="materialsClose">×</button>
                 </div>
                 <div class="overflow-auto gap-[7px] flex pb-[8px] mb-[24px]">
@@ -1194,7 +1217,7 @@
                             </div>
                             <!-- 01 -->
                             <button type="button" data-grow-index="0" class="mg-grow-stage group relative z-10 text-right">
-                                <span class="mg-grow-dot mb-5 block h-[10px] w-[10px] rounded-full border border-emerald-400 bg-emerald-400 shadow-[0_0_0_7px_rgba(16,185,129,0.08)] transition duration-500 group-hover:scale-125"></span>
+                                <span class="mg-grow-dot mb-5 block h-[10px] w-[10px] rounded-full border border-emerald-400 bg-emerald-400 shadow-[0_0_0_7px_color-mix(in_srgb,var(--accent)_8%,transparent)] transition duration-500 group-hover:scale-125"></span>
                                 <span class="block text-[9px] text-white/40"> ۰ — ۲ </span>
                                 <strong class="mt-1 block whitespace-nowrap text-[12px] font-normal text-white">
                                     اولین پناه
@@ -1339,7 +1362,7 @@
                         <div class="eyebrow c-eyebrow">MERGEN / 11 — BRAND STORY</div>
                         <h2
                             class="text-[length:clamp(50px,8vw,110px)] not-italic font-normal leading-[.95] font-[family-name:Georgia,serif] mt-[22px]">
-                            ما فضا را<br><em class="text-[#79d6aa] not-italic light:text-(color:--accent)">از نو تعریف
+                            ما فضا را<br><em class="text-(color:--accent) not-italic light:text-(color:--accent)">از نو تعریف
                                 می‌کنیم.</em></h2>
                     </div>
                     <p class="max-w-[470px] text-[#ffffff80] leading-[2.2] text-[15px] light:text-(color:--ink-soft)">مرگن جایی
@@ -1353,12 +1376,12 @@
                         <img alt="Mergen Interior" class="1 / 1; inset-0 w-full h-full absolute object-cover"
                             src="img/brandstory.jpg">
                         <div
-                            class="border border-[#79d6aa88] border-solid absolute z-[2] right-[28px] bottom-[28px] w-[120px] h-[120px] rounded-[50%] grid place-items-center text-center text-[12px] tracking-[.15em] bg-[#07100dcc] light:border-[rgba(14,168,147,.55)] light:bg-[rgba(255,255,255,.9)] light:text-(color:--ink)">
+                            class="border border-[color-mix(in_srgb,var(--accent)_53%,transparent)] border-solid absolute z-[2] right-[28px] bottom-[28px] w-[120px] h-[120px] rounded-[50%] grid place-items-center text-center text-[12px] tracking-[.15em] bg-[#07100dcc] light:border-[rgba(14,168,147,.55)] light:bg-[rgba(255,255,255,.9)] light:text-(color:--ink)">
                             <img src="img/logo.jpg" alt="MERGEN" class="h-full w-full rounded-full object-cover p-[10px]"></div>
                     </div>
                     <div
                         class="p-[70px] flex flex-col justify-center bg-[#0d1a15] mx900:py-[40px] mx900:px-[25px] light:bg-(color:--surface-2)">
-                        <span class="text-[10px] tracking-[.2em] text-[#79d6aa] light:text-[#5a3b24]!">01 — FROM IDEA TO
+                        <span class="text-[10px] tracking-[.2em] text-(color:--accent) light:text-[#5a3b24]!">01 — FROM IDEA TO
                             REALITY</span>
                         <h3
                             class="my-[24px] mx-0 not-italic font-normal text-[length:clamp(35px,4vw,58px)] leading-[1.05] font-[family-name:Georgia,serif] light:text-(color:--ink)">
@@ -1392,7 +1415,6 @@
             </div>
             <div class="mgc-stage" id="mgcStage">
                 <div class="mgc-spot"></div>
-                <b class="mgc-bignum" id="mgcBig">01</b>
                 <div class="mgc-ring" id="mgcRing"></div>
                 <div class="mgc-floor"></div>
             </div>
@@ -1409,15 +1431,15 @@
         </section>
         <!-- 18 FAQ -->
         <section
-            class="section-wrap py-[clamp(90px,9vw,150px)] px-[max(5vw,25px)] overflow-hidden relative bg-[image:radial-gradient(circle_at_8%_20%,rgba(121,214,170,.09),transparent_28%),radial-gradient(circle_at_92%_80%,rgba(28,75,61,.13),transparent_30%),none] mx700:py-[80px] mx600:px-[20px] bg-[#06100c]! light:bg-(color:--bg)! dark:[--faq-bg:#09110e] before:content-['FAQ_/_10'] before:absolute before:top-[48px] before:right-[clamp(20px,5vw,90px)] before:text-[10px] before:tracking-[.28em] before:font-bold before:text-(color:--brand-green) before:opacity-[.55] dark:before:text-[#79d6aa] light:before:text-(color:--accent2) light:before:opacity-[.7]"
+            class="section-wrap py-[clamp(90px,9vw,150px)] px-[max(5vw,25px)] overflow-hidden relative bg-[image:radial-gradient(circle_at_8%_20%,color-mix(in_srgb,var(--accent)_9%,transparent),transparent_28%),radial-gradient(circle_at_92%_80%,rgba(28,75,61,.13),transparent_30%),none] mx700:py-[80px] mx600:px-[20px] bg-[#06100c]! light:bg-(color:--bg)! dark:[--faq-bg:#09110e] before:content-['FAQ_/_10'] before:absolute before:top-[48px] before:right-[clamp(20px,5vw,90px)] before:text-[10px] before:tracking-[.28em] before:font-bold before:text-(color:--brand-green) before:opacity-[.55] dark:before:text-(color:--accent) light:before:text-(color:--accent2) light:before:opacity-[.7]"
             id="faq">
             <div class="max-w-1000 mx-auto relative z-[2] max-w-[1050px]">
                 <div class="text-center text-right! mb-[42px]! mx700:mb-[28px]! pr-[clamp(4px,2vw,24px)]">
                     <div
-                        class="eyebrow gap-[14px] text-[10px] tracking-[.22em] text-(color:--brand-green) flex items-center font-extrabold dark:text-[#79d6aa] light:text-[#5a3b24]! before:content-[''] before:w-[42px] before:h-[1px] before:bg-(color:--brand-green) before:opacity-[.55] dark:before:bg-[#79d6aa] light:before:bg-(color:--accent2)">
+                        class="eyebrow gap-[14px] text-[10px] tracking-[.22em] text-(color:--brand-green) flex items-center font-extrabold dark:text-(color:--accent) light:text-[#5a3b24]! before:content-[''] before:w-[42px] before:h-[1px] before:bg-(color:--brand-green) before:opacity-[.55] dark:before:bg-(color:--accent) light:before:bg-(color:--accent2)">
                         MERGEN / FAQ</div>
                     <h2
-                        class="section-title text-[#10241d] not-italic font-[family-name:Georgia,serif] relative tracking-[-.045em] dark:text-[#f1f5f2] light:text-(color:--brown-deep)! font-medium! text-[length:clamp(34px,5vw,68px)]! leading-[1.05]! mt-[12px]! mx700:text-[36px]! light:[text-shadow:0_1px_0_rgba(255,255,255,.5)]">
+                        class="section-title text-[#FF6A4D] not-italic font-[family-name:Georgia,serif] relative tracking-[-.045em] dark:text-[#FF6A4D] light:text-(color:--accent-deep)! font-medium! text-[length:clamp(34px,5vw,68px)]! leading-[1.05]! mt-[12px]! mx700:text-[36px]! light:[text-shadow:0_1px_0_rgba(255,255,255,.5)]">
                         سؤالات متداول</h2>
                 </div>
                 <div id="faqList" class="gap-[12px] [counter-reset:mergen-faq] flex flex-col">
@@ -1681,8 +1703,8 @@
             </div>
         </footer>
     </main>
-<button aria-label="بازگشت به بالا" id="backTop" class="border border-[#79d6aa55] border-solid fixed bottom-[22px] left-[22px] w-[48px] h-[48px] rounded-[50%] bg-[#0a1713e8] text-[#79d6aa] z-[1700] opacity-0 pointer-events-none [transition:.3s] light:border-[rgba(255,106,77,.35)] light:bg-[#fff] light:text-(color:--accent) light:shadow-[0_12px_32px_rgba(36,28,21,.14)] [&.show]:opacity-100 [&.show]:pointer-events-auto">↑</button>
-<button aria-label="پیام به پشتیبان" class="py-0 px-[18px] border border-[rgba(16,185,129,.38)] border-solid gap-[9px] will-change-[transform] right-[24px] bottom-[24px] min-w-[58px] h-[58px] fixed z-[9990] flex items-center justify-center rounded-[999px] bg-[image:linear-gradient(145deg,var(--brand-green),#0a1712)] text-[#fff] shadow-[0_14px_40px_rgba(0,0,0,.35),0_0_25px_rgba(16,185,129,.08)] font-[family-name:inherit] cursor-pointer [transition:transform_.65s_cubic-bezier(.2,.8,.2,1),box-shadow_.6s_ease,border-color_.5s_ease,background_.5s_ease] hover:border-[rgba(16,185,129,.65)] hover:shadow-[0_22px_55px_rgba(0,0,0,.42),0_0_35px_rgba(16,185,129,.14)] hover:[transform:translateY(-5px)_scale(1.02)] light:border-(color:--btn-red)! light:bg-(color:--btn-red)! light:bg-none! light:text-[#fff]! light:shadow-[0_10px_30px_rgba(255,138,120,.3)]! light:hover:border-(color:--btn-red-hover)! light:hover:bg-(color:--btn-red-hover)! light:hover:bg-none! hover:light:border-(color:--btn-red)! hover:light:shadow-[0_10px_30px_rgba(255,138,120,.3)]!" id="supportButton"><span class="inset-[-4px] border border-[rgba(16,185,129,.18)] border-solid absolute rounded-[inherit] [animation:supportPulse_2.8s_ease-out_infinite] pointer-events-none"></span><i class="fa-solid fa-headset text-[#8ee8c8]! text-[19px]! relative! z-[2]! light:text-[#fff]!"></i><b class="mx600:hidden text-[10px] font-normal relative z-[2] light:text-[#fff]"></b></button><div aria-hidden="true" class="[&.open]:opacity-100 [&.open]:visible [&.open]:[transform:translateY(0)_scale(1)] [&.open]:[transition-delay:0s] p-[22px] border border-[rgba(16,185,129,.18)] border-solid opacity-0 invisible [transform:translateY(18px)_scale(.97)] right-[24px] bottom-[94px] fixed z-[9989] w-[min(360px,calc(100vw_-_32px))] rounded-[22px] bg-[image:linear-gradient(160deg,#0b1511,#050907)] shadow-[0_25px_80px_rgba(0,0,0,.48)] origin-[bottom_right] [transition:opacity_.45s_ease,transform_.65s_cubic-bezier(.16,1,.3,1),visibility_0s_linear_.65s] light:border-(color:--line) light:bg-[image:linear-gradient(160deg,#fff,var(--surface-2))] light:shadow-[0_22px_60px_rgba(36,28,21,.16)]" id="supportPanel"><div class="gap-[15px] flex justify-between items-start mb-[18px]"><div><small class="text-[8px] tracking-[.2em] text-[#10b981] light:text-(color:--accent2)">MERGEN / SUPPORT</small><h3 class="text-[17px] font-normal mt-[7px] light:text-(color:--ink)">چطور می‌توانیم کمک کنیم؟</h3></div><button id="supportClose" class="border-0 border-none bg-transparent text-[#aaa] text-[24px] cursor-pointer [transition:transform_.4s_ease,color_.4s_ease] light:border-(color:--btn-red)! light:bg-(color:--btn-red)! light:text-[#fff]! hover:text-[#fff] hover:[transform:rotate(90deg)]">×</button></div><div class="gap-[8px] grid"><a class="group/support-option c-a-7" href="#"><i class="fa-brands fa-whatsapp c-fa-brands-2"></i><span class="c-span-11"><b class="text-[11px] font-medium">واتساپ</b><small class="c-small-4">پیام سریع به پشتیبان</small></span><em class="c-em">←</em></a><a class="group/support-option c-a-7" href="#"><i class="fa-brands fa-telegram c-fa-brands-2"></i><span class="c-span-11"><b class="text-[11px] font-medium">تلگرام</b><small class="c-small-4">گفت‌وگوی مستقیم</small></span><em class="c-em">←</em></a><a class="group/support-option c-a-7" href="#"><i class="fa-solid fa-phone c-fa-brands-2"></i><span class="c-span-11"><b class="text-[11px] font-medium">تماس با ما</b><small class="c-small-4">پاسخ‌گویی در ساعات کاری</small></span><em class="c-em">←</em></a></div></div>
+<button aria-label="بازگشت به بالا" id="backTop" class="border-2 border-[color-mix(in_srgb,var(--accent)_33%,transparent)] border-solid fixed bottom-[22px] left-[22px] w-[48px] h-[48px] rounded-[50%] bg-[#0a1713e8] text-(color:--accent) z-[1700] opacity-0 pointer-events-none [transition:.3s] light:border-[rgba(255,106,77,.35)] light:bg-[#fff] light:text-(color:--accent) light:shadow-[0_12px_32px_rgba(36,28,21,.14)] [&.show]:opacity-100 [&.show]:pointer-events-auto"><i class="fa-solid fa-arrow-up text-[18px]"></i></button>
+<button aria-label="پیام به پشتیبان" class="py-0 px-[18px] border border-[color-mix(in_srgb,var(--accent)_38%,transparent)] border-solid gap-[9px] will-change-[transform] right-[24px] bottom-[24px] min-w-[58px] h-[58px] fixed z-[9990] flex items-center justify-center rounded-[999px] bg-[image:linear-gradient(145deg,var(--brand-green),#0a1712)] text-[#fff] shadow-[0_14px_40px_rgba(0,0,0,.35),0_0_25px_color-mix(in_srgb,var(--accent)_8%,transparent)] font-[family-name:inherit] cursor-pointer [transition:transform_.65s_cubic-bezier(.2,.8,.2,1),box-shadow_.6s_ease,border-color_.5s_ease,background_.5s_ease] hover:border-[color-mix(in_srgb,var(--accent)_65%,transparent)] hover:shadow-[0_22px_55px_rgba(0,0,0,.42),0_0_35px_color-mix(in_srgb,var(--accent)_14%,transparent)] hover:[transform:translateY(-5px)_scale(1.02)] light:border-(color:--btn-red)! light:bg-(color:--btn-red)! light:bg-none! light:text-[#fff]! light:shadow-[0_10px_30px_rgba(255,138,120,.3)]! light:hover:border-(color:--btn-red-hover)! light:hover:bg-(color:--btn-red-hover)! light:hover:bg-none! hover:light:border-(color:--btn-red)! hover:light:shadow-[0_10px_30px_rgba(255,138,120,.3)]!" id="supportButton"><span class="inset-[-4px] border border-[color-mix(in_srgb,var(--accent)_18%,transparent)] border-solid absolute rounded-[inherit] [animation:supportPulse_2.8s_ease-out_infinite] pointer-events-none"></span><i class="fa-solid fa-headset text-(color:--mint2)! text-[19px]! relative! z-[2]! light:text-[#fff]!"></i><b class="mx600:hidden text-[10px] font-normal relative z-[2] light:text-[#fff]">تماس با ما</b></button><div aria-hidden="true" class="[&.open]:opacity-100 [&.open]:visible [&.open]:[transform:translateY(0)_scale(1)] [&.open]:[transition-delay:0s] p-[22px] border border-[color-mix(in_srgb,var(--accent)_18%,transparent)] border-solid opacity-0 invisible [transform:translateY(18px)_scale(.97)] right-[24px] bottom-[94px] fixed z-[9989] w-[min(360px,calc(100vw_-_32px))] rounded-[22px] bg-[image:linear-gradient(160deg,#0b1511,#050907)] shadow-[0_25px_80px_rgba(0,0,0,.48)] origin-[bottom_right] [transition:opacity_.45s_ease,transform_.65s_cubic-bezier(.16,1,.3,1),visibility_0s_linear_.65s] light:border-(color:--line) light:bg-[image:linear-gradient(160deg,#fff,var(--surface-2))] light:shadow-[0_22px_60px_rgba(36,28,21,.16)]" id="supportPanel"><div class="gap-[15px] flex justify-between items-start mb-[18px]"><div><small class="text-[8px] tracking-[.2em] text-(color:--emerald) light:text-(color:--accent2)">MERGEN / SUPPORT</small><h3 class="text-[17px] font-normal mt-[7px] light:text-(color:--ink)">چطور می‌توانیم کمک کنیم؟</h3></div><button id="supportClose" class="border-0 border-none bg-transparent text-[#aaa] text-[24px] cursor-pointer [transition:transform_.4s_ease,color_.4s_ease] light:border-(color:--btn-red)! light:bg-(color:--btn-red)! light:text-[#fff]! hover:text-[#fff] hover:[transform:rotate(90deg)]">×</button></div><div class="gap-[8px] grid"><a class="group/support-option c-a-7" href="#"><i class="fa-brands fa-whatsapp c-fa-brands-2"></i><span class="c-span-11"><b class="text-[11px] font-medium">واتساپ</b><small class="c-small-4">پیام سریع به پشتیبان</small></span><em class="c-em">←</em></a><a class="group/support-option c-a-7" href="#"><i class="fa-brands fa-telegram c-fa-brands-2"></i><span class="c-span-11"><b class="text-[11px] font-medium">تلگرام</b><small class="c-small-4">گفت‌وگوی مستقیم</small></span><em class="c-em">←</em></a><a class="group/support-option c-a-7" href="#"><i class="fa-solid fa-phone c-fa-brands-2"></i><span class="c-span-11"><b class="text-[11px] font-medium">تماس با ما</b><small class="c-small-4">پاسخ‌گویی در ساعات کاری</small></span><em class="c-em">←</em></a></div></div>
 
 
 </body></html>

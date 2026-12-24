@@ -1,0 +1,5 @@
+/* ==========================================================================
+   PAGE · CUSTOM-ORDER — فایل: custom-order.html
+   استایل صفحه با Tailwind داخل HTML است؛ فقط keyframes این‌جا می‌ماند.
+   ========================================================================== */
+@keyframes co-fade { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }

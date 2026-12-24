@@ -1,0 +1,119 @@
+/* ==========================================================================
+   PAGE · PASSWORD RECOVERY (preview)  —  فایل: preview.html
+   همه‌ی قوانین این صفحه با [data-page="preview"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند
+   ========================================================================== */
+[data-page="preview"] {
+  --mg: #79D6AA;
+  --ink: #07100D;
+  --pg-font-sans: Vazirmatn, sans-serif;
+}
+@keyframes preview-beamTop {0%{left:-45%;opacity:0}12%{opacity:1}55%{left:105%;opacity:1}72%{opacity:0}100%{left:105%;opacity:0}}
+@keyframes preview-beamRight {0%{top:-42%;opacity:0}12%{opacity:1}55%{top:105%;opacity:1}72%{opacity:0}100%{top:105%;opacity:0}}
+@keyframes preview-beamBottom {0%{right:-32%;opacity:0}18%{opacity:1}55%{right:104%;opacity:1}75%{opacity:0}100%{right:104%;opacity:0}}
+@keyframes preview-enter {from{opacity:0;transform:translateY(45px) scale(.96);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes preview-beamX {0%{left:-25%;opacity:0}12%{opacity:1}50%{left:83%;opacity:1}72%{opacity:.15}100%{left:110%;opacity:0}}
+@keyframes preview-beamY {0%{top:-25%;opacity:0}12%{opacity:1}50%{top:83%;opacity:1}72%{opacity:.15}100%{top:110%;opacity:0}}
+@keyframes preview-ken {to{transform:scale(1.1)}}
+@keyframes preview-orb {to{transform:translate(-45px,35px) scale(1.15)}}
+[data-page="preview"] * {
+  box-sizing:border-box;
+}
+[data-page="preview"] .scene {
+  overflow-x:clip; /* خط نورانی .beam3 از لبه‌ی صفحه بیرون می‌زد و اسکرول افقی می‌ساخت */
+  min-height:100vh;
+  position:relative;
+  isolation:isolate;
+  background:#07100d;
+}
+[data-page="preview"] .scene:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(90deg,rgba(7,16,13,.86) 0%,rgba(7,16,13,.55) 48%,rgba(7,16,13,.22) 100%),url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2200&q=88');
+  background-size:cover;
+  background-position:center;
+  filter:saturate(.8) brightness(.85);
+  z-index:-3;
+  transform:scale(1.04);
+  animation:preview-ken 18s ease-in-out infinite alternate;
+}
+[data-page="preview"] .scene:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 75% 42%,rgba(121,214,170,.15),transparent 28%),linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28));
+  z-index:-2;
+}
+[data-page="preview"] .card {
+  position:relative;
+  background:rgba(5,15,11,.985);
+  border:1px solid rgba(121,214,170,.28);
+  box-shadow:0 40px 120px rgba(0,0,0,.88),inset 0 1px rgba(255,255,255,.12),0 0 0 1px rgba(0,0,0,.38),0 0 80px rgba(121,214,170,.06);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  overflow:hidden;
+}
+[data-page="preview"] .card:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  border:1px solid rgba(255,255,255,.06);
+  pointer-events:none;
+}
+[data-page="preview"] .send {
+  position:relative;
+  overflow:hidden;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(121,214,170,.48);
+  transition:.45s;
+}
+[data-page="preview"] .send:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#79D6AA;
+  transform:translateX(102%);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+[data-page="preview"] .send:hover:before {
+  transform:translateX(0);
+}
+[data-page="preview"] .send:hover {
+  box-shadow:0 0 35px rgba(121,214,170,.2);
+}
+[data-page="preview"] .send span {
+  position:relative;
+  z-index:1;
+  transition:.45s;
+}
+[data-page="preview"] .send:hover span {
+  color:#07100D;
+}
+@media(max-width:700px) {
+  [data-page="preview"] .scene:before {
+    background-position:65% center;
+  }
+  [data-page="preview"] .card {
+    background:rgba(7,16,13,.78);
+  }
+}
+html:not(.dark)[data-page="preview"] .scene {
+  background:#f4f2ed;
+}
+html:not(.dark)[data-page="preview"] .scene:before {
+  background-image:linear-gradient(90deg,rgba(244,242,237,.88),rgba(244,242,237,.6) 55%,rgba(244,242,237,.25)),url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2200&q=88');
+  filter:saturate(.7) brightness(.95);
+}
+html:not(.dark)[data-page="preview"] .scene:after {
+  background:radial-gradient(circle at 75% 42%,rgba(61,146,118,.14),transparent 28%);
+}
+html:not(.dark)[data-page="preview"] .card {
+  background:rgba(250,249,246,.995);
+  border-color:rgba(23,37,31,.22);
+  box-shadow:0 35px 100px rgba(23,37,31,.28),inset 0 1px rgba(255,255,255,.98),0 0 0 1px rgba(23,37,31,.05);
+}
+html:not(.dark)[data-page="preview"] .send {
+  background:rgba(23,37,31,.035);
+  color:#17251F;
+}

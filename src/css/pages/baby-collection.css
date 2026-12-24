@@ -1,0 +1,29 @@
+/* ==========================================================================
+   PAGE · BABY COLLECTION  —  فایل: baby-collection.html
+   بیشتر استایل صفحه با کلاس‌های Tailwind داخل HTML است. این‌جا فقط keyframes،
+   ::before پس‌زمینه (mask) و المان‌هایی که ۲۰ بار تکرار می‌شوند (reveal، piece-card) مانده‌اند.
+   ========================================================================== */
+@keyframes baby-collection-stageProgress {from{width:0}to{width:100%}}
+
+/* شبکه‌ی ظریف ثابت پشت محتوا */
+[data-page="baby-collection"] body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(130,160,145,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(130,160,145,.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 80%); }
+
+/* ورود نرم بخش‌ها هنگام اسکرول (کلاس show را جاوااسکریپت اضافه می‌کند) */
+[data-page="baby-collection"] .reveal {
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+}
+[data-page="baby-collection"] .reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+/* کارت قطعه: بالا آمدن + روشن‌شدن هنگام هاور */
+[data-page="baby-collection"] .piece-card {
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s ease,background .35s ease;
+}
+[data-page="baby-collection"] .piece-card:hover {
+  transform:translateY(-7px);
+  border-color:rgba(111,165,140,.35);
+  background:rgba(18,38,29,.72);
+}

@@ -1,0 +1,381 @@
+/* ==========================================================================
+   PAGE · PRODUCT — صفحه‌ی ساده‌ی محصول  —  فایل: product.html
+   همه‌ی قوانین این صفحه با [data-page="product"] اسکوپ شده‌اند تا روی صفحه‌های دیگر اثر نگذارند.
+   (نسخه‌ی اولیه از CSS درون‌خطی همان صفحه منتقل شد؛ فارسی‌سازی و RTL مرحله‌ی بعد است.)
+   ========================================================================== */
+
+/* ---- متغیرها و ریست پایه ---- */
+[data-page="product"] {
+  --prd-bg: #070d0a;
+  --prd-panel: #0d1712;
+  --prd-ink: #f2efe7;
+  --prd-muted: #9ba59e;
+  --prd-line: rgba(255,255,255,.12);
+  --prd-accent: #c8a76b;
+}
+[data-page="product"] {
+  line-height: normal;
+}
+[data-page="product"] * {
+  box-sizing: border-box;
+}
+[data-page="product"] {
+  scroll-behavior: smooth;
+}
+[data-page="product"] body {
+  margin: 0;
+  background: var(--prd-bg);
+  color: var(--prd-ink);
+  font-family: Arial,Helvetica,sans-serif;
+}
+[data-page="product"] a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- نوار بالای صفحه ---- */
+[data-page="product"] .prd-nav {
+  height: 82px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--prd-line);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(7,13,10,.78);
+  backdrop-filter: blur(14px);
+  z-index: 20;
+}
+[data-page="product"] .prd-logo {
+  font-size: 22px;
+  letter-spacing: .28em;
+  font-weight: 700;
+}
+[data-page="product"] .prd-nav a {
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #aeb5b0;
+}
+
+/* ---- بخش اصلی محصول: عکس + اطلاعات ---- */
+[data-page="product"] .prd-productHero {
+  min-height: 100svh;
+  padding: 120px 5vw 70px;
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(360px,.55fr);
+  gap: 5vw;
+  align-items: center;
+}
+[data-page="product"] .prd-visual {
+  height: 78vh;
+  min-height: 620px;
+  position: relative;
+  background: #eef0eb;
+  overflow: hidden;
+}
+[data-page="product"] .prd-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform .8s;
+}
+[data-page="product"] .prd-visual:hover img {
+  transform: scale(1.035);
+}
+[data-page="product"] .prd-index {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #59635d;
+}
+[data-page="product"] .prd-view {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  border: 1px solid rgba(0,0,0,.18);
+  background: rgba(255,255,255,.75);
+  padding: 10px 13px;
+  color: #1b231f;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+[data-page="product"] .prd-info {
+  position: relative;
+}
+[data-page="product"] .prd-eyebrow {
+  font-size: 10px;
+  color: var(--prd-accent);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+[data-page="product"] .prd-info h1 {
+  font-size: clamp(60px,8vw,120px);
+  font-weight: 400;
+  line-height: .83;
+  letter-spacing: -.07em;
+  margin: 18px 0 28px;
+}
+[data-page="product"] .prd-desc {
+  color: var(--prd-muted);
+  line-height: 1.8;
+  max-width: 420px;
+  font-size: 14px;
+}
+[data-page="product"] .prd-price {
+  font-size: 13px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin: 30px 0;
+  color: #d8d2c3;
+}
+[data-page="product"] .prd-quote {
+  display: flex;
+  gap: 10px;
+}
+[data-page="product"] .prd-quote a {
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 15px 20px;
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+[data-page="product"] .prd-quote a:first-child {
+  background: #d9d0bb;
+  color: #101612;
+  border-color: #d9d0bb;
+}
+[data-page="product"] .prd-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--prd-line);
+  margin-top: 42px;
+}
+[data-page="product"] .prd-meta div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--prd-line);
+}
+[data-page="product"] .prd-meta small {
+  display: block;
+  color: #78847d;
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+[data-page="product"] .prd-meta strong {
+  font-weight: 400;
+  font-size: 13px;
+}
+
+/* ---- داستان محصول ---- */
+[data-page="product"] .prd-story {
+  min-height: 85vh;
+  padding: 14vh 8vw;
+  background: #0b1510;
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 8vw;
+  align-items: center;
+}
+[data-page="product"] .prd-story h2 {
+  font-size: clamp(50px,7vw,100px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.06em;
+  margin: 0;
+}
+[data-page="product"] .prd-story p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #aeb8b1;
+  max-width: 610px;
+}
+[data-page="product"] .prd-quoteLine {
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #c9b57e;
+  margin-top: 45px;
+}
+
+/* ---- محصول در فضای واقعی ---- */
+[data-page="product"] .prd-context {
+  min-height: 100vh;
+  padding: 12vh 7vw;
+}
+[data-page="product"] .prd-contextHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 45px;
+}
+[data-page="product"] .prd-contextHead h2 {
+  font-size: clamp(46px,6vw,90px);
+  font-weight: 400;
+  letter-spacing: -.06em;
+  line-height: .9;
+  margin: 0;
+}
+[data-page="product"] .prd-contextHead p {
+  max-width: 340px;
+  color: var(--prd-muted);
+  line-height: 1.7;
+}
+[data-page="product"] .prd-room {
+  height: 72vh;
+  position: relative;
+  overflow: hidden;
+}
+[data-page="product"] .prd-room img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.62);
+  transition: transform 1.2s;
+}
+[data-page="product"] .prd-room:hover img {
+  transform: scale(1.045);
+}
+[data-page="product"] .prd-roomText {
+  position: absolute;
+  left: 38px;
+  bottom: 38px;
+}
+[data-page="product"] .prd-roomText small {
+  color: #d1be8b;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+[data-page="product"] .prd-roomText h3 {
+  font-size: clamp(40px,6vw,80px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+[data-page="product"] .prd-roomText p {
+  color: #ddd;
+  max-width: 430px;
+  line-height: 1.7;
+}
+
+/* ---- انتخاب متریال و رنگ ---- */
+[data-page="product"] .prd-options {
+  padding: 12vh 7vw;
+  background: #07100d;
+}
+[data-page="product"] .prd-options h2 {
+  font-size: clamp(44px,6vw,86px);
+  font-weight: 400;
+  letter-spacing: -.06em;
+  margin: 0 0 50px;
+}
+[data-page="product"] .prd-optionGrid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+[data-page="product"] .prd-option {
+  border: 1px solid var(--prd-line);
+  padding: 18px;
+  background: #0c1712;
+}
+[data-page="product"] .prd-option img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+[data-page="product"] .prd-option h3 {
+  font-weight: 400;
+  margin: 18px 0 8px;
+  font-size: 18px;
+}
+[data-page="product"] .prd-option p {
+  margin: 0;
+  color: #8f9a93;
+  font-size: 12px;
+  line-height: 1.6;
+}
+[data-page="product"] .prd-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #1e3b30;
+  border: 1px solid rgba(255,255,255,.2);
+}
+[data-page="product"] .prd-dot.prd-w {
+  background: #d8d0c2;
+}
+[data-page="product"] .prd-dot.prd-b {
+  background: #1b1b18;
+}
+
+/* ---- قدم بعدی (درخواست پیکربندی) ---- */
+[data-page="product"] .prd-final {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 12vh 6vw;
+  background: radial-gradient(circle at 50% 30%,#183d31,#070d0a 58%);
+}
+[data-page="product"] .prd-final h2 {
+  font-size: clamp(55px,10vw,140px);
+  font-weight: 400;
+  line-height: .82;
+  letter-spacing: -.07em;
+  margin: 20px 0 40px;
+}
+[data-page="product"] .prd-final a {
+  display: inline-flex;
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 16px 22px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* ---- فوتر ---- */
+[data-page="product"] .prd-footer {
+  padding: 32px 7vw;
+  border-top: 1px solid var(--prd-line);
+  display: flex;
+  justify-content: space-between;
+  color: #758079;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+/* ---- ریسپانسیو (موبایل و تبلت) ---- */
+@media(max-width:900px) {
+  [data-page="product"] .prd-productHero,
+[data-page="product"] .prd-story {
+    grid-template-columns: 1fr;
+  }
+  [data-page="product"] .prd-visual {
+    height: 60vh;
+    min-height: 430px;
+  }
+  [data-page="product"] .prd-info {
+    padding: 20px 0;
+  }
+  [data-page="product"] .prd-optionGrid {
+    grid-template-columns: 1fr;
+  }
+  [data-page="product"] .prd-room {
+    height: 60vh;
+  }
+  [data-page="product"] .prd-nav {
+    padding: 0 20px;
+  }
+}

@@ -1,0 +1,6 @@
+/* ==========================================================================
+   PART 4 · بقیه صفحه‌ها
+   ========================================================================== */
+@property --a {syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --ang {syntax:"<angle>";initial-value:0deg;inherits:false}
+
