@@ -837,16 +837,29 @@ try {
 
     document
       .getElementById("finalPayment")
-      .addEventListener(
-        "click",
-        () => {
-
-          showToast(
-            "این بخش آماده اتصال به درگاه پرداخت است."
-          );
-
+      .addEventListener("click", async () => {
+        const cart = getCart();
+        if (!cart.length) return;
+        const v = id => document.getElementById(id).value.trim();
+        const sub = subtotal(cart);
+        const lines = [
+          "سلام، سفارش از سایت مرگن:",
+          ...cart.map(i => `• ${i.name}${i.color ? " - " + i.color : ""} × ${i.qty}: ${toman(i.price * i.qty)}`),
+          `مبلغ: ${toman(sub - Math.round(sub * discountRate))}${discountRate ? " (با تخفیف)" : ""}`,
+          `نام: ${v("customerName")}`,
+          `تلفن: ${v("customerPhone")}`,
+          `نشانی: ${v("customerCity")}، ${v("customerAddress")}`,
+          v("customerNote") && `توضیحات: ${v("customerNote")}`
+        ];
+        try {
+          const { code } = await mgApi("orders", { type: "cart", name: v("customerName"), phone: v("customerPhone"),
+            details: lines.slice(1).filter(Boolean).join("\n") });
+          lines.splice(1, 0, `کد رهگیری: ${code}`);
+        } catch (err) {
+          if (!confirm(`سفارش در سایت ثبت نشد: ${err.message}\nاز طریق واتساپ ارسال شود؟`)) return;
         }
-      );
+        location.href = "https://wa.me/989119725419?text=" + encodeURIComponent(lines.filter(Boolean).join("\n"));
+      });
 
 
     /* ---------------------------------------------

@@ -24,7 +24,7 @@ try {
             const open = more.dataset.open !== 'true';
             more.dataset.open = open;
             btn.setAttribute('aria-expanded', open);
-            btn.textContent = open ? '−' : '+۱۲';
+            /* Keep the +12 label and button footprint stable while the panel toggles. */
         });
 
         /* آکاردئون لینک‌ها (فقط موبایل/تبلت؛ در دسکتاپ همیشه باز است) */
@@ -34,11 +34,15 @@ try {
             col.dataset.open = col.dataset.open !== 'true';
         }));
 
-        /* فرم عضویت — فعلاً نمایشی؛ بعداً به API / Google Form وصل کن */
-        q('[data-join]')?.addEventListener('submit', e => {
+        /* فرم عضویت */
+        q('[data-join]')?.addEventListener('submit', async e => {
             e.preventDefault();
-            e.target.querySelector('button').textContent = 'ثبت شد ✓';
-            e.target.reset();
+            const form = e.target, button = form.querySelector('button');
+            try {
+                await mgApi('subscribe', { phone: form.phone.value, email: form.email.value });
+                button.textContent = 'ثبت شد ✓';
+                form.reset();
+            } catch (err) { button.textContent = err.message; }
         });
     })();
 } catch (e) { console.error('MERGEN JS [SECTION 18b FOOTER]:', e); }

@@ -43,3 +43,40 @@
 /* دسترسی سریع در دو ستون */
 [data-cols2] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
 
+
+/* Room-map image previews */
+.mergen-footer .room-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 44%;
+  left: 50%;
+  width: clamp(88px, 32%, 132px);
+  height: 82px;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 14px 34px rgba(0,0,0,.28);
+  opacity: .82;
+  transform: translate(-50%,-50%);
+  filter: saturate(.88);
+  transition: opacity .45s ease, filter .45s ease, transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+.mergen-footer .room:hover .room-thumb,
+.mergen-footer .room.is-hovered .room-thumb {
+  opacity: 1;
+  filter: saturate(1);
+  transform: translate(-50%,-50%) scale(1.055);
+  box-shadow: 0 18px 40px rgba(0,0,0,.34);
+}
+html:not(.dark) .mergen-footer .room-thumb {
+  border-color: rgba(36,28,21,.16);
+  box-shadow: 0 14px 34px rgba(36,28,21,.14);
+}
+@media (max-width:550px) {
+  .mergen-footer .room-thumb {
+    top: 40%;
+    width: min(78px, 42%);
+    height: 54px;
+    border-radius: 9px;
+  }
+}

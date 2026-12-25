@@ -31,16 +31,21 @@ try {
       bars.forEach((b,i)=> b.style.background = i < score ? '#79D6AA' : 'rgba(255,255,255,.10)');
     });
 
-    document.getElementById('registerForm').addEventListener('submit', e => {
+    const form = document.getElementById('registerForm');
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const toast = document.getElementById('toast');
-      if (password.value !== document.getElementById('confirmPassword').value) {
-        toast.textContent = 'رمز عبور و تکرار آن یکسان نیست.';
-      } else {
-        toast.textContent = 'این نسخه نمایشی است؛ فرم آماده اتصال به بک‌اند مرگن است.';
-      }
-      toast.classList.remove('opacity-0','translate-y-8');
-      setTimeout(()=>toast.classList.add('opacity-0','translate-y-8'),3200);
+      const show = text => {
+        toast.textContent = text;
+        toast.classList.remove('opacity-0','translate-y-8');
+        setTimeout(()=>toast.classList.add('opacity-0','translate-y-8'),3200);
+      };
+      if (password.value !== document.getElementById('confirmPassword').value) return show('رمز عبور و تکرار آن یکسان نیست.');
+      const value = type => form.querySelector(`input[type="${type}"]`).value;
+      try {
+        await mgApi('register', { name: value('text'), phone: value('tel'), email: value('email'), password: password.value });
+        location.href = 'index.html';
+      } catch (err) { show(err.message); }
     });
 
 } catch (e) { console.error('MERGEN JS [PAGE register]:', e); }

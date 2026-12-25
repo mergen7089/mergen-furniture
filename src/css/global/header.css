@@ -198,3 +198,126 @@ html:not(.dark) .mgs-panel { background: var(--bg); color: var(--ink); box-shado
 .theme-seg button:hover { color: var(--accent); transform: rotate(18deg); }
 html.dark .theme-seg [data-theme-set="dark"],
 html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
+
+
+/* HEADER SPACING REFINEMENT — prevent the utility row from colliding with the last nav item */
+@media (min-width: 1181px) {
+  .hdr-inner { gap: 16px !important; }
+  .hdr-nav { gap: clamp(10px, 1.05vw, 16px) !important; }
+  .hdr-nav .c-mega-nav { font-size: 12px !important; padding-inline: 2px !important; }
+  .hdr-nav > * { flex: 0 0 auto; }
+  .hdr-icons { gap: 8px !important; margin-inline-start: 4px; }
+  .hdr-icons > .c-button,
+  .hdr-icons > .lang-toggle,
+  .hdr-icons > .theme-seg button {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    flex: 0 0 34px !important;
+  }
+  .hdr-icons > .lang-toggle {
+    width: auto !important;
+    min-width: 48px !important;
+    flex-basis: auto !important;
+    padding-inline: 7px !important;
+    gap: 4px !important;
+  }
+}
+@media (max-width: 1320px) and (min-width: 1181px) {
+  .hdr-inner { gap: 11px !important; }
+  .hdr-logo { width: 122px !important; }
+  .hdr-nav { gap: 8px !important; }
+  .hdr-nav .c-mega-nav { font-size: 11px !important; }
+  .hdr-icons { gap: 5px !important; }
+}
+/* Language control: no idle outline; same accent frame appears only on hover */
+.hdr-icons > .lang-toggle {
+  border-color: transparent !important;
+  border-radius: 50px !important;
+  background: transparent !important;
+}
+.hdr-icons > .lang-toggle i {
+  font-size: 15px;
+  transition: color .28s ease, transform .32s ease;
+}
+.hdr-icons > .lang-toggle:hover i {
+  transform: translateY(-1px) scale(1.08);
+}
+
+
+/* MERGEN HEADER — unified utility controls and balanced spacing */
+@media (min-width: 1181px) {
+  .hdr-inner {
+    gap: clamp(10px, 1.15vw, 18px) !important;
+  }
+  .hdr-logo {
+    flex: 0 0 clamp(118px, 11vw, 150px) !important;
+  }
+  .hdr-nav {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    gap: clamp(7px, .82vw, 13px) !important;
+    white-space: nowrap;
+  }
+  .hdr-nav .c-mega-nav {
+    font-size: clamp(10px, .78vw, 12px) !important;
+    padding-inline: 1px !important;
+  }
+  .hdr-icons {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: clamp(4px, .48vw, 8px) !important;
+    margin-inline-start: 0 !important;
+  }
+  .hdr-icons > .c-button,
+  .hdr-icons > .lang-toggle,
+  .hdr-icons > .theme-seg {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+  }
+  .hdr-icons > .theme-seg button {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+  }
+  .hdr-icons > .lang-toggle {
+    padding: 0 !important;
+    gap: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    background: transparent !important;
+  }
+}
+.hdr-icons > .c-button,
+.hdr-icons > .lang-toggle,
+.hdr-icons > .theme-seg button {
+  display: inline-grid !important;
+  place-items: center !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: inherit;
+  transition: color .25s ease, border-color .25s ease, background .25s ease, transform .3s ease !important;
+}
+.hdr-icons > .c-button:hover,
+.hdr-icons > .lang-toggle:hover,
+.hdr-icons > .theme-seg button:hover {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 8%, transparent) !important;
+  transform: translateY(-2px);
+}
+.hdr-icons > .lang-toggle .lang-label { display: none !important; }
+.hdr-icons > .lang-toggle i { font-size: 16px !important; }
+@media (max-width: 1320px) and (min-width: 1181px) {
+  .hdr-inner { gap: 9px !important; }
+  .hdr-logo { flex-basis: 112px !important; }
+  .hdr-nav { gap: 6px !important; }
+  .hdr-nav .c-mega-nav { font-size: 10px !important; }
+  .hdr-icons { gap: 3px !important; }
+}

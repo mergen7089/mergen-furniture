@@ -154,7 +154,7 @@ HOME_SECTIONS.push(function () {
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 loader.style.transition =
-                    "width 3s linear";
+                    "width .45s ease";
                 loader.style.width = "100%";
             });
         });
@@ -168,7 +168,7 @@ HOME_SECTIONS.push(function () {
                 "opacity-100",
                 "translate-y-0"
             );
-        }, 3000);
+        }, 0);
     }
     function cancelThreeSecondReveal(index) {
         clearTimeout(hoverTimer);

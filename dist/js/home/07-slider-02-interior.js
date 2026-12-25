@@ -42,7 +42,7 @@ try {
         function buildTrack(trackEl, items) {
             trackEl.innerHTML = tripled(items).map((it, i) => `
                 <article class="ms-card" data-i="${i}">
-                    <img src="${it.img}" alt="${it.title}" loading="lazy">
+                    <img src="${it.img}" alt="${it.title}" loading="eager" decoding="async">
                     <div class="ms-info">
                         <h3>${it.title}</h3>
                         <p>${it.desc}</p>
@@ -122,7 +122,7 @@ try {
                 }
                 /* بعد از پرش به کپی دیگر، کلاس فوکوس باید روی کارت وسط جدید هم بنشیند (علت چشمک زدن) */
                 if (focusedRow === rowKey) setFocus(rowKey);
-            }, 950);
+            }, 1000);
         }
 
         function tick() {
@@ -134,7 +134,7 @@ try {
                 if (paused) return;
                 focusedRow = next;
                 setFocus(next);
-            }, 820);
+            }, 1000);
         }
 
         function start() {

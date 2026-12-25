@@ -60,17 +60,28 @@ PAGES['custom-order'] = function () {
     error.textContent = '';
   });
 
-  /* ---- ثبت فرم (نمایشی: اطلاعات به جایی ارسال نمی‌شود) ---- */
-  form.addEventListener('submit', (e) => {
+  /* ---- ثبت فرم (ارسال از طریق واتساپ) ---- */
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = $('fullName').value.trim(), phone = $('phone').value.trim();
     if (!name || !phone) { error.textContent = 'لطفاً نام و شماره تماس را وارد کن.'; return; }
     if (!/^[0-9۰-۹+\-\s()]{8,20}$/.test(phone)) { error.textContent = 'شماره تماس واردشده معتبر به نظر نمی‌رسد.'; return; }
-    const toast = $('toast');
-    toast.setAttribute('data-show', '');
-    setTimeout(() => toast.removeAttribute('data-show'), 4200);
-    form.reset(); step = 1; render(); $('fileName').textContent = '';
-    select(radios.find((r) => r.checked).value);
+    const checked = (n) => document.querySelector(`input[name="${n}"]:checked`)?.value;
+    const lines = [
+      'سلام، درخواست سفارش اختصاصی:',
+      ...[['نوع پروژه', checked('project')], ['سبک', $('style').value], ['ابعاد', $('dimensions').value],
+        ['متریال/رنگ', $('material').value], ['بودجه', checked('budget')], ['توضیحات', $('description').value],
+        ['نام', name], ['تلفن', phone], ['شهر', $('city').value], ['زمان تماس', $('contactTime').value], ['ایمیل', $('email').value]]
+        .filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v.trim()}`),
+      file.files[0] && 'تصویر مرجع را در همین چت می‌فرستم.',
+    ];
+    try {
+      const { code } = await mgApi('orders', { type: 'custom', name, phone, details: lines.slice(1).filter(Boolean).join('\n') });
+      lines.splice(1, 0, `کد رهگیری: ${code}`);
+    } catch (err) {
+      if (!confirm(`درخواست در سایت ثبت نشد: ${err.message}\nاز طریق واتساپ ارسال شود؟`)) return;
+    }
+    location.href = 'https://wa.me/989119725419?text=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
   });
   render();
 };

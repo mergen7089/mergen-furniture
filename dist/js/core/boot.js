@@ -33,3 +33,18 @@ function mgConfirmCall(num) {
   requestAnimationFrame(() => box.classList.add('open'));
 }
 document.addEventListener('submit', e => { if (e.target.matches('[data-prevent]')) e.preventDefault(); });
+
+/* درخواست به بک‌اند؛ خطا با پیام فارسی سرور پرتاب می‌شود */
+async function mgApi(path, body) {
+  const token = () => decodeURIComponent((document.cookie.match(/XSRF-TOKEN=([^;]+)/) || [])[1] || '');
+  const headers = { Accept: 'application/json' };
+  if (body) {
+    if (!token()) await fetch('/api/me', { headers });
+    headers['Content-Type'] = 'application/json';
+    headers['X-XSRF-TOKEN'] = token();
+  }
+  const r = await fetch('/api/' + path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 429 ? 'تلاش زیاد بود؛ کمی بعد دوباره امتحان کنید.' : data.message || 'ارتباط با سرور برقرار نشد.');
+  return data;
+}
