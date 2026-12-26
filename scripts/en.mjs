@@ -8,6 +8,8 @@ vm.runInNewContext(fs.readFileSync(new URL('js/core/en.js', dist), 'utf8'),
   { window, console, document: { documentElement: {} }, MutationObserver: class { observe() {} } });
 const t = window.mgT;
 
+// جمله‌هایی که تگ وسطشان است و ترتیب کلمات در انگلیسی فرق دارد
+const ORDER = [['سرویس <b>ناهارخوری</b>', 'Dining <b>sets</b>']];
 const PARTS = /(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<(?:"[^"]*"|'[^']*'|[^'">])*>)/;
 const tag = s => /^<(script|style|!)/.test(s) ? s : s
   .replace(/(\s(?:placeholder|title|aria-label|alt|content|data-label)=")([^"]*)"/g, (m, a, v) => a + t(v) + '"')
@@ -17,7 +19,7 @@ const tag = s => /^<(script|style|!)/.test(s) ? s : s
 fs.mkdirSync(new URL('en/', dist), { recursive: true });
 const missing = new Set();
 for (const name of fs.readdirSync(dist).filter(f => f.endsWith('.html'))) {
-  const html = fs.readFileSync(new URL(name, dist), 'utf8').split(PARTS)
+  const html = ORDER.reduce((h, [fa, en]) => h.replace(fa, en), fs.readFileSync(new URL(name, dist), 'utf8')).split(PARTS)
     .map((p, i) => i % 2 ? tag(p) : t(p)).join('')
     .replace(/(<html\b[^>]*?)lang="fa"/, '$1lang="en"')
     .replace('<script src="./js/core/i18n.js"></script>',

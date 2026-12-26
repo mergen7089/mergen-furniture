@@ -1,0 +1,30 @@
+/* اصلاح چیدمان فقط برای نسخه‌ی انگلیسی (چپ‌به‌راست) */
+
+/* بخش فلسفه: متن سمت چپ بماند تا روی سوژه‌ی عکس نیفتد */
+html[dir="ltr"] .mg-phil-copy { align-items: flex-start; }
+
+/* کارت‌های زیر اسلایدر اول: متن انگلیسی بلندتر است */
+html[dir="ltr"] .hero-thumb > div { min-width: 0; text-align: left; }
+html[dir="ltr"] .hero-thumb-title { font-size: 12px; line-height: 1.35; }
+html[dir="ltr"] .hero-thumb-desc { display: none; }
+
+/* کارت‌های اسلایدر دوم */
+html[dir="ltr"] #slider02 .ms-info { direction: ltr; text-align: left; }
+
+/* تیتر «Furniture and space.» در یک بلوک */
+html[dir="ltr"] #material-space .mg-ms-copy { max-width: min(640px, 86vw) !important; }
+html[dir="ltr"] #material-space .mg-ms-copy h2 { display: block !important; }
+
+/* منوی بالای «Signature» روی لوگو نیفتد */
+html[dir="ltr"] .v3-topbar nav { left: auto; right: 5%; }
+
+/* فرم ورود: متن راهنمای کادرها از چپ شروع شود */
+html[dir="ltr"][data-page="login"] input[class] { direction: ltr; text-align: left; }
+
+/* برچسب‌های خط زمان «اتاق رشد» در موبایل به هم نچسبند */
+@media (max-width: 650px) {
+  html[dir="ltr"] .mg-grow-stage strong { font-size: 10px; white-space: normal; }
+}
+
+/* دکمه‌ی نمایش رمز روی متن راهنما نیفتد */
+html[dir="ltr"][data-page="login"] #pass + button { left: auto; right: 14px; }

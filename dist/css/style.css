@@ -1720,6 +1720,9 @@
   .shrink-0 {
     flex-shrink: 0;
   }
+  .grow {
+    flex-grow: 1;
+  }
   .origin-\[bottom_right\] {
     transform-origin: bottom right;
   }
@@ -12291,8 +12294,7 @@ html:not(.dark) #collection [class*="bg-emerald-500"]:not(#imageProgress):not(#v
 }
 @media (max-width:650px) {
   .v3-topbar {
-    height: 75px;
-    padding: 20px 6%;
+    display: none;
   }
   .v3-topbar nav {
     display: none;
@@ -17106,6 +17108,48 @@ html:not(.dark)[data-page="baby-collection"] main button.active {
     opacity: 1;
     transform: none;
   }
+}
+html[dir="ltr"] .mg-phil-copy {
+  align-items: flex-start;
+}
+html[dir="ltr"] .hero-thumb > div {
+  min-width: 0;
+  text-align: left;
+}
+html[dir="ltr"] .hero-thumb-title {
+  font-size: 12px;
+  line-height: 1.35;
+}
+html[dir="ltr"] .hero-thumb-desc {
+  display: none;
+}
+html[dir="ltr"] #slider02 .ms-info {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="ltr"] #material-space .mg-ms-copy {
+  max-width: min(640px, 86vw) !important;
+}
+html[dir="ltr"] #material-space .mg-ms-copy h2 {
+  display: block !important;
+}
+html[dir="ltr"] .v3-topbar nav {
+  left: auto;
+  right: 5%;
+}
+html[dir="ltr"][data-page="login"] input[class] {
+  direction: ltr;
+  text-align: left;
+}
+@media (max-width: 650px) {
+  html[dir="ltr"] .mg-grow-stage strong {
+    font-size: 10px;
+    white-space: normal;
+  }
+}
+html[dir="ltr"][data-page="login"] #pass + button {
+  left: auto;
+  right: 14px;
 }
 @property --tw-translate-x {
   syntax: "*";

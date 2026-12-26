@@ -509,9 +509,9 @@
 }
 
 @media (max-width:650px) {
+  /* shortcut: نوار داخلی در موبایل مخفی است چون با تیتر تداخل داشت و دکمه‌ی ☰ آن کاری نمی‌کرد */
   .v3-topbar {
-    height: 75px;
-    padding: 20px 6%;
+    display: none;
   }
 }
 

@@ -50,6 +50,7 @@
 @import "./css/pages/compare.css";
 @import "./css/pages/baby-collection.css";
 @import "./css/pages/custom-order.css";
+@import "./css/global/ltr.css";
 
 /* Tailwind کلاس‌های استفاده‌شده را از این فایل‌ها پیدا می‌کند */
 @source "../dist/*.html";
