@@ -5,7 +5,7 @@ HOME_SECTIONS.push(function () {
 try {
 $(function(){
     $('#customCarousel').owlCarousel(
-        {rtl:true,loop:true,center:true,margin:22,
+        {rtl:document.documentElement.dir==='rtl',loop:true,center:true,margin:22,
             nav:true,dots:false,autoplay:true,autoplayTimeout:3200,
             autoplayHoverPause:true,smartSpeed:750,
             responsive:{0:{items:1.1},600:{items:2},900:{items:3}}});

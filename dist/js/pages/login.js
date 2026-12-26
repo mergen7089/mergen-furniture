@@ -15,7 +15,7 @@ form.addEventListener('submit', async () => {
   try {
     await mgApi('login', { id: form.querySelector('input').value, password: document.getElementById('pass').value,
       remember: form.querySelector('[type="checkbox"]').checked });
-    location.href = 'index.html';
+    location.href = mgUrl('index.html');
   } catch (err) { note.textContent = err.message; }
 });
 mgApi('me').then(({ user }) => {

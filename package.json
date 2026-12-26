@@ -4,7 +4,8 @@
   "description": "MERGEN — فروشگاه مبلمان و سرویس خواب (فرانت‌اند استاتیک با Tailwind؛ بعداً Laravel + Vue)",
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify"
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.min.css --minify",
+    "en": "node scripts/en.mjs"
   },
   "type": "commonjs",
   "dependencies": {

@@ -81,7 +81,7 @@ try {
     close();
     if (u.startsWith('#') && PAGE !== 'home') location.href = HOME_URL + u;
     else if (u.startsWith('#')) setTimeout(() => { const el = document.querySelector(u); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
-    else location.href = u;
+    else location.href = mgUrl(u);
   }
 
   /* ---------- نتایج + روشن‌شدن مبلمان مربوط ---------- */

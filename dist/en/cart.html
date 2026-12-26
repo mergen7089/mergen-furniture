@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html data-page="cart" class="scroll-smooth" lang="en" dir="ltr">
+<head>
+<base href="../">
+<script src="./js/core/i18n.js"></script>
+<script src="./js/core/en.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Shopping cart | MERGEN</title>
+
+  <link href="./css/style.css" rel="stylesheet">
+<link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+<link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/pages/cart.js"></script>
+<script src="./js/core/start.js"></script>
+<script src="./js/core/theme-init.js"></script>
+</head>
+
+<body
+  class="selection:bg-[#17251f] selection:text-white min-h-screen overflow-x-hidden bg-[#FBF0DD] font-vazir text-[#241C15] transition-colors duration-500 dark:bg-[#07100D] dark:text-[#F4F7F4]"
+>
+    <!-- 01 HEADER (کپی از index.html؛ با Laravel به پارشیال Blade تبدیل می‌شود) -->
+        <script src="./js/shared/layout-header.js"></script>
+    
+
+
+  <!-- =========================================================
+       TOP BAR
+  ========================================================== -->
+  <div
+    class="relative z-50 bg-[#17251F] px-4 py-2.5 text-center text-[11px] font-medium tracking-wide text-white/90"
+  >
+    Made to order • MERGEN build quality • Direct coordination with the design team
+  </div>
+
+
+
+
+  <!-- =========================================================
+       ARCHITECTURAL BACKGROUND
+  ========================================================== -->
+  <main class="relative isolate overflow-hidden">
+
+    <!-- soft ambient lights -->
+    <div
+      class="pointer-events-none absolute -right-40 top-40 -z-10 h-[500px] w-[500px] rounded-full bg-[#79D6AA]/10 blur-[120px]"
+    ></div>
+
+    <div
+      class="pointer-events-none absolute -left-40 top-[700px] -z-10 h-[500px] w-[500px] rounded-full bg-[#FF6A4D]/10 blur-[130px]"
+    ></div>
+
+    <!-- Architectural lines -->
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div
+        class="absolute -right-[18%] top-[8%] h-[520px] w-[90%] rounded-[50%] border border-[#17251F]/15 rotate-[-7deg]"
+      ></div>
+
+      <div
+        class="absolute -right-[12%] top-[13%] h-[520px] w-[90%] rounded-[50%] border border-[#17251F]/10 rotate-[-7deg]"
+      ></div>
+
+      <div
+        class="absolute -left-[25%] top-[38%] h-[600px] w-[100%] rounded-[50%] border border-[#17251F]/10 rotate-[8deg]"
+      ></div>
+
+      <div
+        class="absolute -left-[20%] top-[43%] h-[600px] w-[100%] rounded-[50%] border border-[#17251F]/10 rotate-[8deg]"
+      ></div>
+
+      <div
+        class="absolute -right-[30%] top-[72%] h-[600px] w-[110%] rounded-[50%] border border-[#17251F]/10 rotate-[-5deg]"
+      ></div>
+    </div>
+
+
+    <!-- =======================================================
+         HERO
+    ======================================================== -->
+    <section
+      class="mx-auto max-w-[1400px] px-5 pb-12 pt-14 lg:px-8 lg:pb-16 lg:pt-20"
+    >
+
+      <div class="max-w-3xl">
+
+        <div
+          class="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.25em] text-[#7C6C58] dark:text-[#A9B7AF]"
+        >
+          <span
+            class="h-px w-10 bg-[#17251F] dark:bg-[#79D6AA]"
+          ></span>
+
+          MERGEN ATELIER / 01
+        </div>
+
+
+        <h1
+          class="text-4xl font-bold leading-[1.35] tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          Shopping cart
+        </h1>
+
+
+        <p
+          class="mt-5 max-w-2xl text-sm leading-8 text-[#7C6C58] sm:text-base dark:text-[#A9B7AF]"
+        >
+          Your choices are gathered here. From choosing a product to final construction and installation, MERGEN is with you to shape a precise and distinctive experience.
+        </p>
+
+
+        
+<!-- Hero chips -->
+<div class="mt-7 flex flex-wrap gap-2.5">
+
+  <!-- انتخاب‌های شما -->
+  <span
+    class="group relative isolate overflow-hidden rounded-full border border-[#17251F]/15 bg-white/75 px-4 py-2.5 text-xs text-[#7C6C58] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#79D6AA] hover:text-[#17251F] dark:border-white/10 dark:bg-white/5 dark:text-[#A9B7AF]"
+  >
+    <span
+      class="absolute inset-0 z-0 translate-x-full bg-[#79D6AA] transition-transform duration-700 ease-out group-hover:translate-x-0"
+    ></span>
+
+    <span class="relative z-10">
+      Your choices
+    </span>
+  </span>
+
+
+  <!-- ساخت و اجرای سفارشی -->
+  <span
+    class="group relative isolate overflow-hidden rounded-full border border-[#17251F]/15 bg-white/75 px-4 py-2.5 text-xs text-[#7C6C58] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#79D6AA] hover:text-[#17251F] dark:border-white/10 dark:bg-white/5 dark:text-[#A9B7AF]"
+  >
+    <span
+      class="absolute inset-0 z-0 translate-x-full bg-[#79D6AA] transition-transform duration-700 ease-out group-hover:translate-x-0"
+    ></span>
+
+    <span class="relative z-10">
+      Custom construction and installation
+    </span>
+  </span>
+
+
+  <!-- هماهنگی مستقیم با مرگن -->
+  <span
+    class="group relative isolate overflow-hidden rounded-full border border-[#17251F]/15 bg-white/75 px-4 py-2.5 text-xs text-[#7C6C58] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#79D6AA] hover:text-[#17251F] dark:border-white/10 dark:bg-white/5 dark:text-[#A9B7AF]"
+  >
+    <span
+      class="absolute inset-0 z-0 translate-x-full bg-[#79D6AA] transition-transform duration-700 ease-out group-hover:translate-x-0"
+    ></span>
+
+    <span class="relative z-10">
+      Direct coordination with MERGEN
+    </span>
+  </span>
+
+</div>
+
+
+
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         CART CONTENT
+    ======================================================== -->
+    <section
+      class="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8"
+    >
+
+      <div
+        class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_390px]"
+      >
+
+        <!-- ===================================================
+             PRODUCTS
+        ==================================================== -->
+        <div>
+
+          <div
+            class="mb-5 flex items-center justify-between gap-4"
+          >
+
+            <div>
+              <p
+                id="cartCountLabel"
+                class="text-sm font-semibold"
+              >
+                Products in your cart
+              </p>
+
+              <p
+                class="mt-1 text-xs text-[#7C6C58] dark:text-[#A9B7AF]"
+              >
+                Your choices for the next step
+              </p>
+            </div>
+
+
+            <button
+              id="clearCartBtn"
+              type="button"
+              class="rounded-full px-4 py-2 text-xs text-[#7C6C58] transition-all duration-300 hover:bg-black/5 hover:text-red-600 dark:hover:bg-white/5"
+            >
+              Remove all
+            </button>
+
+          </div>
+
+
+          <!-- Cart items -->
+          <div
+            id="cartItems"
+            class="space-y-4"
+          ></div>
+
+
+          <!-- Empty state -->
+          <div
+            id="emptyCart"
+            class="hidden overflow-hidden rounded-[28px] border border-black/[0.07] bg-white/75 p-8 text-center shadow-[0_25px_70px_rgba(36,28,21,.06)] backdrop-blur-xl sm:p-14 dark:border-white/[0.08] dark:bg-white/[0.035]"
+          >
+
+            <div
+              class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#17251F] text-2xl text-white shadow-xl"
+            >
+              M
+            </div>
+
+            <h2
+              class="mt-7 text-xl font-bold"
+            >
+              Your cart is empty
+            </h2>
+
+            <p
+              class="mx-auto mt-3 max-w-md text-sm leading-7 text-[#7C6C58] dark:text-[#A9B7AF]"
+            >
+              You haven't added any product yet. Go back to the MERGEN collection and make your choice.
+            </p>
+
+            <div
+              class="mt-7 flex flex-col justify-center gap-3 sm:flex-row"
+            >
+
+              <a
+                href="en/collection.html"
+                class="rounded-full bg-[#17251F] px-7 py-3 text-xs font-semibold text-white transition-all duration-500 hover:-translate-y-0.5 hover:shadow-xl"
+              >
+                View collection
+              </a>
+
+              <button
+                id="demoProductBtn"
+                type="button"
+                class="rounded-full border border-black/10 bg-white px-7 py-3 text-xs font-semibold transition-all duration-500 hover:-translate-y-0.5 hover:border-[#17251F] hover:bg-[#17251F] hover:text-white dark:border-white/10 dark:bg-white/5"
+              >
+                Add a sample product for testing
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================
+             SUMMARY
+        ==================================================== -->
+        <aside
+          class="cart-sum relative overflow-hidden rounded-[30px] bg-[#17251F] p-6 text-white shadow-[0_30px_100px_rgba(23,37,31,.25)] sm:p-7"
+        >
+
+          <!-- Soft light -->
+          <div
+            class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#79D6AA]/20 blur-[80px]"
+          ></div>
+
+          <div
+            class="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-white/10 blur-[90px]"
+          ></div>
+
+
+          <!-- Decorative line -->
+          <div
+            class="absolute right-0 top-10 h-px w-24 bg-gradient-to-l from-[#79D6AA]/80 to-transparent"
+          ></div>
+
+
+          <div class="relative z-10">
+
+            <p
+              class="text-[10px] font-semibold tracking-[0.25em] text-[#79D6AA]"
+            >
+              MERGEN / ORDER
+            </p>
+
+            <h2
+              class="mt-3 text-xl font-bold"
+            >
+              Order summary
+            </h2>
+
+
+            <div
+              class="my-7 h-px bg-white/10"
+            ></div>
+
+
+            <!-- Subtotal -->
+            <div
+              class="flex items-center justify-between gap-4 text-sm"
+            >
+              <span class="text-white/60">
+                Products total
+              </span>
+
+              <strong
+                id="subtotal"
+                class="font-semibold"
+              >
+                0 Toman
+              </strong>
+            </div>
+
+
+            <!-- Discount -->
+            <div
+              class="mt-4 flex items-center justify-between gap-4 text-sm"
+            >
+              <span class="text-white/60">
+                Discount
+              </span>
+
+              <strong
+                id="discount"
+                class="font-semibold text-[#79D6AA]"
+              >
+                0 Toman
+              </strong>
+            </div>
+
+
+            <!-- Shipping -->
+            <div
+              class="mt-4 flex items-center justify-between gap-4 text-sm"
+            >
+              <span class="text-white/60">
+                Delivery arrangement
+              </span>
+
+              <span
+                class="text-xs text-white/80"
+              >
+                After the order is placed
+              </span>
+            </div>
+
+
+            <div
+              class="my-7 h-px bg-white/10"
+            ></div>
+
+
+            <!-- Coupon -->
+            <div>
+
+              <label
+                for="couponInput"
+                class="mb-2 block text-xs text-white/60"
+              >
+                Discount code
+              </label>
+
+              <div
+                class="flex overflow-hidden rounded-2xl border border-white/10 bg-black/10 p-1"
+              >
+
+                <input
+                  id="couponInput"
+                  type="text"
+                  placeholder="e.g. MERGEN10"
+                  class="min-w-0 flex-1 bg-transparent px-3 py-2 text-xs text-white outline-hidden placeholder:text-white/30"
+                />
+
+                <button
+                  id="couponBtn"
+                  type="button"
+                  class="rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#17251F] transition-all duration-300 hover:bg-[#79D6AA]"
+                >
+                  Apply
+                </button>
+
+              </div>
+
+              <p
+                id="couponMessage"
+                class="mt-2 min-h-4 text-[10px] text-[#79D6AA]"
+              ></p>
+
+            </div>
+
+
+            <!-- Total -->
+            <div
+              class="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+            >
+
+              <div
+                class="flex items-end justify-between gap-4"
+              >
+
+                <div>
+                  <p class="text-xs text-white/50">
+                    Total
+                  </p>
+
+                  <p
+                    class="mt-1 text-[10px] text-white/30"
+                  >
+                    Before final payment
+                  </p>
+                </div>
+
+                <strong
+                  id="total"
+                  class="text-xl font-bold text-[#79D6AA]"
+                >
+                  0 Toman
+                </strong>
+
+              </div>
+
+            </div>
+
+
+            <!-- Checkout -->
+            <button
+              id="checkoutBtn"
+              type="button"
+              class="group relative mt-5 w-full overflow-hidden rounded-2xl bg-white px-5 py-4 text-sm font-bold text-[#17251F] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-40"
+            >
+
+              <span
+                class="absolute inset-0 -translate-x-full bg-[#79D6AA] transition-transform duration-700 group-hover:translate-x-0"
+              ></span>
+
+              <span class="relative z-10">
+                Continue and place order
+              </span>
+
+            </button>
+
+
+            <p
+              class="mt-4 text-center text-[10px] leading-6 text-white/40"
+            >
+              Your order details are used only to complete the purchase.
+            </p>
+
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         TRUST SECTION
+    ======================================================== -->
+    <section
+      class="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8"
+    >
+
+      <div
+        class="grid gap-3 sm:grid-cols-3"
+      >
+
+        <div
+          class="rounded-2xl border border-black/[0.06] bg-white/60 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.035]"
+        >
+          <div
+            class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#17251F] text-white"
+          >
+            ✓
+          </div>
+
+          <h3 class="text-sm font-bold">
+            Precise build
+          </h3>
+
+          <p
+            class="mt-2 text-xs leading-6 text-[#7C6C58] dark:text-[#A9B7AF]"
+          >
+            Each product is reviewed and built according to your project's details and needs.
+          </p>
+        </div>
+
+
+        <div
+          class="rounded-2xl border border-black/[0.06] bg-white/60 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.035]"
+        >
+          <div
+            class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#17251F] text-white"
+          >
+            ◆
+          </div>
+
+          <h3 class="text-sm font-bold">
+            Direct coordination
+          </h3>
+
+          <p
+            class="mt-2 text-xs leading-6 text-[#7C6C58] dark:text-[#A9B7AF]"
+          >
+            For custom products, details are agreed with you before final payment.
+          </p>
+        </div>
+
+
+        <div
+          class="rounded-2xl border border-black/[0.06] bg-white/60 p-5 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-lg dark:border-white/[0.07] dark:bg-white/[0.035]"
+        >
+          <div
+            class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#17251F] text-white"
+          >
+            M
+          </div>
+
+          <h3 class="text-sm font-bold">
+            The MERGEN experience
+          </h3>
+
+          <p
+            class="mt-2 text-xs leading-6 text-[#7C6C58] dark:text-[#A9B7AF]"
+          >
+            From selection to installation, our goal is to build something that adds value to your space.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         RECOMMENDATIONS
+    ======================================================== -->
+    <section
+      class="mx-auto max-w-[1400px] px-5 pb-24 lg:px-8"
+    >
+
+      <div class="mb-8">
+
+        <p
+          class="text-[10px] font-semibold tracking-[0.25em] text-[#7C6C58] dark:text-[#A9B7AF]"
+        >
+          MAYBE YOU'LL LIKE
+        </p>
+
+        <h2
+          class="mt-2 text-2xl font-bold"
+        >
+          MERGEN suggests
+        </h2>
+
+      </div>
+
+
+      <div
+        class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      >
+
+        <!-- Recommendation 1 -->
+        <a
+          href="en/product.html?id=aura-console"
+          class="group overflow-hidden rounded-[26px] border border-black/[0.06] bg-white/70 backdrop-blur-xl transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_25px_70px_rgba(36,28,21,.10)] dark:border-white/[0.08] dark:bg-white/[0.035]"
+        >
+
+          <div class="aspect-[4/3] overflow-hidden">
+
+            <img
+              src="img/sofatable.jpg"
+              alt="Aura console table"
+              class="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+            />
+
+          </div>
+
+          <div class="p-5">
+
+            <p
+              class="text-[10px] text-[#7C6C58] dark:text-[#A9B7AF]"
+            >
+              Console table
+            </p>
+
+            <h3
+              class="mt-2 text-base font-bold"
+            >
+              Aura console table
+            </h3>
+
+            <p
+              class="mt-1 text-[10px] tracking-[0.18em] text-[#7C6C58] dark:text-[#A9B7AF]"
+            >
+              AURA CONSOLE
+            </p>
+
+          </div>
+
+        </a>
+
+
+        <!-- Recommendation 2 -->
+        <a
+          href="en/collection.html"
+          class="group flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[26px] border border-black/[0.06] bg-[#F6E2C2] p-6 transition-all duration-700 hover:-translate-y-1 hover:shadow-xl dark:border-white/[0.08] dark:bg-white/[0.045]"
+        >
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[0.2em] text-[#7C6C58] dark:text-[#A9B7AF]"
+            >
+              COLLECTION
+            </p>
+
+            <h3
+              class="mt-4 max-w-xs text-xl font-bold leading-8"
+            >
+              See the full MERGEN collection
+            </h3>
+
+          </div>
+
+          <div
+            class="flex items-center justify-between"
+          >
+
+            <span
+              class="text-xs text-[#7C6C58] dark:text-[#A9B7AF]"
+            >
+              View collection
+            </span>
+
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-full bg-[#17251F] text-white transition-transform duration-500 group-hover:-translate-x-1"
+            >
+              ←
+            </span>
+
+          </div>
+
+        </a>
+
+
+        <!-- Recommendation 3 -->
+        <div
+          class="cart-custom flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#17251F] p-6 text-white shadow-[0_25px_70px_rgba(23,37,31,.18)]"
+        >
+
+          <div>
+
+            <p
+              class="text-[10px] font-semibold tracking-[0.2em] text-[#79D6AA]"
+            >
+              CUSTOM
+            </p>
+
+            <h3
+              class="mt-4 text-xl font-bold leading-8"
+            >
+              A product made exactly for your space.
+            </h3>
+
+          </div>
+
+          <p
+            class="text-xs leading-6 text-white/55"
+          >
+            For custom projects, check with MERGEN before placing the final order.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       CHECKOUT MODAL
+  ========================================================== -->
+  <div
+    id="checkoutModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-md"
+  >
+
+    <div
+      id="checkoutPanel"
+      class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[30px] border border-black/10 bg-[#FBF0DD] p-6 shadow-[0_40px_120px_rgba(0,0,0,.30)] sm:p-8 dark:border-white/10 dark:bg-[#09120F]"
+    >
+
+      <!-- Close -->
+      <button
+        id="closeCheckout"
+        type="button"
+        class="absolute left-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-black/5 text-sm transition-all duration-300 hover:bg-[#17251F] hover:text-white dark:bg-white/5"
+      >
+        ×
+      </button>
+
+
+      <p
+        class="text-[10px] font-semibold tracking-[0.25em] text-[#7C6C58] dark:text-[#79D6AA]"
+      >
+        MERGEN CHECKOUT
+      </p>
+
+      <h2
+        class="mt-3 text-2xl font-bold"
+      >
+        Place order
+      </h2>
+
+
+      <!-- Steps -->
+      <div
+        class="mt-7 grid grid-cols-3 gap-2"
+      >
+
+        <div
+          id="stepIndicator1"
+          class="rounded-xl bg-[#17251F] px-3 py-2 text-center text-[10px] font-semibold text-white"
+        >
+          1. Details
+        </div>
+
+        <div
+          id="stepIndicator2"
+          class="rounded-xl bg-black/5 px-3 py-2 text-center text-[10px] text-[#7C6C58] dark:bg-white/5 dark:text-[#A9B7AF]"
+        >
+          2. Delivery
+        </div>
+
+        <div
+          id="stepIndicator3"
+          class="rounded-xl bg-black/5 px-3 py-2 text-center text-[10px] text-[#7C6C58] dark:bg-white/5 dark:text-[#A9B7AF]"
+        >
+          3. Payment
+        </div>
+
+      </div>
+
+
+      <!-- Step 1 -->
+      <div
+        id="checkoutStep1"
+        class="mt-8"
+      >
+
+        <div class="grid gap-4 sm:grid-cols-2">
+
+          <label class="block">
+            <span class="mb-2 block text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+              Full name
+            </span>
+
+            <input
+              id="customerName"
+              type="text"
+              class="w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm outline-hidden transition-all duration-300 focus:border-[#17251F] focus:ring-2 focus:ring-[#17251F]/10 dark:border-white/10 dark:bg-white/5"
+              placeholder="Your name"
+            />
+          </label>
+
+
+          <label class="block">
+            <span class="mb-2 block text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+              Phone number
+            </span>
+
+            <input
+              id="customerPhone"
+              type="tel"
+              class="w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm outline-hidden transition-all duration-300 focus:border-[#17251F] focus:ring-2 focus:ring-[#17251F]/10 dark:border-white/10 dark:bg-white/5"
+              placeholder="09xxxxxxxxx"
+            />
+          </label>
+
+        </div>
+
+
+        <label class="mt-4 block">
+          <span class="mb-2 block text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+            Order notes
+          </span>
+
+          <textarea
+            id="customerNote"
+            rows="4"
+            class="w-full resize-none rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm outline-hidden transition-all duration-300 focus:border-[#17251F] focus:ring-2 focus:ring-[#17251F]/10 dark:border-white/10 dark:bg-white/5"
+            placeholder="If there is anything about your order…"
+          ></textarea>
+        </label>
+
+
+        <button
+          id="toStep2"
+          type="button"
+          class="mt-6 w-full rounded-2xl bg-[#17251F] px-5 py-4 text-sm font-bold text-white transition-all duration-500 hover:-translate-y-0.5 hover:shadow-xl"
+        >
+          Continue
+        </button>
+
+      </div>
+
+
+      <!-- Step 2 -->
+      <div
+        id="checkoutStep2"
+        class="mt-8 hidden"
+      >
+
+        <label class="block">
+
+          <span class="mb-2 block text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+            Address
+          </span>
+
+          <textarea
+            id="customerAddress"
+            rows="4"
+            class="w-full resize-none rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm outline-hidden transition-all duration-300 focus:border-[#17251F] focus:ring-2 focus:ring-[#17251F]/10 dark:border-white/10 dark:bg-white/5"
+            placeholder="Full address…"
+          ></textarea>
+
+        </label>
+
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+
+          <label class="block">
+
+            <span class="mb-2 block text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+              City
+            </span>
+
+            <input
+              id="customerCity"
+              type="text"
+              class="w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm outline-hidden focus:border-[#17251F] dark:border-white/10 dark:bg-white/5"
+              placeholder="City"
+            />
+
+          </label>
+
+
+          <label class="block">
+
+            <span class="mb-2 block text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+              Postal code
+            </span>
+
+            <input
+              id="customerPostal"
+              type="text"
+              class="w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm outline-hidden focus:border-[#17251F] dark:border-white/10 dark:bg-white/5"
+              placeholder="Postal code"
+            />
+
+          </label>
+
+        </div>
+
+
+        <div class="mt-6 flex gap-3">
+
+          <button
+            id="backToStep1"
+            type="button"
+            class="flex-1 rounded-2xl border border-black/10 bg-white/70 px-5 py-4 text-sm font-semibold transition-all duration-300 hover:bg-black/5 dark:border-white/10 dark:bg-white/5"
+          >
+            Back
+          </button>
+
+          <button
+            id="toStep3"
+            type="button"
+            class="flex-[2] rounded-2xl bg-[#17251F] px-5 py-4 text-sm font-bold text-white transition-all duration-500 hover:-translate-y-0.5 hover:shadow-xl"
+          >
+            Continue
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Step 3 -->
+      <div
+        id="checkoutStep3"
+        class="mt-8 hidden"
+      >
+
+        <div
+          class="rounded-2xl border border-[#17251F]/10 bg-white/60 p-5 dark:border-white/10 dark:bg-white/5"
+        >
+
+          <div
+            class="flex items-center justify-between"
+          >
+
+            <span class="text-xs text-[#7C6C58] dark:text-[#A9B7AF]">
+              Amount due
+            </span>
+
+            <strong
+              id="checkoutTotal"
+              class="text-lg font-bold text-[#17251F] dark:text-[#79D6AA]"
+            >
+              0 Toman
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="mt-5 rounded-2xl bg-[#17251F] p-5 text-white"
+        >
+
+          <p
+            class="text-xs font-semibold text-[#79D6AA]"
+          >
+            Online payment
+          </p>
+
+          <p
+            class="mt-2 text-xs leading-6 text-white/55"
+          >
+            In the final version, this section will connect to the payment gateway.
+          </p>
+
+        </div>
+
+
+        <div class="mt-6 flex gap-3">
+
+          <button
+            id="backToStep2"
+            type="button"
+            class="flex-1 rounded-2xl border border-black/10 bg-white/70 px-5 py-4 text-sm font-semibold transition-all duration-300 hover:bg-black/5 dark:border-white/10 dark:bg-white/5"
+          >
+            Back
+          </button>
+
+          <button
+            id="finalPayment"
+            type="button"
+            class="flex-[2] rounded-2xl bg-[#17251F] px-5 py-4 text-sm font-bold text-white transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#1C4B3D] hover:shadow-xl"
+          >
+            Pay and place order
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       TOAST
+  ========================================================== -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-[200] hidden -translate-x-1/2 translate-y-4 rounded-full bg-[#17251F] px-5 py-3 text-xs font-medium text-white opacity-0 shadow-2xl transition-all duration-500"
+  >
+    Done
+  </div>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================== -->
+  <!-- 05 FOOTER (کپی از index.html) -->
+        <script src="./js/shared/layout-footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html data-page="product" class="scroll-smooth" dir="ltr" lang="en">
+
+<head>
+<base href="../">
+<script src="./js/core/i18n.js"></script>
+<script src="./js/core/en.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Sepideh sofa | MERGEN Furniture</title>
+    <meta content="Sepideh L-shaped sofa from MERGEN's Sepideh collection; made to order with beech wood and stain-resistant fabric." name="description">
+    <link href="./css/style.css" rel="stylesheet">
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+    <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./css/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+<script src="./js/core/theme-init.js"></script>
+</head>
+
+<body>
+    <!-- 01 HEADER (کپی از index.html؛ با Laravel به پارشیال Blade تبدیل می‌شود) -->
+        <script src="./js/shared/layout-header.js"></script>
+    <main id="top">
+
+        <!-- 02 مسیر صفحه (breadcrumb) -->
+        <nav class="mx-auto w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)] pt-6 text-xs text-soft" aria-label="Path">
+          <a href="en/index.html" class="hover:text-(--accent)">Home</a> / <a href="en/collection.html" class="hover:text-(--accent)">Collections</a> / <span class="text-ink">Sepideh sofa</span>
+        </nav>
+
+        <!-- 03 محصول: گالری Swiper (اسلاید اصلی + تصاویر کوچک) و اطلاعات خرید -->
+        <section class="mx-auto w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)] grid grid-cols-2 gap-12 py-8 mx900:grid-cols-1 mx900:gap-8">
+          <div class="min-w-0" dir="ltr">
+            <div id="prdMain" class="swiper aspect-[4/3] overflow-hidden rounded-3xl border border-line">
+              <div class="swiper-wrapper">
+              <div class="swiper-slide grid place-items-center bg-white"><div class="swiper-zoom-container"><img src="./img/mobl7.webp" alt="Sepideh sofa - view 1" class="h-full w-full object-contain p-6" fetchpriority="high"></div></div>
+              <div class="swiper-slide grid place-items-center bg-white"><div class="swiper-zoom-container"><img src="./img/mobl8.webp" alt="Sepideh sofa - view 2" class="h-full w-full object-contain p-6" loading="lazy"></div></div>
+              <div class="swiper-slide grid place-items-center bg-white"><div class="swiper-zoom-container"><img src="./img/mobl1.jpg" alt="Sepideh sofa - view 3" class="h-full w-full object-contain p-6" loading="lazy"></div></div>
+              </div>
+              <button type="button" class="prd-prev absolute right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white transition hover:bg-(--accent)" aria-label="Previous">→</button>
+              <button type="button" class="prd-next absolute left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white transition hover:bg-(--accent)" aria-label="Next">←</button>
+            </div>
+            <div id="prdThumbs" class="swiper mt-3">
+              <div class="swiper-wrapper">
+              <div class="swiper-slide !h-20 !w-24 cursor-pointer overflow-hidden rounded-xl border border-line bg-white opacity-60 transition [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:border-(--accent)"><img src="./img/mobl7.webp" alt="" class="h-full w-full object-contain p-1"></div>
+              <div class="swiper-slide !h-20 !w-24 cursor-pointer overflow-hidden rounded-xl border border-line bg-white opacity-60 transition [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:border-(--accent)"><img src="./img/mobl8.webp" alt="" class="h-full w-full object-contain p-1"></div>
+              <div class="swiper-slide !h-20 !w-24 cursor-pointer overflow-hidden rounded-xl border border-line bg-white opacity-60 transition [&.swiper-slide-thumb-active]:opacity-100 [&.swiper-slide-thumb-active]:border-(--accent)"><img src="./img/mobl1.jpg" alt="" class="h-full w-full object-contain p-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-5">
+            <small class="text-xs tracking-widest text-(--accent)">MERGEN / Sepideh collection</small>
+            <h1 class="text-[clamp(28px,4vw,46px)] font-bold leading-tight text-ink">Sepideh L-shaped sofa</h1>
+            <p class="text-sm leading-8 text-soft">A sculptural sofa that anchors the room without feeling heavy. Beech wood frame, high-resilience foam and stain-resistant fabric; made in the dimensions and colour you want.</p>
+            <div class="text-2xl font-bold text-ink">Price: <span class="text-(--accent)">48,500,000 Toman</span> <small class="text-xs font-normal text-soft">sample</small></div>
+
+            <div>
+              <div class="mb-3 text-sm text-soft">Colour: <b id="prdColorName" class="text-ink">Sage green</b></div>
+              <div class="flex gap-3">
+            <button type="button" data-color="سبز مریم" title="Sage green" aria-label="Sage green" style="background:#8a8f7a" class="prd-sw h-9 w-9 rounded-full border-2 border-line transition data-active:scale-110 data-active:border-(--accent)"></button>
+            <button type="button" data-color="گرافیت" title="Graphite" aria-label="Graphite" style="background:#3a3a3d" class="prd-sw h-9 w-9 rounded-full border-2 border-line transition data-active:scale-110 data-active:border-(--accent)"></button>
+            <button type="button" data-color="کرم" title="Cream" aria-label="Cream" style="background:#d9c9b0" class="prd-sw h-9 w-9 rounded-full border-2 border-line transition data-active:scale-110 data-active:border-(--accent)"></button>
+            <button type="button" data-color="قهوه‌ای" title="Brown" aria-label="Brown" style="background:#7a5230" class="prd-sw h-9 w-9 rounded-full border-2 border-line transition data-active:scale-110 data-active:border-(--accent)"></button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button type="button" id="prdAdd" data-id="sepideh-l" data-name="مبل راحتی L سپیده" data-price="48500000" data-image="img/mobl7.webp" class="rounded-full bg-(--accent) px-8 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:shadow-xl">Add to shopping cart</button>
+              <a href="en/custom-order.html" class="rounded-full border border-line px-8 py-3 text-sm text-ink transition hover:bg-surface">Order in custom dimensions</a>
+              <a href="en/wishlist.html" class="grid h-12 w-12 place-items-center rounded-full border border-line text-ink transition hover:text-(--accent)" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+            </div>
+
+            <dl class="mt-2">
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm"><dt class="text-soft">Structure</dt><dd class="text-ink font-medium text-left">Beech wood + veneered MDF</dd></div>
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm"><dt class="text-soft">Fabric</dt><dd class="text-ink font-medium text-left">Stain-resistant velvet / faux leather</dd></div>
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm"><dt class="text-soft">Dimensions</dt><dd class="text-ink font-medium text-left">280 × 170 × 85 cm</dd></div>
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm"><dt class="text-soft">Warranty</dt><dd class="text-ink font-medium text-left">2-year warranty and 10 years of service</dd></div>
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm"><dt class="text-soft">Build time</dt><dd class="text-ink font-medium text-left">25 to 35 working days</dd></div>
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm"><dt class="text-soft">Suited to</dt><dd class="text-ink font-medium text-left">Reception / living room / lobby</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- 04 داستان محصول -->
+        <section class="mx-auto w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)] grid grid-cols-2 gap-12 py-16 mx900:grid-cols-1 mx900:gap-6 mx900:py-10">
+          <h2 class="text-[clamp(26px,3.5vw,40px)] font-bold leading-snug text-ink">Designed to<br>hold the room.</h2>
+          <div class="space-y-4 text-sm leading-8 text-soft">
+            <p>A product page doesn't only state a price; it says why the object was made, how it changes a room and what choices you have.</p>
+            <p>Real details of CNC work, veneer, stitching and custom dimensions will be shown here later.</p>
+            <b class="block text-ink">Form / Function / Feeling</b>
+          </div>
+        </section>
+
+        <!-- 05 در فضای واقعی -->
+        <section class="mx-auto w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)] pb-16">
+          <div class="relative overflow-hidden rounded-3xl">
+            <img src="./img/livingroom.jpg" alt="Sepideh sofa in the living room" loading="lazy" class="h-[clamp(300px,50vw,520px)] w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-l from-black/75 via-black/30 to-transparent"></div>
+            <div class="absolute inset-y-0 right-0 flex max-w-md flex-col justify-center gap-3 p-10 text-white mx767:p-6">
+              <small class="text-xs opacity-70">Living room / Sepideh collection</small>
+              <h3 class="text-3xl font-bold">In your home.</h3>
+              <p class="text-sm leading-7 opacity-85">The photo is a sample and will be replaced with photos of real MERGEN projects.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 ست کامل اتاق — Swiper با افکت cards (ورق بزن/بکش تا تکه‌های بعدی ست دیده شود) -->
+        <section class="mx-auto w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)] overflow-x-clip grid grid-cols-2 items-center gap-12 pb-20 mx900:grid-cols-1 mx900:gap-8">
+          <div>
+            <small class="text-xs tracking-[.3em] text-(--accent)">COMPLETE THE ROOM</small>
+            <h2 class="mt-3 text-[clamp(26px,3.5vw,40px)] font-bold leading-snug text-ink">With this sofa,<br>the room is complete.</h2>
+            <p class="mt-4 max-w-md text-sm leading-8 text-soft">Browse pieces that match the Sepideh sofa; each is built in the same colour and material.</p>
+            <div class="mt-6 flex items-center gap-4 text-sm text-soft"><span id="setCount" class="text-2xl font-bold text-ink">1</span><span>of 4</span>
+              <button type="button" id="setNext" class="ms-4 rounded-full border border-line px-5 py-2 text-ink transition hover:border-(--accent) hover:text-(--accent)">Next piece →</button></div>
+          </div>
+          <div class="grid place-items-center">
+            <div id="prdSet" class="swiper h-[400px] w-[290px] overflow-visible!">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide overflow-hidden rounded-3xl border border-line bg-white">
+                  <a href="en/product.html" class="flex h-full flex-col">
+                    <img src="./img/mobl9.webp" alt="Setareh armchair" loading="lazy" class="h-[78%] w-full object-contain p-4">
+                    <div class="flex-1 border-t border-line bg-surface p-4"><b class="block text-[14px] text-ink">Setareh armchair</b><small class="text-[12px] text-soft">16,200,000 Toman</small></div>
+                  </a>
+                </div>
+                <div class="swiper-slide overflow-hidden rounded-3xl border border-line bg-white">
+                  <a href="en/product.html" class="flex h-full flex-col">
+                    <img src="./img/mobl10.webp" alt="Choobrose coffee table" loading="lazy" class="h-[78%] w-full object-contain p-4">
+                    <div class="flex-1 border-t border-line bg-surface p-4"><b class="block text-[14px] text-ink">Choobrose coffee table</b><small class="text-[12px] text-soft">12,800,000 Toman</small></div>
+                  </a>
+                </div>
+                <div class="swiper-slide overflow-hidden rounded-3xl border border-line bg-white">
+                  <a href="en/product.html" class="flex h-full flex-col">
+                    <img src="./img/mobl11.webp" alt="Morvarid pouf" loading="lazy" class="h-[78%] w-full object-contain p-4">
+                    <div class="flex-1 border-t border-line bg-surface p-4"><b class="block text-[14px] text-ink">Morvarid pouf</b><small class="text-[12px] text-soft">3,400,000 Toman</small></div>
+                  </a>
+                </div>
+                <div class="swiper-slide overflow-hidden rounded-3xl border border-line bg-white">
+                  <a href="en/product.html" class="flex h-full flex-col">
+                    <img src="./img/mobl12.webp" alt="Zarrin side table" loading="lazy" class="h-[78%] w-full object-contain p-4">
+                    <div class="flex-1 border-t border-line bg-surface p-4"><b class="block text-[14px] text-ink">Zarrin side table</b><small class="text-[12px] text-soft">4,100,000 Toman</small></div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 محصولات مرتبط -->
+        <section class="mx-auto w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)] pb-24">
+          <h2 class="mb-8 text-2xl font-bold text-ink">Other collections</h2>
+          <div class="grid grid-cols-3 gap-6 mx1023:grid-cols-2 mx600:grid-cols-1">
+          <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+            <div class="aspect-[4/3] bg-white"><img src="./img/bed5.jpg" alt="Balout collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+            <div class="p-5"><small class="text-xs text-soft">Bedroom sets</small><h3 class="mt-1 font-bold text-ink">Balout collection</h3></div>
+          </a>
+          <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+            <div class="aspect-[4/3] bg-white"><img src="./img/dining1.jpg" alt="Shemshad collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+            <div class="p-5"><small class="text-xs text-soft">Dining table</small><h3 class="mt-1 font-bold text-ink">Shemshad collection</h3></div>
+          </a>
+          <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+            <div class="aspect-[4/3] bg-white"><img src="./img/dining5.jpg" alt="Morvarid collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+            <div class="p-5"><small class="text-xs text-soft">Oval dining set</small><h3 class="mt-1 font-bold text-ink">Morvarid collection</h3></div>
+          </a>
+          </div>
+        </section>
+
+        <!-- 07 FOOTER (کپی از index.html) -->
+        <script src="./js/shared/layout-footer.js"></script>
+    </main>
+
+<script src="./js/vendor/swiper-bundle.min.js"></script>
+<script src="./js/core/boot.js"></script>
+<div class="pointer-events-none fixed bottom-6 left-6 z-[99] translate-y-3 rounded-xl border border-line bg-surface px-5 py-3.5 text-[13px] text-ink opacity-0 shadow-[0_30px_90px_rgba(0,0,0,.28)] transition data-show:translate-y-0 data-show:opacity-100" id="toast" role="status">Added to your cart. <a href="en/cart.html" class="pointer-events-auto text-(--accent) underline">View cart</a></div>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/pages/product.js"></script>
+<script src="./js/core/start.js"></script>
+</body>
+
+</html>

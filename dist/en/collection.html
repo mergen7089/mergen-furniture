@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html data-page="collection" class="scroll-smooth" dir="ltr" lang="en">
+
+<head>
+<base href="../">
+<script src="./js/core/i18n.js"></script>
+<script src="./js/core/en.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>MERGEN Collections | Furniture, bedroom sets and interiors</title>
+    <meta content="MERGEN collections: furniture, bedroom sets, dining and kids' rooms." name="description">
+    <link href="./css/style.css" rel="stylesheet">
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+    <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./css/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+<script src="./js/core/theme-init.js"></script>
+</head>
+
+<body>
+    <!-- 01 HEADER (کپی از index.html؛ با Laravel به پارشیال Blade تبدیل می‌شود) -->
+        <script src="./js/shared/layout-header.js"></script>
+    <main id="top">
+
+        <!-- 02 HERO — اسلایدر Swiper (محو‌شدن + پارالکس + اتوپلی با نوار پیشرفت) -->
+        <section class="mx-auto mt-6 w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)]" aria-label="Featured collections">
+          <div id="colHero" class="swiper relative h-[clamp(460px,62vh,640px)] overflow-hidden rounded-3xl bg-surface" dir="ltr">
+            <div class="swiper-wrapper">
+      <!-- اسلاید 1 -->
+      <div class="swiper-slide relative">
+        <img src="./img/livingroom.jpg" alt="Sepideh collection" data-swiper-parallax-x="8%" class="absolute inset-y-0 -inset-x-[8%] w-[116%] max-w-none h-full object-cover" fetchpriority="high">
+        <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/40 to-transparent mx767:from-black/80 mx767:via-black/50 mx767:to-black/20"></div>
+        <div class="relative h-full flex flex-col justify-center gap-4 px-[clamp(24px,6vw,90px)] max-w-[640px] text-white mx767:justify-end mx767:pb-28" data-swiper-parallax="-120">
+          <span class="self-start rounded-full bg-(--accent) px-4 py-1 text-xs">New collection</span>
+          <h1 class="text-[clamp(34px,5vw,64px)] font-bold leading-tight">Sepideh<small class="block text-[.4em] font-normal opacity-80 mt-1">Classic living room set</small></h1>
+          <p class="text-[15px] leading-8 opacity-85 mx767:text-sm mx767:leading-7">Walnut wood, velvet fabric and gold details; for a living room that speaks first.</p>
+          <div class="flex gap-3 mt-2">
+            <a href="en/product.html" class="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:-translate-y-0.5 hover:shadow-xl">View collection</a>
+            <a href="en/custom-order.html" class="rounded-full border border-white/50 px-7 py-3 text-sm text-white transition hover:bg-white/15 mx550:hidden">Custom order</a>
+          </div>
+        </div>
+      </div>
+      <!-- اسلاید 2 -->
+      <div class="swiper-slide relative">
+        <img src="./img/tvtable.jpg" alt="Choobrose collection" data-swiper-parallax-x="8%" class="absolute inset-y-0 -inset-x-[8%] w-[116%] max-w-none h-full object-cover" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/40 to-transparent mx767:from-black/80 mx767:via-black/50 mx767:to-black/20"></div>
+        <div class="relative h-full flex flex-col justify-center gap-4 px-[clamp(24px,6vw,90px)] max-w-[640px] text-white mx767:justify-end mx767:pb-28" data-swiper-parallax="-120">
+          <span class="self-start rounded-full bg-(--accent) px-4 py-1 text-xs">Bestseller</span>
+          <h1 class="text-[clamp(34px,5vw,64px)] font-bold leading-tight">Choobrose<small class="block text-[.4em] font-normal opacity-80 mt-1">TV wall and console</small></h1>
+          <p class="text-[15px] leading-8 opacity-85 mx767:text-sm mx767:leading-7">A TV wall with hidden lighting and a matching console, built with CNC precision.</p>
+          <div class="flex gap-3 mt-2">
+            <a href="en/product.html" class="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:-translate-y-0.5 hover:shadow-xl">View collection</a>
+            <a href="en/custom-order.html" class="rounded-full border border-white/50 px-7 py-3 text-sm text-white transition hover:bg-white/15 mx550:hidden">Custom order</a>
+          </div>
+        </div>
+      </div>
+      <!-- اسلاید 3 -->
+      <div class="swiper-slide relative">
+        <img src="./img/baby-collection4.jpg" alt="Setareh collection" data-swiper-parallax-x="8%" class="absolute inset-y-0 -inset-x-[8%] w-[116%] max-w-none h-full object-cover" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/40 to-transparent mx767:from-black/80 mx767:via-black/50 mx767:to-black/20"></div>
+        <div class="relative h-full flex flex-col justify-center gap-4 px-[clamp(24px,6vw,90px)] max-w-[640px] text-white mx767:justify-end mx767:pb-28" data-swiper-parallax="-120">
+          <span class="self-start rounded-full bg-(--accent) px-4 py-1 text-xs">For children</span>
+          <h1 class="text-[clamp(34px,5vw,64px)] font-bold leading-tight">Setareh<small class="block text-[.4em] font-normal opacity-80 mt-1">Kids' room</small></h1>
+          <p class="text-[15px] leading-8 opacity-85 mx767:text-sm mx767:leading-7">Bed, wardrobe and study desk with rounded edges and safe colours; a space to grow and dream.</p>
+          <div class="flex gap-3 mt-2">
+            <a href="en/product.html" class="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:-translate-y-0.5 hover:shadow-xl">View collection</a>
+            <a href="en/custom-order.html" class="rounded-full border border-white/50 px-7 py-3 text-sm text-white transition hover:bg-white/15 mx550:hidden">Custom order</a>
+          </div>
+        </div>
+      </div>
+      <!-- اسلاید 4 -->
+      <div class="swiper-slide relative">
+        <img src="./img/sofatable.jpg" alt="Zarrin collection" data-swiper-parallax-x="8%" class="absolute inset-y-0 -inset-x-[8%] w-[116%] max-w-none h-full object-cover" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/40 to-transparent mx767:from-black/80 mx767:via-black/50 mx767:to-black/20"></div>
+        <div class="relative h-full flex flex-col justify-center gap-4 px-[clamp(24px,6vw,90px)] max-w-[640px] text-white mx767:justify-end mx767:pb-28" data-swiper-parallax="-120">
+          <span class="self-start rounded-full bg-(--accent) px-4 py-1 text-xs">Limited</span>
+          <h1 class="text-[clamp(34px,5vw,64px)] font-bold leading-tight">Zarrin<small class="block text-[.4em] font-normal opacity-80 mt-1">Sofa and coffee table</small></h1>
+          <p class="text-[15px] leading-8 opacity-85 mx767:text-sm mx767:leading-7">A glossy coffee table on a golden base that shines next to any sofa.</p>
+          <div class="flex gap-3 mt-2">
+            <a href="en/product.html" class="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:-translate-y-0.5 hover:shadow-xl">View collection</a>
+            <a href="en/custom-order.html" class="rounded-full border border-white/50 px-7 py-3 text-sm text-white transition hover:bg-white/15 mx550:hidden">Custom order</a>
+          </div>
+        </div>
+      </div>
+      <!-- اسلاید 5 -->
+      <div class="swiper-slide relative">
+        <img src="./img/kitchen.webp" alt="Avin collection" data-swiper-parallax-x="8%" class="absolute inset-y-0 -inset-x-[8%] w-[116%] max-w-none h-full object-cover" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/40 to-transparent mx767:from-black/80 mx767:via-black/50 mx767:to-black/20"></div>
+        <div class="relative h-full flex flex-col justify-center gap-4 px-[clamp(24px,6vw,90px)] max-w-[640px] text-white mx767:justify-end mx767:pb-28" data-swiper-parallax="-120">
+          <span class="self-start rounded-full bg-(--accent) px-4 py-1 text-xs">Made to order</span>
+          <h1 class="text-[clamp(34px,5vw,64px)] font-bold leading-tight">Avin<small class="block text-[.4em] font-normal opacity-80 mt-1">Modern kitchen</small></h1>
+          <p class="text-[15px] leading-8 opacity-85 mx767:text-sm mx767:leading-7">High-gloss cabinets in your dimensions, from design to installation.</p>
+          <div class="flex gap-3 mt-2">
+            <a href="en/product.html" class="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:-translate-y-0.5 hover:shadow-xl">View collection</a>
+            <a href="en/custom-order.html" class="rounded-full border border-white/50 px-7 py-3 text-sm text-white transition hover:bg-white/15 mx550:hidden">Custom order</a>
+          </div>
+        </div>
+      </div>
+            </div>
+
+            <!-- تب‌های کالکشن + نوار پیشرفت (پایین بنر) -->
+            <div class="absolute inset-x-0 bottom-0 z-10 flex gap-3 p-5 mx767:gap-2 mx767:p-3">
+      <!-- تب 1: نوار پیشرفت با رویداد autoplayTimeLeft پر می‌شود -->
+      <button type="button" class="col-tab group relative flex-1 min-w-0 overflow-hidden rounded-xl border border-white/20 bg-black/35 px-4 py-3 text-start text-white backdrop-blur-md transition hover:bg-black/55 data-active:bg-black/60 data-active:border-white/50 mx767:px-2 mx767:py-2" aria-label="Sepideh">
+        <b class="block truncate text-sm font-medium">Sepideh</b>
+        <small class="block truncate text-[11px] opacity-70 mx767:hidden">Classic living room set</small>
+        <span class="absolute inset-x-0 bottom-0 h-[5px] bg-white/25"><i class="col-bar block h-full w-full origin-right scale-x-0 rounded-full bg-(--accent)"></i></span>
+      </button>
+      <!-- تب 2: نوار پیشرفت با رویداد autoplayTimeLeft پر می‌شود -->
+      <button type="button" class="col-tab group relative flex-1 min-w-0 overflow-hidden rounded-xl border border-white/20 bg-black/35 px-4 py-3 text-start text-white backdrop-blur-md transition hover:bg-black/55 data-active:bg-black/60 data-active:border-white/50 mx767:px-2 mx767:py-2" aria-label="Choobrose">
+        <b class="block truncate text-sm font-medium">Choobrose</b>
+        <small class="block truncate text-[11px] opacity-70 mx767:hidden">TV wall and console</small>
+        <span class="absolute inset-x-0 bottom-0 h-[5px] bg-white/25"><i class="col-bar block h-full w-full origin-right scale-x-0 rounded-full bg-(--accent)"></i></span>
+      </button>
+      <!-- تب 3: نوار پیشرفت با رویداد autoplayTimeLeft پر می‌شود -->
+      <button type="button" class="col-tab group relative flex-1 min-w-0 overflow-hidden rounded-xl border border-white/20 bg-black/35 px-4 py-3 text-start text-white backdrop-blur-md transition hover:bg-black/55 data-active:bg-black/60 data-active:border-white/50 mx767:px-2 mx767:py-2" aria-label="Setareh">
+        <b class="block truncate text-sm font-medium">Setareh</b>
+        <small class="block truncate text-[11px] opacity-70 mx767:hidden">Kids' room</small>
+        <span class="absolute inset-x-0 bottom-0 h-[5px] bg-white/25"><i class="col-bar block h-full w-full origin-right scale-x-0 rounded-full bg-(--accent)"></i></span>
+      </button>
+      <!-- تب 4: نوار پیشرفت با رویداد autoplayTimeLeft پر می‌شود -->
+      <button type="button" class="col-tab group relative flex-1 min-w-0 overflow-hidden rounded-xl border border-white/20 bg-black/35 px-4 py-3 text-start text-white backdrop-blur-md transition hover:bg-black/55 data-active:bg-black/60 data-active:border-white/50 mx767:px-2 mx767:py-2" aria-label="Zarrin">
+        <b class="block truncate text-sm font-medium">Zarrin</b>
+        <small class="block truncate text-[11px] opacity-70 mx767:hidden">Sofa and coffee table</small>
+        <span class="absolute inset-x-0 bottom-0 h-[5px] bg-white/25"><i class="col-bar block h-full w-full origin-right scale-x-0 rounded-full bg-(--accent)"></i></span>
+      </button>
+      <!-- تب 5: نوار پیشرفت با رویداد autoplayTimeLeft پر می‌شود -->
+      <button type="button" class="col-tab group relative flex-1 min-w-0 overflow-hidden rounded-xl border border-white/20 bg-black/35 px-4 py-3 text-start text-white backdrop-blur-md transition hover:bg-black/55 data-active:bg-black/60 data-active:border-white/50 mx767:px-2 mx767:py-2" aria-label="Avin">
+        <b class="block truncate text-sm font-medium">Avin</b>
+        <small class="block truncate text-[11px] opacity-70 mx767:hidden">Modern kitchen</small>
+        <span class="absolute inset-x-0 bottom-0 h-[5px] bg-white/25"><i class="col-bar block h-full w-full origin-right scale-x-0 rounded-full bg-(--accent)"></i></span>
+      </button>
+            </div>
+
+            <!-- فلش‌ها -->
+            <button type="button" class="col-prev absolute right-5 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-(--accent) mx1023:hidden" aria-label="Previous">→</button>
+            <button type="button" class="col-next absolute left-5 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-(--accent) mx1023:hidden" aria-label="Next">←</button>
+          </div>
+        </section>
+
+        <!-- 03 شبکه‌ی کالکشن‌ها -->
+        <section class="mx-auto w-[min(1400px,calc(100%_-_70px))] py-20 mx900:w-[calc(100%_-_28px)] mx900:py-12" id="collections">
+          <div class="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <small class="text-xs tracking-widest text-(--accent)">MERGEN / COLLECTIONS</small>
+              <h2 class="mt-2 text-[clamp(26px,3.5vw,40px)] font-bold text-ink">All collections</h2>
+            </div>
+            <p class="max-w-md text-sm leading-7 text-soft mx767:hidden">Collection names and photos are samples and will be replaced with real products later.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-6 mx1023:grid-cols-2 mx600:grid-cols-1">
+      <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+        <div class="aspect-[4/3] overflow-hidden bg-white"><img src="./img/mobl7.webp" alt="Sepideh collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+        <div class="flex items-center justify-between p-5">
+          <div><small class="text-xs text-soft">L-shaped sofa · 12 pieces</small><h3 class="mt-1 text-lg font-bold text-ink">Sepideh collection</h3></div>
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition group-hover:bg-(--accent) group-hover:text-white group-hover:border-transparent">←</span>
+        </div>
+      </a>
+      <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+        <div class="aspect-[4/3] overflow-hidden bg-white"><img src="./img/bed5.jpg" alt="Balout collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+        <div class="flex items-center justify-between p-5">
+          <div><small class="text-xs text-soft">Bedroom set · 8 pieces</small><h3 class="mt-1 text-lg font-bold text-ink">Balout collection</h3></div>
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition group-hover:bg-(--accent) group-hover:text-white group-hover:border-transparent">←</span>
+        </div>
+      </a>
+      <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+        <div class="aspect-[4/3] overflow-hidden bg-white"><img src="./img/dining1.jpg" alt="Shemshad collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+        <div class="flex items-center justify-between p-5">
+          <div><small class="text-xs text-soft">Dining table · 6 pieces</small><h3 class="mt-1 text-lg font-bold text-ink">Shemshad collection</h3></div>
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition group-hover:bg-(--accent) group-hover:text-white group-hover:border-transparent">←</span>
+        </div>
+      </a>
+      <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+        <div class="aspect-[4/3] overflow-hidden bg-white"><img src="./img/dining5.jpg" alt="Morvarid collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+        <div class="flex items-center justify-between p-5">
+          <div><small class="text-xs text-soft">Oval dining set · 5 pieces</small><h3 class="mt-1 text-lg font-bold text-ink">Morvarid collection</h3></div>
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition group-hover:bg-(--accent) group-hover:text-white group-hover:border-transparent">←</span>
+        </div>
+      </a>
+      <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+        <div class="aspect-[4/3] overflow-hidden bg-white"><img src="./img/bed1.jpg" alt="Arghavan collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+        <div class="flex items-center justify-between p-5">
+          <div><small class="text-xs text-soft">Cream bedroom set · 9 pieces</small><h3 class="mt-1 text-lg font-bold text-ink">Arghavan collection</h3></div>
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition group-hover:bg-(--accent) group-hover:text-white group-hover:border-transparent">←</span>
+        </div>
+      </a>
+      <a href="en/product.html" class="group overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,.25)]">
+        <div class="aspect-[4/3] overflow-hidden bg-white"><img src="./img/mobl1.jpg" alt="Niloufar collection" loading="lazy" class="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"></div>
+        <div class="flex items-center justify-between p-5">
+          <div><small class="text-xs text-soft">Furniture set · 7 pieces</small><h3 class="mt-1 text-lg font-bold text-ink">Niloufar collection</h3></div>
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition group-hover:bg-(--accent) group-hover:text-white group-hover:border-transparent">←</span>
+        </div>
+      </a>
+          </div>
+        </section>
+
+        <!-- 04 خرید از روی اتاق — اسلایدر Swiper (افکت creative) با نقطه‌های داغ؛ روی + بزنید تا کارت محصول باز شود -->
+        <section class="mx-auto mb-24 w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)]" id="shop-room">
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <small class="text-xs tracking-[.3em] text-(--accent)">SHOP THE ROOM</small>
+              <h2 class="mt-2 text-[clamp(24px,3.5vw,40px)] font-bold text-ink">See the room, buy its pieces.</h2>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="room-tab rounded-full border border-line px-5 py-2 text-[13px] text-soft transition data-active:border-(--accent) data-active:bg-(--accent) data-active:text-white" data-active>Living room</button>
+              <button type="button" class="room-tab rounded-full border border-line px-5 py-2 text-[13px] text-soft transition data-active:border-(--accent) data-active:bg-(--accent) data-active:text-white">Bedroom</button>
+            </div>
+          </div>
+          <div id="colRooms" class="swiper overflow-hidden rounded-3xl border border-line">
+            <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="relative aspect-[3/2] overflow-hidden">
+                <img src="./img/livingroom.jpg" alt="Living room" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+              <div class="col-pin group/pin contents" style="--x:36%;--y:59%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Sepideh three-seater sofa"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Sepideh three-seater sofa</b>
+                  <small class="mt-1 block text-[11px] text-soft">48,500,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              <div class="col-pin group/pin contents" style="--x:51%;--y:73%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Choobrose coffee table"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Choobrose coffee table</b>
+                  <small class="mt-1 block text-[11px] text-soft">12,800,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              <div class="col-pin group/pin contents" style="--x:56%;--y:87%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Setareh armchair"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Setareh armchair</b>
+                  <small class="mt-1 block text-[11px] text-soft">16,200,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              <div class="col-pin group/pin contents" style="--x:12%;--y:73%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Zarrin TV unit"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Zarrin TV unit</b>
+                  <small class="mt-1 block text-[11px] text-soft">19,900,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="relative aspect-[3/2] overflow-hidden">
+                <img src="./img/bedroom.webp" alt="Bedroom" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+              <div class="col-pin group/pin contents" style="--x:33%;--y:55%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Avin double bed"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Avin double bed</b>
+                  <small class="mt-1 block text-[11px] text-soft">34,000,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              <div class="col-pin group/pin contents" style="--x:71%;--y:30%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Balout fitted wardrobe"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Balout fitted wardrobe</b>
+                  <small class="mt-1 block text-[11px] text-soft">41,500,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              <div class="col-pin group/pin contents" style="--x:8%;--y:65%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Morvarid nightstand"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Morvarid nightstand</b>
+                  <small class="mt-1 block text-[11px] text-soft">4,600,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              <div class="col-pin group/pin contents" style="--x:86%;--y:47%">
+                <button type="button" class="col-dot absolute left-(--x) top-(--y) z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-[13px] text-[#17251F] shadow-[0_6px_24px_rgba(0,0,0,.35)] transition group-data-open/pin:rotate-45 group-data-open/pin:bg-(--accent) group-data-open/pin:text-white" aria-label="Arghavan dressing table"><span class="absolute inset-0 animate-ping rounded-full bg-white/60 group-data-open/pin:hidden"></span><i class="fa-solid fa-plus relative"></i></button>
+                <a href="en/product.html" class="pointer-events-none invisible absolute left-(--x) bottom-[calc(100%-var(--y)+24px)] z-20 w-48 -translate-x-1/2 translate-y-2 rounded-xl bg-surface p-3 text-right opacity-0 shadow-[0_20px_60px_rgba(0,0,0,.4)] transition group-data-open/pin:pointer-events-auto group-data-open/pin:visible group-data-open/pin:translate-y-0 group-data-open/pin:opacity-100 mx767:left-3 mx767:right-3 mx767:bottom-3 mx767:w-auto mx767:translate-x-0">
+                  <b class="block text-[13px] text-ink">Arghavan dressing table</b>
+                  <small class="mt-1 block text-[11px] text-soft">11,200,000 Toman</small>
+                  <span class="mt-2 block text-[12px] text-(--accent)">View product →</span>
+                </a>
+              </div>
+              </div>
+            </div>
+            </div>
+          </div>
+          <p class="mt-3 text-center text-xs text-soft">Room layouts are samples and will be replaced with photos of real MERGEN projects.</p>
+        </section>
+
+        <!-- 05 دعوت به سفارش اختصاصی -->
+        <section class="mx-auto mb-24 w-[min(1400px,calc(100%_-_70px))] mx900:w-[calc(100%_-_28px)]" id="contact">
+          <div class="relative overflow-hidden rounded-3xl bg-[#0b1511] px-10 py-16 text-center text-white mx767:px-5 mx767:py-12">
+            <img src="./img/showroom.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-30">
+            <div class="relative">
+              <h2 class="text-[clamp(24px,3.5vw,40px)] font-bold">Shall we build your design?</h2>
+              <p class="mx-auto mt-3 max-w-xl text-sm leading-8 opacity-80">Tell us the dimensions, material and colour you want; the MERGEN CNC workshop in Gonbad-e Kavus will build it for you.</p>
+              <a href="en/custom-order.html" class="mt-7 inline-block rounded-full bg-(--accent) px-9 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:shadow-xl">Place a custom order</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 FOOTER (کپی از index.html) -->
+        <script src="./js/shared/layout-footer.js"></script>
+    </main>
+    <small class="c-small-4">We answer during working hours</small>
+</span><em class="c-em">←</em></a></div></div>
+
+<script src="./js/vendor/swiper-bundle.min.js"></script>
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/pages/collection.js"></script>
+<script src="./js/core/start.js"></script>
+</body>
+
+</html>

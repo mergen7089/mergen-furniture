@@ -44,7 +44,7 @@ try {
       const value = type => form.querySelector(`input[type="${type}"]`).value;
       try {
         await mgApi('register', { name: value('text'), phone: value('tel'), email: value('email'), password: password.value });
-        location.href = 'index.html';
+        location.href = mgUrl('index.html');
       } catch (err) { show(err.message); }
     });
 

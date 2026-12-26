@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html data-page="custom-order" class="scroll-smooth" dir="ltr" lang="en">
+
+<head>
+<base href="../">
+<script src="./js/core/i18n.js"></script>
+<script src="./js/core/en.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Custom order | MERGEN Furniture</title>
+    <meta content="Custom furniture, bedroom sets, cabinets and interiors, designed and built in the MERGEN CNC workshop." name="description">
+    <link href="./css/style.css" rel="stylesheet">
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+    <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./css/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+<script src="./js/core/theme-init.js"></script>
+</head>
+
+<body>
+    <!-- 01 HEADER (کپی از index.html؛ با Laravel به پارشیال Blade تبدیل می‌شود) -->
+        <script src="./js/shared/layout-header.js"></script>
+    <main id="top">
+
+        <!-- 02 HERO -->
+        <section class="relative isolate flex h-[min(760px,calc(100svh_-_94px))] min-h-[560px] items-center overflow-hidden text-white">
+          <img src="./img/bedroom.webp" alt="" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover">
+          <div class="absolute inset-0 -z-10 bg-[linear-gradient(270deg,rgba(4,12,9,.96)_0%,rgba(4,12,9,.78)_39%,rgba(4,12,9,.18)_100%)] max-[900px]:bg-[linear-gradient(0deg,rgba(4,12,9,.9),rgba(4,12,9,.38))]"></div>
+          <div class="mx-auto w-[min(1320px,calc(100%_-_64px))] max-[900px]:w-[min(calc(100%_-_40px),720px)] max-[600px]:w-[calc(100%_-_36px)] relative">
+            <div class="max-w-[690px] py-[90px] max-[600px]:py-14">
+              <div class="text-[10px] tracking-[.24em] text-(--accent)">MERGEN / BESPOKE DESIGN</div>
+              <h1 class="my-6 text-[clamp(46px,7.2vw,100px)] font-light leading-[1.23] tracking-[-.045em]">For your space,<br><em class="not-italic text-(--accent)">a signature of its own.</em></h1>
+              <p class="max-w-[490px] text-[14px] leading-[2.3] text-white/70 max-[600px]:text-[12px]">From the first idea to the last construction detail, we design a product that fits your space, taste and way of life.</p>
+              <a class="group mt-8 inline-flex items-center gap-[22px] text-[12px] text-white no-underline" href="#project-type"><span class="h-px w-[55px] bg-(--accent) transition-all duration-300 group-hover:w-[90px]"></span><span>Start your custom design</span><i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 انتخاب نوع پروژه (Swiper) -->
+        <section class="overflow-x-clip py-[125px] max-[900px]:py-[85px] bg-surface" id="project-type">
+          <div class="mx-auto w-[min(1320px,calc(100%_-_64px))] max-[900px]:w-[min(calc(100%_-_40px),720px)] max-[600px]:w-[calc(100%_-_36px)]">
+            <div class="mb-[55px] flex items-end justify-between gap-[30px] max-[600px]:mb-8 max-[600px]:block">
+              <div><div class="text-[10px] tracking-[.24em] text-(--accent)">01 / DEFINE YOUR PROJECT</div><h2 class="mt-[15px] text-[clamp(34px,4.5vw,62px)] leading-[1.35] tracking-[-.04em]">Where do we start?</h2></div>
+              <p class="max-w-[370px] text-[12px] leading-[2.2] text-soft max-[600px]:mt-5">Choose your project type. This is only the start of the conversation; details and dimensions are set in the next step.</p>
+            </div>
+            <div class="swiper co-category-swiper !overflow-visible">
+              <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <button class="group relative block h-[420px] w-full cursor-pointer overflow-hidden bg-surface text-start max-[900px]:h-[380px] max-[600px]:h-[340px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[35%] after:bottom-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.8),transparent)] after:content-['']" type="button" data-project="مبلمان و نشیمن" aria-pressed="true" data-selected>
+                <img src="./img/livingroom.jpg" alt="Furniture and living" loading="lazy" class="h-full w-full object-cover brightness-[.72] transition duration-700 group-hover:scale-[1.06] group-hover:brightness-50 group-data-selected:scale-[1.06] group-data-selected:brightness-50">
+                <span class="absolute top-5 left-5 z-[3] grid size-[34px] place-items-center rounded-full border border-white/50 text-white opacity-0 transition group-data-selected:border-(--accent) group-data-selected:bg-(--accent) group-data-selected:text-[#07100d] group-data-selected:opacity-100"><i class="fa-solid fa-check"></i></span>
+                <span class="absolute inset-x-7 bottom-7 z-[2] text-white"><span class="text-[10px] tracking-[.2em] text-[#c9b58f]">01 / LIVING</span><h3 class="mt-3 mb-1.5 text-[25px]">Furniture and living</h3><p class="text-[10px] text-white/65">Sofas, chairs and living room space</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="group relative block h-[420px] w-full cursor-pointer overflow-hidden bg-surface text-start max-[900px]:h-[380px] max-[600px]:h-[340px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[35%] after:bottom-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.8),transparent)] after:content-['']" type="button" data-project="سرویس خواب" aria-pressed="false">
+                <img src="./img/bedroom.webp" alt="Bedroom sets" loading="lazy" class="h-full w-full object-cover brightness-[.72] transition duration-700 group-hover:scale-[1.06] group-hover:brightness-50 group-data-selected:scale-[1.06] group-data-selected:brightness-50">
+                <span class="absolute top-5 left-5 z-[3] grid size-[34px] place-items-center rounded-full border border-white/50 text-white opacity-0 transition group-data-selected:border-(--accent) group-data-selected:bg-(--accent) group-data-selected:text-[#07100d] group-data-selected:opacity-100"><i class="fa-solid fa-check"></i></span>
+                <span class="absolute inset-x-7 bottom-7 z-[2] text-white"><span class="text-[10px] tracking-[.2em] text-[#c9b58f]">02 / BEDROOM</span><h3 class="mt-3 mb-1.5 text-[25px]">Bedroom sets</h3><p class="text-[10px] text-white/65">Bed, nightstand and dressing table</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="group relative block h-[420px] w-full cursor-pointer overflow-hidden bg-surface text-start max-[900px]:h-[380px] max-[600px]:h-[340px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[35%] after:bottom-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.8),transparent)] after:content-['']" type="button" data-project="کابینت و آشپزخانه" aria-pressed="false">
+                <img src="./img/kitchen.webp" alt="Cabinets and kitchen" loading="lazy" class="h-full w-full object-cover brightness-[.72] transition duration-700 group-hover:scale-[1.06] group-hover:brightness-50 group-data-selected:scale-[1.06] group-data-selected:brightness-50">
+                <span class="absolute top-5 left-5 z-[3] grid size-[34px] place-items-center rounded-full border border-white/50 text-white opacity-0 transition group-data-selected:border-(--accent) group-data-selected:bg-(--accent) group-data-selected:text-[#07100d] group-data-selected:opacity-100"><i class="fa-solid fa-check"></i></span>
+                <span class="absolute inset-x-7 bottom-7 z-[2] text-white"><span class="text-[10px] tracking-[.2em] text-[#c9b58f]">03 / KITCHEN</span><h3 class="mt-3 mb-1.5 text-[25px]">Cabinets and kitchen</h3><p class="text-[10px] text-white/65">Design and build of functional space</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="group relative block h-[420px] w-full cursor-pointer overflow-hidden bg-surface text-start max-[900px]:h-[380px] max-[600px]:h-[340px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[35%] after:bottom-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.8),transparent)] after:content-['']" type="button" data-project="میز و کنسول" aria-pressed="false">
+                <img src="./img/console5.jpg" alt="Tables and consoles" loading="lazy" class="h-full w-full object-cover brightness-[.72] transition duration-700 group-hover:scale-[1.06] group-hover:brightness-50 group-data-selected:scale-[1.06] group-data-selected:brightness-50">
+                <span class="absolute top-5 left-5 z-[3] grid size-[34px] place-items-center rounded-full border border-white/50 text-white opacity-0 transition group-data-selected:border-(--accent) group-data-selected:bg-(--accent) group-data-selected:text-[#07100d] group-data-selected:opacity-100"><i class="fa-solid fa-check"></i></span>
+                <span class="absolute inset-x-7 bottom-7 z-[2] text-white"><span class="text-[10px] tracking-[.2em] text-[#c9b58f]">04 / OBJECTS</span><h3 class="mt-3 mb-1.5 text-[25px]">Tables and consoles</h3><p class="text-[10px] text-white/65">Signature, functional pieces</p></span>
+              </button>
+            </div>
+            <div class="swiper-slide">
+              <button class="group relative block h-[420px] w-full cursor-pointer overflow-hidden bg-surface text-start max-[900px]:h-[380px] max-[600px]:h-[340px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[35%] after:bottom-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.8),transparent)] after:content-['']" type="button" data-project="دکوراسیون داخلی" aria-pressed="false">
+                <img src="./img/interior.webp" alt="Interior decoration" loading="lazy" class="h-full w-full object-cover brightness-[.72] transition duration-700 group-hover:scale-[1.06] group-hover:brightness-50 group-data-selected:scale-[1.06] group-data-selected:brightness-50">
+                <span class="absolute top-5 left-5 z-[3] grid size-[34px] place-items-center rounded-full border border-white/50 text-white opacity-0 transition group-data-selected:border-(--accent) group-data-selected:bg-(--accent) group-data-selected:text-[#07100d] group-data-selected:opacity-100"><i class="fa-solid fa-check"></i></span>
+                <span class="absolute inset-x-7 bottom-7 z-[2] text-white"><span class="text-[10px] tracking-[.2em] text-[#c9b58f]">05 / INTERIOR</span><h3 class="mt-3 mb-1.5 text-[25px]">Interior decoration</h3><p class="text-[10px] text-white/65">A coordinated design for the whole space</p></span>
+              </button>
+            </div>
+              </div>
+              <div class="mt-[25px] flex gap-2.5 [direction:ltr]">
+                <button class="co-prev size-[43px] cursor-pointer rounded-full border border-line bg-transparent transition hover:border-(--accent) hover:text-(--accent)" type="button" aria-label="Previous"><i class="fa-solid fa-arrow-right"></i></button>
+                <button class="co-next size-[43px] cursor-pointer rounded-full border border-line bg-transparent transition hover:border-(--accent) hover:text-(--accent)" type="button" aria-label="Next"><i class="fa-solid fa-arrow-left"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 مراحل همکاری -->
+        <section class="py-[125px] max-[900px]:py-[85px]" id="process">
+          <div class="mx-auto w-[min(1320px,calc(100%_-_64px))] max-[900px]:w-[min(calc(100%_-_40px),720px)] max-[600px]:w-[calc(100%_-_36px)]">
+            <div class="mb-[55px] flex items-end justify-between gap-[30px] max-[600px]:mb-8 max-[600px]:block">
+              <div><div class="text-[10px] tracking-[.24em] text-(--accent)">02 / THE PROCESS</div><h2 class="mt-[15px] text-[clamp(34px,4.5vw,62px)] leading-[1.35] tracking-[-.04em]">Idea, design,<br>build.</h2></div>
+              <p class="max-w-[370px] text-[12px] leading-[2.2] text-soft max-[600px]:mt-5">Working together should be clear and easy to follow. Each step moves forward with your agreement, and details are reviewed before the next one.</p>
+            </div>
+            <div class="grid grid-cols-3 border-y border-line max-[600px]:grid-cols-1">
+          <article class="relative min-h-[230px] border-l border-line py-[38px] pr-[30px] pb-10 pl-[34px] last:border-l-0 max-[600px]:min-h-0 max-[600px]:border-l-0 max-[600px]:border-b max-[600px]:px-2.5 max-[600px]:py-[27px] max-[600px]:last:border-b-0"><span class="text-[11px] tracking-[.18em] text-(--accent)">01 — DISCOVER</span><h3 class="mt-8 mb-3 text-xl max-[600px]:mt-4 max-[600px]:mb-2">Understanding the need and space</h3><p class="max-w-[270px] text-[11px] leading-[2.2] text-soft">We talk about use, dimensions, limits of the space and the picture you have in mind.</p></article>
+          <article class="relative min-h-[230px] border-l border-line py-[38px] pr-[30px] pb-10 pl-[34px] last:border-l-0 max-[600px]:min-h-0 max-[600px]:border-l-0 max-[600px]:border-b max-[600px]:px-2.5 max-[600px]:py-[27px] max-[600px]:last:border-b-0"><span class="text-[11px] tracking-[.18em] text-(--accent)">02 — DESIGN</span><h3 class="mt-8 mb-3 text-xl max-[600px]:mt-4 max-[600px]:mb-2">Design and material selection</h3><p class="max-w-[270px] text-[11px] leading-[2.2] text-soft">Form, proportions, colour and suggested materials are reviewed so the build path is clear.</p></article>
+          <article class="relative min-h-[230px] border-l border-line py-[38px] pr-[30px] pb-10 pl-[34px] last:border-l-0 max-[600px]:min-h-0 max-[600px]:border-l-0 max-[600px]:border-b max-[600px]:px-2.5 max-[600px]:py-[27px] max-[600px]:last:border-b-0"><span class="text-[11px] tracking-[.18em] text-(--accent)">03 — CRAFT</span><h3 class="mt-8 mb-3 text-xl max-[600px]:mt-4 max-[600px]:mb-2">Build and delivery</h3><p class="max-w-[270px] text-[11px] leading-[2.2] text-soft">After final approval of details and estimate, the project moves to production and quality control.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 فرم سه‌مرحله‌ای -->
+        <section class="py-[125px] max-[900px]:py-[85px] bg-surface" id="brief">
+          <div class="mx-auto w-[min(1320px,calc(100%_-_64px))] max-[900px]:w-[min(calc(100%_-_40px),720px)] max-[600px]:w-[calc(100%_-_36px)] grid grid-cols-[.78fr_1.22fr] items-start gap-[8%] max-[900px]:grid-cols-1 max-[900px]:gap-[45px]">
+            <aside>
+              <div class="text-[10px] tracking-[.24em] text-(--accent)">03 / YOUR BRIEF</div>
+              <h2 class="my-5 text-[clamp(38px,4.5vw,64px)] leading-[1.35]">Share the details of your idea with us.</h2>
+              <p class="max-w-[340px] text-[12px] leading-[2.4] text-soft">Not everything needs to be exact and final from the start. Basic information helps us begin the conversation in the right place.</p>
+              <div class="mt-[55px] flex items-center gap-[15px] border-t border-line pt-[22px] text-[10px] text-soft max-[900px]:mt-6"><i class="fa-regular fa-lightbulb text-xl text-(--accent)"></i><span>If you have a photo or sample of something you like, add it in step two.</span></div>
+            </aside>
+
+            <div class="border border-line bg-bg p-[clamp(24px,4vw,52px)] shadow-[0_30px_90px_rgba(0,0,0,.18)] max-[600px]:px-[17px] max-[600px]:py-[22px]">
+              <div class="mb-4 flex items-center justify-between text-[10px] text-soft"><span id="stepLabel">Step 1 of 3</span><span id="stepPercent">33%</span></div>
+              <div class="mb-10 h-0.5 bg-line"><div class="h-full w-1/3 bg-(--accent) transition-[width] duration-[350ms]" id="progressBar"></div></div>
+
+              <form id="customOrderForm" novalidate>
+                <section class="hidden data-active:block animate-[co-fade_.35s_ease]" data-step="1" data-active>
+                  <h3 class="mb-2 text-2xl">About the project</h3>
+                  <p class="mb-[30px] text-[11px] leading-8 text-soft">First, choose the project type and your preferred style.</p>
+                  <div class="mb-6">
+                    <label class="mb-[9px] block text-[10px] text-soft">Project type</label>
+                    <div class="flex flex-wrap gap-[9px]" id="projectChoices">
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="project" id="p1" value="مبلمان و نشیمن" checked><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="p1">Furniture and living</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="project" id="p2" value="سرویس خواب"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="p2">Bedroom sets</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="project" id="p3" value="کابینت و آشپزخانه"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="p3">Cabinets and kitchen</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="project" id="p4" value="میز و کنسول"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="p4">Tables and consoles</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="project" id="p5" value="دکوراسیون داخلی"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="p5">Interior decoration</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="project" id="p6" value="سایر"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="p6">Other</label></span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="mb-[9px] block text-[10px] text-soft" for="style">Preferred style</label>
+                    <select class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="style" name="style">
+                      <option value="">Not sure yet</option><option>Modern and minimal</option><option>Contemporary and luxury</option><option>Neoclassical</option><option>Industrial</option><option>Custom design with no particular style</option>
+                    </select>
+                  </div>
+                </section>
+
+                <section class="hidden data-active:block animate-[co-fade_.35s_ease]" data-step="2">
+                  <h3 class="mb-2 text-2xl">Dimensions and details</h3>
+                  <p class="mb-[30px] text-[11px] leading-8 text-soft">Enter whatever information you have for now; leave unknowns blank.</p>
+                  <div class="grid grid-cols-2 gap-x-4 gap-y-5 max-[600px]:grid-cols-1">
+                    <div class=""><label class="mb-[9px] block text-[10px] text-soft" for="dimensions">Approximate dimensions</label><input class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="dimensions" name="dimensions" placeholder="e.g. 240 × 180 cm" ></div>
+                    <div class=""><label class="mb-[9px] block text-[10px] text-soft" for="material">Preferred material or colour</label><input class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="material" name="material" placeholder="e.g. walnut wood, dark green…" ></div>
+                    <div class="col-span-full"><label class="mb-[9px] block text-[10px] text-soft">Approximate budget level</label><div class="flex flex-wrap gap-[9px]">
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="budget" id="b1" value="اقتصادی"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="b1">Economy</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="budget" id="b2" value="متوسط"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="b2">Mid-range</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="budget" id="b3" value="ویژه"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="b3">Premium</label></span>
+                  <span class="relative"><input class="peer pointer-events-none absolute opacity-0" type="radio" name="budget" id="b4" value="نیاز به مشاوره"><label class="block cursor-pointer border border-line px-4 py-[11px] text-[10px] text-soft transition peer-checked:border-(--accent) peer-checked:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] peer-checked:text-(--accent)" for="b4">Need advice</label></span>
+                    </div></div>
+                    <div class="col-span-full"><label class="mb-[9px] block text-[10px] text-soft" for="description">Additional notes</label><textarea class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65 min-h-[115px] resize-y" id="description" name="description" placeholder="What matters to you? Write about the space, use or details of your idea…"></textarea></div>
+                    <div class="col-span-full">
+                      <label class="mb-[9px] block text-[10px] text-soft">Reference image (optional)</label>
+                      <label class="flex cursor-pointer items-center gap-3.5 border border-dashed border-line p-5 text-[10px] text-soft" for="referenceFile"><i class="fa-solid fa-paperclip text-xl text-(--accent)"></i><span>Click to choose an image <small class="mt-[5px] block opacity-65">JPG, PNG or WEBP — up to 8 MB</small></span><input class="hidden" type="file" id="referenceFile" name="referenceFile" accept="image/jpeg,image/png,image/webp"></label>
+                      <div class="mt-2 text-[10px] text-(--accent)" id="fileName"></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="hidden data-active:block animate-[co-fade_.35s_ease]" data-step="3">
+                  <h3 class="mb-2 text-2xl">Contact</h3>
+                  <p class="mb-[30px] text-[11px] leading-8 text-soft">Enter your contact details so we can reach you for an initial review of the project.</p>
+                  <div class="grid grid-cols-2 gap-x-4 gap-y-5 max-[600px]:grid-cols-1">
+                    <div class=""><label class="mb-[9px] block text-[10px] text-soft" for="fullName">Full name *</label><input class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="fullName" name="fullName" placeholder="Your name" autocomplete="name" required></div>
+                    <div class=""><label class="mb-[9px] block text-[10px] text-soft" for="phone">Phone number *</label><input class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="phone" name="phone" placeholder="09xxxxxxxxx" inputmode="tel" autocomplete="tel" required></div>
+                    <div class=""><label class="mb-[9px] block text-[10px] text-soft" for="city">Project city</label><input class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="city" name="city" placeholder="e.g. Gonbad-e Kavus" ></div>
+                    <div><label class="mb-[9px] block text-[10px] text-soft" for="contactTime">Best time to call</label><select class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="contactTime" name="contactTime"><option value="">Any time</option><option>Morning</option><option>Noon</option><option>Evening</option></select></div>
+                    <div class="col-span-full"><label class="mb-[9px] block text-[10px] text-soft" for="email">Email (optional)</label><input class="w-full border border-line bg-surface px-[15px] py-3.5 text-[12px] text-ink outline-none transition focus:border-(--accent) placeholder:text-soft/65" id="email" name="email" placeholder="name@example.com" type="email" autocomplete="email"></div>
+                  </div>
+                </section>
+
+                <div class="mt-[15px] min-h-5 text-[10px] text-[#d96c58]" id="formError" role="alert"></div>
+                <div class="mt-[25px] flex items-center justify-between gap-2.5 border-t border-line pt-[23px]">
+                  <button class="min-w-[145px] rounded-full duration-500 cursor-pointer border border-line bg-transparent px-6 py-3.5 text-[11px] text-ink transition hover:-translate-y-0.5 hover:border-(--accent) hover:bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-35 max-[600px]:min-w-0 max-[600px]:px-4 max-[600px]:py-[13px]" type="button" id="prevStep" disabled>Previous step</button>
+                  <button class="min-w-[145px] rounded-full duration-500 cursor-pointer border border-(--accent) bg-(--accent) px-6 py-3.5 text-[11px] text-[#07100d] transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_10px_30px_color-mix(in_srgb,var(--accent)_35%,transparent)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-35 max-[600px]:min-w-0 max-[600px]:px-4 max-[600px]:py-[13px]" type="button" id="nextStep">Continue <i class="fa-solid fa-arrow-left mr-2.5"></i></button>
+                  <button class="min-w-[145px] rounded-full duration-500 cursor-pointer border border-(--accent) bg-(--accent) px-6 py-3.5 text-[11px] text-[#07100d] transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_10px_30px_color-mix(in_srgb,var(--accent)_35%,transparent)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-35 max-[600px]:min-w-0 max-[600px]:px-4 max-[600px]:py-[13px]" type="submit" id="submitBrief" hidden>Submit request preview <i class="fa-solid fa-check mr-2.5"></i></button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 پرسش‌های متداول -->
+        <section class="py-[125px] max-[900px]:py-[85px]" id="faq">
+          <div class="mx-auto w-[min(1320px,calc(100%_-_64px))] max-[900px]:w-[min(calc(100%_-_40px),720px)] max-[600px]:w-[calc(100%_-_36px)] grid grid-cols-[.8fr_1.2fr] gap-[10%] max-[900px]:grid-cols-1 max-[900px]:gap-[45px]">
+            <div><div class="text-[10px] tracking-[.24em] text-(--accent)">04 / FAQ</div><h2 class="mt-[15px] text-[clamp(34px,4.5vw,62px)] leading-[1.35] tracking-[-.04em]">Before you start,<br>good to know.</h2><p class="max-w-[370px] text-[12px] leading-[2.2] text-soft max-[600px]:mt-5 mt-5">Short answers to questions that usually come up at the start of a custom order.</p></div>
+            <div>
+          <details class="group border-b border-line py-[22px]"><summary class="flex cursor-pointer list-none justify-between gap-5 text-[13px] after:text-xl after:text-(--accent) after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">Can I share just an initial idea or photo?</summary><p class="mt-[15px] max-w-[650px] text-[11px] leading-[2.2] text-soft">Yes. A short description or a reference image is enough to start. Technical details are settled in the next conversation.</p></details>
+          <details class="group border-b border-line py-[22px]"><summary class="flex cursor-pointer list-none justify-between gap-5 text-[13px] after:text-xl after:text-(--accent) after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">How is the design and build cost determined?</summary><p class="mt-[15px] max-w-[650px] text-[11px] leading-[2.2] text-soft">Cost depends on project type, dimensions, material, hardware and complexity. After reviewing your needs we can give a more precise estimate.</p></details>
+          <details class="group border-b border-line py-[22px]"><summary class="flex cursor-pointer list-none justify-between gap-5 text-[13px] after:text-xl after:text-(--accent) after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">Can I choose the colour and material?</summary><p class="mt-[15px] max-w-[650px] text-[11px] leading-[2.2] text-soft">Yes. Colour and material are reviewed and finalised according to the design, use, budget and build conditions.</p></details>
+          <details class="group border-b border-line py-[22px]"><summary class="flex cursor-pointer list-none justify-between gap-5 text-[13px] after:text-xl after:text-(--accent) after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">What happens after I send this form?</summary><p class="mt-[15px] max-w-[650px] text-[11px] leading-[2.2] text-soft">In the current version of this page, the form is only for showing and reviewing the interface and sends no information. Once connected to the real system, the follow-up process will be explained here.</p></details>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 FOOTER (کپی از index.html) -->
+        <script src="./js/shared/layout-footer.js"></script>
+    </main>
+
+    <!-- پیام موفقیت فرم (فقط نمایشی) -->
+    <div class="pointer-events-none fixed bottom-6 left-6 z-[99] translate-y-3 border border-line bg-surface px-5 py-3.5 text-[11px] text-ink opacity-0 shadow-[0_30px_90px_rgba(0,0,0,.28)] transition data-show:translate-y-0 data-show:opacity-100" id="toast" role="status">Your request preview is ready; no information is sent in this version.</div>
+
+<script src="./js/vendor/swiper-bundle.min.js"></script>
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/pages/custom-order.js"></script>
+<script src="./js/core/start.js"></script>
+</body>
+
+</html>

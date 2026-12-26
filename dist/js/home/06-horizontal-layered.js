@@ -36,7 +36,7 @@ try {
     const range  = Math.max(section.offsetHeight - window.innerHeight, 1);
     const passed = Math.max(0, Math.min(range, -section.getBoundingClientRect().top));
     const ratio  = passed / range;
-    track.style.transform = 'translate3d(' + (travel * ratio) + 'px,0,0)';
+    track.style.transform = 'translate3d(' + (document.documentElement.dir === 'rtl' ? travel : -travel) * ratio + 'px,0,0)';
     if (progress) progress.style.width = (ratio * 100) + '%';
   }
   window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });

@@ -92,12 +92,10 @@ try {
     side.querySelectorAll('nav a, .side-cta').forEach(a=>a.addEventListener('click',closeSide));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMega();closeSide()}});
 
-    /* ---- دکمه‌ی زبان FA / EN (فعلاً فقط وضعیت را نگه می‌دارد؛ ترجمه بعداً اضافه می‌شود) ---- */
-    const langBtns=[...document.querySelectorAll('.lang-toggle')];
-    let lang='fa';try{lang=localStorage.getItem('mergen-lang')||'fa'}catch(e){}
-    const applyLang=l=>{html.dataset.lang=l;langBtns.forEach(b=>{const t=b.querySelector('.lang-label');if(t)t.textContent=l==='fa'?'EN':'FA';b.title=l==='fa'?'English':'فارسی'})};
-    applyLang(lang);
-    langBtns.forEach(b=>b.addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';try{localStorage.setItem('mergen-lang',lang)}catch(e){};applyLang(lang)}));
+    /* ---- دکمه‌ی زبان: همین صفحه در زبان دیگر ( cart.html ↔ en/cart.html ) ---- */
+    const file=location.pathname.split('/').pop();
+    const other=()=>(mgEN?'':'en/')+(file.includes('.')?file:'index.html')+location.search+location.hash;
+    document.querySelectorAll('.lang-toggle').forEach(b=>{b.title=mgEN?'فارسی':'English';b.addEventListener('click',()=>{location.href=other()})});
 
     /* بازگشت به بالا (backTop) */
     document.getElementById('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});

@@ -4,6 +4,7 @@ use App\Http\Controllers\SiteController as C;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/index.html');
+Route::redirect('/en', '/en/index.html');
 
 // In the "web" group on purpose: session login and CSRF protection.
 Route::prefix('api')->group(function () {

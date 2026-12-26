@@ -7,12 +7,12 @@ const PAGES = {};
 /* کدهای مشترک بین چند صفحه (هدر، فوتر، جستجو) که از js/shared ثبت می‌شوند و قبل از کد خود صفحه اجرا می‌شوند */
 const SHARED = [];
 /* آدرس صفحه‌ی اصلی برای لینک به بخش‌های آن (#بخش) از صفحه‌های دیگر */
-const HOME_URL = PAGE === 'home' ? '' : 'index.html';
+const HOME_URL = PAGE === 'home' ? '' : mgUrl('index.html');
 
 /* دکمه‌ها / المنت‌هایی که data-href دارند (آیکن علاقه‌مندی، ورود، سبد خرید) به آن صفحه می‌روند */
 document.addEventListener('click', e => {
   const el = e.target.closest && e.target.closest('[data-href]');
-  if (el) { e.preventDefault(); if (el.hasAttribute('data-blank')) window.open(el.dataset.href, '_blank', 'noopener'); else location.href = el.dataset.href; }
+  if (el) { e.preventDefault(); if (el.hasAttribute('data-blank')) window.open(el.dataset.href, '_blank', 'noopener'); else location.href = mgUrl(el.dataset.href); }
   const call = e.target.closest && e.target.closest('[data-call]');
   if (call) { e.preventDefault(); mgConfirmCall(call.dataset.call); }
   const p = e.target.closest && e.target.closest('a[data-prevent]');

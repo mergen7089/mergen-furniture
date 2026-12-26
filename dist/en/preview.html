@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html data-page="preview" lang="en" dir="ltr">
+<head>
+<base href="../">
+<script src="./js/core/i18n.js"></script>
+<script src="./js/core/en.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password recovery | MERGEN</title>
+<link href="./css/style.css" rel="stylesheet">
+<link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+<link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/pages/preview.js"></script>
+<script src="./js/core/start.js"></script>
+<script src="./js/core/theme-init.js"></script>
+</head>
+<body class="m-0 min-h-full overflow-x-hidden bg-[#07100d] font-[Vazirmatn,sans-serif] text-white light:bg-[#f4f2ed] light:text-[#17251F]">
+    <!-- 01 HEADER (کپی از index.html؛ با Laravel به پارشیال Blade تبدیل می‌شود) -->
+        <script src="./js/shared/layout-header.js"></script>
+    
+
+<section class="scene flex items-center justify-center px-5 py-10 md:px-8">
+<div class="absolute inset-0 bg-[linear-gradient(rgba(121,214,170,.28)_1px,transparent_1px),linear-gradient(90deg,rgba(121,214,170,.28)_1px,transparent_1px)] bg-[size:70px_70px] opacity-[.11] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"></div><div class="absolute top-[18%] right-[8%] -z-10 size-[420px] animate-[preview-orb_9s_ease-in-out_infinite_alternate] rounded-full bg-[rgba(121,214,170,.08)] blur-[70px] max-[700px]:top-[20%] max-[700px]:right-[-30%]"></div>
+<div class="shell w-full max-w-5xl animate-[preview-enter_1.1s_cubic-bezier(.16,1,.3,1)_both]">
+<div class="mb-7 flex items-center justify-between text-xs tracking-[.18em] text-white/75 light:text-[#17251F]/75">
+<div class="flex items-center gap-3"><span class="h-2 w-2 rounded-full bg-[#79D6AA] shadow-[0_0_15px_#79D6AA]"></span><a href="en/index.html" style="color:inherit;text-decoration:none"><span>MERGEN / ACCOUNT RECOVERY</span></a></div><span class="hidden sm:block">01 — 01</span>
+</div>
+<div class="card rounded-[30px] p-7 sm:p-10 md:p-14"><span class="beam pointer-events-none absolute z-[3] top-0 left-[-45%] h-[2px] w-[42%] animate-[preview-beamTop_4.8s_cubic-bezier(.55,0,.2,1)_infinite] bg-[linear-gradient(90deg,transparent,rgba(121,214,170,.95),rgba(121,214,170,.22),transparent)] shadow-[0_0_18px_rgba(121,214,170,.75),0_0_42px_rgba(121,214,170,.28)]"></span><span class="beam2 pointer-events-none absolute z-[3] top-[-42%] right-0 h-[38%] w-[2px] animate-[preview-beamRight_4.8s_1.6s_cubic-bezier(.55,0,.2,1)_infinite] bg-[linear-gradient(180deg,transparent,rgba(121,214,170,.9),rgba(121,214,170,.18),transparent)] shadow-[0_0_18px_rgba(121,214,170,.7),0_0_42px_rgba(121,214,170,.25)]"></span><span class="beam3 pointer-events-none absolute z-[3] bottom-0 right-[-32%] h-px w-[28%] animate-[preview-beamBottom_6.2s_2.6s_ease-in-out_infinite] bg-[linear-gradient(90deg,transparent,rgba(121,214,170,.65),transparent)] shadow-[0_0_14px_rgba(121,214,170,.45)]"></span>
+<div class="relative z-10 grid items-center gap-12 md:grid-cols-[.85fr_1.15fr]">
+<div class="order-2 md:order-1">
+<p class="mb-4 text-xs tracking-[.28em] text-[#79D6AA] light:text-[#1d7557]">RESTORE YOUR SPACE</p>
+<h1 class="text-4xl font-light leading-[1.25] sm:text-5xl text-white [text-shadow:0_1px_18px_rgba(0,0,0,.22)] light:text-[#17251F] light:[text-shadow:none]">Find your password<br><span class="font-semibold">again.</span></h1>
+<div class="my-7 h-px bg-[linear-gradient(90deg,transparent,rgba(121,214,170,.55),transparent)] light:bg-[linear-gradient(90deg,transparent,rgba(61,146,118,.4),transparent)]"></div>
+<p class="max-w-md text-sm leading-8 text-white/75 light:text-[#17251F]/75">Don't worry. Enter the mobile number you used to create your MERGEN account so we can send you a verification code.</p>
+<div class="mt-9 grid grid-cols-3 gap-3 text-[10px] tracking-widest text-white/65 light:text-[#17251F]/65">
+<div class="rounded-2xl border border-white/10 light:border-[#17251F]/10 p-4"><b class="block text-lg font-light text-[#79D6AA] light:text-[#1d7557]">01</b>IDENTIFY</div>
+<div class="rounded-2xl border border-white/10 light:border-[#17251F]/10 p-4"><b class="block text-lg font-light text-[#79D6AA] light:text-[#1d7557]">02</b>VERIFY</div>
+<div class="rounded-2xl border border-white/10 light:border-[#17251F]/10 p-4"><b class="block text-lg font-light text-[#79D6AA] light:text-[#1d7557]">03</b>RESTORE</div>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<div class="mb-8 flex items-center justify-between"><div><p class="text-xs text-white/65 light:text-[#17251F]/65">User account</p><h2 class="mt-2 text-2xl font-medium text-white [text-shadow:0_1px_18px_rgba(0,0,0,.22)] light:text-[#17251F] light:[text-shadow:none]">Recover access</h2></div><div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#79D6AA]/30 bg-[#79D6AA]/10 text-[#79D6AA] light:text-[#1d7557]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/><path d="M12 15v3"/></svg></div></div>
+<form id="form" class="space-y-5">
+<label class="block"><span class="mb-2 block text-xs text-white/70 light:text-[#17251F]/70">Mobile number</span><div class="relative"><span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-xs text-white/60 light:text-[#17251F]/60">+98</span><input required type="tel" inputmode="numeric" pattern="09[0-9]{9}" placeholder="0912 345 6789" class="w-full rounded-2xl border border-white/10 light:border-[#17251F]/10 bg-white/[.055] px-5 py-4 pl-14 text-sm text-white transition-all duration-[350ms] placeholder:text-white/50 focus:border-[rgba(121,214,170,.7)] focus:bg-[rgba(121,214,170,.07)] focus:shadow-[0_0_0_4px_rgba(121,214,170,.07),0_0_28px_rgba(121,214,170,.08)] focus:outline-none light:border-[rgba(23,37,31,.14)] light:bg-[rgba(23,37,31,.055)] light:text-[#17251F] light:placeholder:text-[#65736c]"></div></label>
+<div id="step2" class="hidden space-y-5">
+<input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="SMS code" aria-label="Verification code" class="w-full rounded-2xl border border-white/10 light:border-[#17251F]/10 bg-white/[.055] px-5 py-4 text-sm text-white transition-all duration-[350ms] placeholder:text-white/50 focus:border-[rgba(121,214,170,.7)] focus:bg-[rgba(121,214,170,.07)] focus:shadow-[0_0_0_4px_rgba(121,214,170,.07),0_0_28px_rgba(121,214,170,.08)] focus:outline-none light:border-[rgba(23,37,31,.14)] light:bg-[rgba(23,37,31,.055)] light:text-[#17251F] light:placeholder:text-[#65736c]">
+<input id="newpass" type="password" autocomplete="new-password" minlength="8" placeholder="New password (at least 8 characters)" aria-label="New password" class="w-full rounded-2xl border border-white/10 light:border-[#17251F]/10 bg-white/[.055] px-5 py-4 text-sm text-white transition-all duration-[350ms] placeholder:text-white/50 focus:border-[rgba(121,214,170,.7)] focus:bg-[rgba(121,214,170,.07)] focus:shadow-[0_0_0_4px_rgba(121,214,170,.07),0_0_28px_rgba(121,214,170,.08)] focus:outline-none light:border-[rgba(23,37,31,.14)] light:bg-[rgba(23,37,31,.055)] light:text-[#17251F] light:placeholder:text-[#65736c]">
+</div>
+<p id="resetNote" role="alert" class="text-center text-xs text-white/70 light:text-[#17251F]/70"></p>
+<button class="send w-full rounded-2xl px-6 py-4 text-sm font-medium"><span>Send verification code</span></button>
+</form>
+<div id="success" class="hidden rounded-3xl border border-[#79D6AA]/25 bg-[#79D6AA]/[.06] p-7 text-center"><div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#79D6AA]/40 text-[#79D6AA] light:text-[#1d7557]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 12 4 4L19 6"/></svg></div><h3 class="text-lg text-white [text-shadow:0_1px_18px_rgba(0,0,0,.22)] light:text-[#17251F] light:[text-shadow:none]">Password changed</h3><p class="mt-3 text-xs leading-7 text-white/70 light:text-[#17251F]/70">Now sign in with your new password.</p></div>
+<div class="mt-7 flex items-center justify-between border-t border-white/10 light:border-[#17251F]/10 pt-6 text-xs"><a href="en/login.html" class="text-white/70 light:text-[#17251F]/70 transition hover:text-[#79D6AA] light:hover:text-[#1d7557]">Back to sign in</a><a href="en/register.html" class="text-[#79D6AA] light:text-[#1d7557]">Create a new account →</a></div>
+</div>
+</div>
+</div>
+<p class="mt-6 text-center text-[10px] tracking-[.22em] text-white/50 light:text-[#17251F]/50">MERGEN FURNITURE · DESIGNED BEYOND ORDINARY</p>
+</div>
+</section>
+<!-- 05 FOOTER (کپی از index.html) -->
+        <script src="./js/shared/layout-footer.js"></script>
+</body></html>
