@@ -26,3 +26,25 @@ html:not(.dark)[data-page="login"] .scene:after { background: radial-gradient(ci
 html:not(.dark)[data-page="login"] .scene { background-color: #f3f0e8; }
 html:not(.dark)[data-page="login"] .card::after { background: rgba(250,249,245,.78); }
 html:not(.dark)[data-page="login"] .card { box-shadow: 0 35px 100px rgba(25,35,28,.18), 0 0 70px rgba(35,83,62,.10); }
+
+
+/* ==== تم روشن — طراحی هم‌خانواده با صفحه‌ی اصلی ==== */
+html:not(.dark)[data-page="login"] .scene { background: #FBF0DD; }
+html:not(.dark)[data-page="login"] .scene:before { background: radial-gradient(800px 520px at 80% 12%, rgba(255,148,120,.24), transparent 62%), radial-gradient(700px 520px at 8% 92%, rgba(255,182,39,.18), transparent 62%), linear-gradient(rgba(36,28,21,.045) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(36,28,21,.045) 1px, transparent 1px) 0 0 / 64px 64px, #FBF0DD; }
+html:not(.dark)[data-page="login"] .scene:after { display: none; }
+html:not(.dark)[data-page="login"] .card::before { background: conic-gradient(from 0deg, transparent 0 72%, #FFC9B8 77%, #FF6A4D 79%, #FFC9B8 81%, transparent 86%); }
+html:not(.dark)[data-page="login"] .card::after { background: #fff; }
+html:not(.dark)[data-page="login"] .card { box-shadow: 0 30px 80px rgba(120,80,40,.16); background: var(--line); }
+html:not(.dark)[data-page="login"] main input:not([type="checkbox"]) { color: var(--ink); background: #FBF6EC; border: 1px solid rgba(36,28,21,.16); }
+html:not(.dark)[data-page="login"] main input:not([type="checkbox"]):focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,106,77,.14); }
+html:not(.dark)[data-page="login"] main input::placeholder { color: #A8988A; }
+html:not(.dark)[data-page="login"] main input[type="checkbox"] { accent-color: var(--accent); }
+html:not(.dark)[data-page="login"] main a { color: #D6431F; }
+html:not(.dark)[data-page="login"] main h2 span { color: #E34D35 !important; }
+html:not(.dark)[data-page="login"] main .h-px.w-\[90px\] { background: var(--accent); box-shadow: none; }
+html:not(.dark)[data-page="login"] main button[type="submit"] { background: var(--btn-red); border-color: var(--btn-red); }
+html:not(.dark)[data-page="login"] main button[type="submit"] > span { color: #fff; }
+html:not(.dark)[data-page="login"] main button[type="submit"] > span:not(.relative) { background-color: var(--btn-red-hover); }
+/* متن کنار کارت روی صفحه‌های باریک‌تر زیر کارت نرود */
+@media (max-width: 1500px) { [data-page="login"] main > div[class*="bottom-[7vh]"] { max-width: calc(44vw - 260px); } }
+@media (max-width: 1150px) { [data-page="login"] main > div[class*="bottom-[7vh]"] { display: none; } }

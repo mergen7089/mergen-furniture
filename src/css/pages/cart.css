@@ -11,3 +11,20 @@ html.dark[data-page="cart"] main > .pointer-events-none.absolute.inset-0::after 
 /* ---- کادرها: نور متحرک + نوار سبز چرخان + سایه (قوانین مشترک در PART 1 → mg-ring) ---- */
 [data-page="cart"] main :is([class*="rounded-[26px]"], [class*="rounded-[28px]"], [class*="rounded-[30px]"]):not(#checkoutPanel) { position: relative; box-shadow: 0 28px 80px rgba(23,37,31,.16), 0 0 46px rgba(121,214,170,.14); }
 html.dark[data-page="cart"] main :is([class*="rounded-[26px]"], [class*="rounded-[28px]"], [class*="rounded-[30px]"]):not(#checkoutPanel) { box-shadow: 0 28px 80px rgba(0,0,0,.45), 0 0 46px rgba(121,214,170,.12); }
+
+/* ---- کادر CUSTOM و خلاصه سفارش هم‌رنگ کادرهای کناری ---- */
+html.dark[data-page="cart"] .cart-custom { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); }
+html:not(.dark)[data-page="cart"] :is(.cart-sum, .cart-custom) { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+html:not(.dark)[data-page="cart"] :is(.cart-sum, .cart-custom) [class*="text-white"] { color: var(--ink-soft); }
+html:not(.dark)[data-page="cart"] :is(.cart-sum, .cart-custom) [class*="text-[#79D6AA]"] { color: #D6431F; }
+html:not(.dark)[data-page="cart"] :is(.cart-sum, .cart-custom) [class*="#79D6AA]/"] { background-color: rgba(255,106,77,.14); --tw-gradient-from: #FF6A4D; }
+html:not(.dark)[data-page="cart"] .cart-sum [class*="bg-white/"] { background-color: var(--line); }
+html:not(.dark)[data-page="cart"] .cart-sum [class*="border-white/"] { border-color: var(--line); }
+html:not(.dark)[data-page="cart"] .cart-sum [class*="bg-black/"], html:not(.dark)[data-page="cart"] .cart-sum [class*="bg-white/[.04]"] { background: #FBF4E8; }
+html:not(.dark)[data-page="cart"] .cart-sum input { color: var(--ink); }
+html:not(.dark)[data-page="cart"] .cart-sum input::placeholder { color: #A8988A; }
+html:not(.dark)[data-page="cart"] .cart-sum button { background: var(--btn-red); color: #fff; }
+html:not(.dark)[data-page="cart"] .cart-sum button > span:first-child:not(.relative) { background: var(--btn-red-hover); }
+/* بقیه‌ی سبزهای تیره‌ی صفحه در تم روشن */
+html:not(.dark)[data-page="cart"] [class~="bg-[#17251F]"]:not(.cart-sum, .cart-custom) { background-color: var(--btn-red); }
+html:not(.dark)[data-page="cart"] main > .pointer-events-none.absolute.inset-0::before { background: radial-gradient(40% 35% at 18% 22%, rgba(255,148,120,.22), transparent 70%), radial-gradient(38% 34% at 82% 30%, rgba(255,182,39,.16), transparent 70%); }

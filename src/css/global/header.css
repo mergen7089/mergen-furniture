@@ -21,13 +21,13 @@
     @apply text-(color:--ink)! [text-shadow:none]! dark:text-[#f5f3ee]! py-[27px] px-[8px] text-[12px] relative whitespace-nowrap [transition:.2s] mx900:py-[22px] mx900:px-[12px] hover:after:[transform:scaleX(1)] [&.active]:after:[transform:scaleX(1)] after:inset-x-[8px] after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[17px] after:h-[1px] after:bg-(color:--brand-green) after:[transition:.2s];
   }
   .c-sticky-link {
-    @apply relative py-[6px] px-[2px] text-[12px] font-semibold [transition:transform_.3s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-y-[2px] hover:text-(color:--accent) after:content-[''] after:absolute after:inset-x-[2px] after:bottom-0 after:h-[2px] after:bg-[var(--accent)] light:after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.35s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
+    @apply relative py-[6px] px-[2px] text-[15px] font-semibold [transition:transform_.3s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-y-[2px] hover:text-(color:--accent) after:content-[''] after:absolute after:inset-x-[2px] after:bottom-0 after:h-[2px] after:bg-[var(--accent)] light:after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.35s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
   }
   .c-lang {
     @apply inline-flex items-center gap-[6px] py-[5px] px-[11px] rounded-full border border-(color:--line) bg-transparent text-[12px] font-bold tracking-[1px] cursor-pointer [transition:color_.25s,border-color_.25s,background_.25s] hover:text-(color:--accent) hover:border-(color:--accent);
   }
   .c-side-link {
-    @apply relative flex items-baseline gap-[16px] py-[15px] border-b border-(color:--line) text-[17px] font-semibold [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-x-[6px] hover:text-(color:--accent) after:content-[''] after:absolute after:-bottom-px after:right-0 after:h-[2px] after:w-full after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.4s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
+    @apply relative flex items-baseline gap-[16px] shrink-0 py-[11px] border-b border-(color:--line) text-[17px] font-semibold [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-x-[6px] hover:text-(color:--accent) after:content-[''] after:absolute after:-bottom-px after:right-0 after:h-[2px] after:w-full after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.4s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
   }
   .c-side-num {
     @apply min-w-[24px] text-[11px] tracking-[2px] opacity-50 font-[family-name:Arial];
@@ -204,7 +204,7 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
 @media (min-width: 1181px) {
   .hdr-inner { gap: 16px !important; }
   .hdr-nav { gap: clamp(10px, 1.05vw, 16px) !important; }
-  .hdr-nav .c-mega-nav { font-size: 12px !important; padding-inline: 2px !important; }
+  .hdr-nav .c-mega-nav { font-size: 15px !important; padding-inline: 2px !important; }
   .hdr-nav > * { flex: 0 0 auto; }
   .hdr-icons { gap: 8px !important; margin-inline-start: 4px; }
   .hdr-icons > .c-button,
@@ -228,7 +228,7 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
   .hdr-inner { gap: 11px !important; }
   .hdr-logo { width: 122px !important; }
   .hdr-nav { gap: 8px !important; }
-  .hdr-nav .c-mega-nav { font-size: 11px !important; }
+  .hdr-nav .c-mega-nav { font-size: 13px !important; }
   .hdr-icons { gap: 5px !important; }
 }
 /* Language control: no idle outline; same accent frame appears only on hover */
@@ -261,7 +261,7 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
     white-space: nowrap;
   }
   .hdr-nav .c-mega-nav {
-    font-size: clamp(10px, .78vw, 12px) !important;
+    font-size: clamp(14px, 1.1vw, 16px) !important;
     padding-inline: 1px !important;
   }
   .hdr-icons {
@@ -318,6 +318,12 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
   .hdr-inner { gap: 9px !important; }
   .hdr-logo { flex-basis: 112px !important; }
   .hdr-nav { gap: 6px !important; }
-  .hdr-nav .c-mega-nav { font-size: 10px !important; }
+  .hdr-nav .c-mega-nav { font-size: 13px !important; }
   .hdr-icons { gap: 3px !important; }
+}
+
+/* آیکون‌های هدر استیکی در موبایل از صفحه بیرون نزنند */
+@media (max-width: 600px) {
+  #sticky > div { width: calc(100% - 24px); gap: 8px; }
+  #sticky .hdr-icons { gap: 2px; }
 }

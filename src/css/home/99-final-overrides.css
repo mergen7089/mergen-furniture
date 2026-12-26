@@ -533,7 +533,7 @@ html.dark .hdr-icons > .theme-seg button {
 @media (min-width: 1181px) {
   .hdr-inner { gap: 16px !important; }
   .hdr-nav { gap: clamp(9px, 1vw, 15px) !important; }
-  .hdr-nav .c-mega-nav { font-size: 12px !important; padding-inline: 2px !important; }
+  .hdr-nav .c-mega-nav { font-size: 15px !important; padding-inline: 2px !important; }
   .hdr-nav > * { flex: 0 0 auto; }
   .hdr-icons { gap: 7px !important; margin-inline-start: 4px; }
   .hdr-icons > .c-button,
@@ -555,7 +555,7 @@ html.dark .hdr-icons > .theme-seg button {
   .hdr-inner { gap: 10px !important; }
   .hdr-logo { width: 118px !important; }
   .hdr-nav { gap: 7px !important; }
-  .hdr-nav .c-mega-nav { font-size: 11px !important; }
+  .hdr-nav .c-mega-nav { font-size: 13px !important; }
   .hdr-icons { gap: 4px !important; }
 }
 /* Language button: remove the idle mini-frame; retain the accent frame on hover */
