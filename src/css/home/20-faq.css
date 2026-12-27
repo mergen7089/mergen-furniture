@@ -19,3 +19,15 @@
   }
 }
 
+
+/* دسکتاپ: کل بخش در یک صفحه (منهای هدر چسبان) */
+@media (min-width: 901px) {
+  #faq { padding-block: 24px !important; }
+  #faq .max-w-1000 > div:first-child { margin-bottom: 18px !important; }
+  #faq h2 { font-size: clamp(30px, 6vh, 56px) !important; margin-top: 4px !important; }
+  #faqList { gap: 8px; }
+  #faq .c-faq-item { padding-block: 0; }
+  #faq .c-faq-q { padding-block: 10px; min-height: 58px; }
+  #faq .c-div-3 { line-height: 1.9; font-size: 13px; }
+  #faq .faq-item.open .c-div-3 { padding-bottom: 14px !important; }
+}

@@ -41,7 +41,7 @@ function renderMaterial(type){if(!grid)return;
     <span style="background:${x[1]}"></span>
     <b>${x[0]}</b></button>`:
     `<button class="mm-sample">
-    <img src="${x[1]}" alt="${x[0]}">
+    <img loading="lazy" decoding="async" src="${x[1]}" alt="${x[0]}">
     <b>${x[0]}</b></button>`)
     .join('')}document.querySelectorAll('.mm-tab').
     forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.mm-tab').

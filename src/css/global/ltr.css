@@ -28,3 +28,21 @@ html[dir="ltr"][data-page="login"] input[class] { direction: ltr; text-align: le
 
 /* دکمه‌ی نمایش رمز روی متن راهنما نیفتد */
 html[dir="ltr"][data-page="login"] #pass + button { left: auto; right: 14px; }
+
+/* کشوها در انگلیسی آینه‌ی فارسی باز می‌شوند */
+/* منوی اصلی: از چپ */
+html[dir="ltr"] #sideMenu { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--line); box-shadow: 30px 0 80px rgba(0,0,0,.35); }
+html[dir="ltr"] #sideMenu:not(.open) { translate: -100% 0; }
+/* کتابخانه‌ی متریال: از چپ */
+html[dir="ltr"] #materialsCanvas > aside { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--line); box-shadow: 30px 0 100px rgba(0,0,0,.45); }
+html[dir="ltr"] #materialsCanvas:not(.open) > aside { transform: translateX(-105%); }
+/* راهنمای خرید و جستجو: از راست */
+html[dir="ltr"] #guide > aside { left: auto; right: 0; }
+html[dir="ltr"] .mgs-panel { left: auto; right: 0; box-shadow: -30px 0 90px rgba(0,0,0,.5); }
+html[dir="ltr"] .mg-search:not(.open) .mgs-panel { transform: translateX(104%); }
+html[dir="ltr"] .mgs-top { direction: ltr; }
+html[dir="ltr"] .mgs-kicker { text-align: left; padding-right: 0; }
+html[dir="ltr"] .mgs-field::after { right: auto; left: 0; }
+/* اسم متریال از چپ، و متن راهنمای جستجو در موبایل بریده نشود */
+html[dir="ltr"] #materialGrid * { text-align: left; }
+@media (max-width: 550px) { html[dir="ltr"] .mgs-field input { font-size: 20px; } }

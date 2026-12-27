@@ -1,6 +1,6 @@
 SHARED.push(function () {
 /* =========================================================
-   SECTION 18b FOOTER — نقشه تب‌دار، شبکه‌های بیشتر، آکاردئون موبایل، فرم عضویت
+   SECTION 18b FOOTER — نقشه تب‌دار و فرم عضویت
    (این بلاک را بعد از بسته شدن try/catch مربوط به SECTION 18 در انتهای main.js بچسبان)
    ========================================================= */
 try {
@@ -16,22 +16,6 @@ try {
             map.src = `https://maps.google.com/maps?q=${place}&output=embed`;
             go.href = `https://www.google.com/maps/search/?api=1&query=${place}`;
             addr.textContent = tab.dataset.t;
-        }));
-
-        /* شبکه‌های اجتماعی بیشتر */
-        const more = q('[data-social-more]'), btn = q('[data-social-btn]');
-        btn?.addEventListener('click', () => {
-            const open = more.dataset.open !== 'true';
-            more.dataset.open = open;
-            btn.setAttribute('aria-expanded', open);
-            /* Keep the +12 label and button footprint stable while the panel toggles. */
-        });
-
-        /* آکاردئون لینک‌ها (فقط موبایل/تبلت؛ در دسکتاپ همیشه باز است) */
-        qa('[data-acc] > button').forEach(b => b.addEventListener('click', () => {
-            if (window.innerWidth > 900) return;
-            const col = b.parentElement;
-            col.dataset.open = col.dataset.open !== 'true';
         }));
 
         /* فرم عضویت */

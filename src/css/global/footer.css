@@ -3,7 +3,7 @@
    ========================================================================== */
 @layer components {
   .c-room {
-    @apply p-[25px] border border-[rgba(255,255,255,.07)] border-solid overflow-hidden min-h-[240px] relative bg-[rgba(3,9,7,.25)] [transition:opacity_.4s,transform_.5s,background_.4s] box-border block text-[#fff] no-underline hover:bg-[rgba(32,217,154,.035)] hover:[transform:translateY(-3px)] light:border-(color:--line) light:bg-[rgba(255,255,255,.55)] light:hover:bg-[rgba(255,106,77,.08)] hover:light:bg-[rgba(255,255,255,.55)] group-[.room-focus]/footer:[&:not(.is-hovered)]:opacity-[.35] [&.is-hovered]:opacity-100 [&.is-hovered]:[&:not(.is-hovered)]:group-[.room-focus]/footer:opacity-[.35];
+    @apply p-[25px] border border-[rgba(255,255,255,.07)] border-solid overflow-hidden min-h-0 relative bg-[rgba(3,9,7,.25)] [transition:opacity_.4s,transform_.5s,background_.4s] box-border block text-[#fff] no-underline hover:bg-[rgba(32,217,154,.035)] hover:[transform:translateY(-3px)] light:border-(color:--line) light:bg-[rgba(255,255,255,.55)] light:hover:bg-[rgba(255,106,77,.08)] hover:light:bg-[rgba(255,255,255,.55)] group-[.room-focus]/footer:[&:not(.is-hovered)]:opacity-[.35] [&.is-hovered]:opacity-100 [&.is-hovered]:[&:not(.is-hovered)]:group-[.room-focus]/footer:opacity-[.35];
   }
   .c-i-2 {
     @apply inset-[16px] border border-[rgba(255,255,255,.09)] border-solid absolute z-[2] pointer-events-none box-border [transition:.4s] mx550:inset-[9px] group-hover/room:border-[rgba(32,217,154,.38)] light:border-[rgba(36,28,21,.12)] light:group-hover/room:border-[rgba(255,106,77,.4)] group-hover/room:light:border-[rgba(36,28,21,.12)];
@@ -15,7 +15,7 @@
     @apply text-[9px] tracking-[3px] text-[#63cba4] box-border light:text-[#5a3b24]!;
   }
   .c-h3-2 {
-    @apply my-[8px] mx-0 not-italic font-normal text-[25px] leading-[normal] font-[family-name:Georgia,serif] box-border mx550:text-[18px] light:text-(color:--ink);
+    @apply my-[4px] mx-0 not-italic font-normal text-[19px] leading-[normal] font-[family-name:Georgia,serif] box-border mx550:text-[15px] light:text-(color:--ink);
   }
   .c-b-3 {
     @apply text-[18px] text-[#fff] box-border light:text-(color:--ink);
@@ -40,18 +40,16 @@
   }
 }
 
-/* دسترسی سریع در دو ستون */
-[data-cols2] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
 
 
 /* Room-map image previews */
 .mergen-footer .room-thumb {
   position: absolute;
   z-index: 1;
-  top: 44%;
+  top: 31%;
   left: 50%;
-  width: clamp(88px, 32%, 132px);
-  height: 82px;
+  width: clamp(70px, 24%, 100px);
+  height: 56px;
   object-fit: cover;
   border-radius: 13px;
   border: 1px solid rgba(255,255,255,.16);
@@ -80,3 +78,21 @@ html:not(.dark) .mergen-footer .room-thumb {
     border-radius: 9px;
   }
 }
+
+@media (max-width: 550px) {
+  .mergen-footer .room-thumb { top: 21% !important; width: 64px; height: 40px; }
+}
+
+/* تم روشن: عکس فضاها محو است و با هاور شفاف می‌شود */
+html:not(.dark) .mergen-footer .room .room-thumb { opacity: .42 !important; filter: grayscale(.6) blur(.7px) !important; }
+html:not(.dark) .mergen-footer .room:is(:hover,:focus-visible) .room-thumb { opacity: 1 !important; filter: none !important; }
+
+@media (min-width: 551px) {
+  .mergen-footer .room-thumb--low { top: calc(100% - 64px); }
+  html[dir="ltr"] .mergen-footer .room:nth-child(3n) .room-thumb { left: 65% !important; }
+}
+
+/* کارت‌های تماس: هاور مثل تب‌های Mergen Experience */
+.mergen-footer .contact-card { transition: transform .55s cubic-bezier(.2,.8,.2,1), background-color .55s; }
+.mergen-footer .contact-card:hover { transform: translateY(-3px); background-color: rgba(255,255,255,.07); }
+html:not(.dark) .mergen-footer .contact-card:hover { background-color: rgba(36,28,21,.035); }

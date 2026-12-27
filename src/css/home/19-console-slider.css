@@ -35,3 +35,17 @@ html:not(.dark) .mgc-card { background: linear-gradient(160deg, #fff, #f6e2c2); 
 .mgc-ctrl em { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mgc-a); }
 .mgc-ctrl span { font-size: 12px; letter-spacing: .16em; opacity: .7; direction: ltr; }
 
+
+/* دسکتاپ: کل بخش در یک صفحه (منهای هدر چسبان) */
+@media (min-width: 901px) {
+  .mg-console { padding-block: 20px; --ch: clamp(220px, calc(100svh - 470px), 390px); --cw: calc(var(--ch) * .744); --r: calc(var(--cw) * 1.17); }
+  .mgc-head { margin-bottom: 0; }
+  .mgc-head h2 { font-size: clamp(26px, 3.2vw, 44px); }
+  .mgc-kicker { margin-bottom: 6px; }
+  .mgc-stage { height: calc(var(--ch) * 1.34); }
+  .mgc-info { margin-top: 8px; }
+  .mgc-meta { margin-bottom: 8px; }
+  .mgc-info h3 { font-size: 26px; margin-bottom: 4px; }
+  .mgc-info p { margin-bottom: 10px; min-height: 0; line-height: 1.9; }
+  .mgc-ctrl button { width: 42px; height: 42px; }
+}

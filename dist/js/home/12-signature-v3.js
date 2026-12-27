@@ -15,14 +15,14 @@ const v3Products=[
     const v3Carousel=document.getElementById('carousel'),v3Thumbs=document.getElementById('v3Thumbs');
     let v3Current=0,v3Animating=false,v3StartX=0,v3Dragging=false;const v3Cards=[];
     v3Products.forEach((p,i)=>{const c=document.createElement('article');
-    c.className='card';c.innerHTML=`<img src="${p.img}" alt="${p.title}">
+    c.className='card';c.innerHTML=`<img loading="lazy" decoding="async" src="${p.img}" alt="${p.title}">
     <div class="meta"><small>MERGEN /
     ${String(i+1).padStart(2,'0')}</small><strong>${p.title}</strong><span>${p.desc}</span></div>`;
     c.addEventListener('click',()=>{if(!v3Animating){const d=(i-v3Current+v3Products.length)%v3Products.length;
         if(d===0)return;if(d<=3)v3Go(d);else v3Go(d-v3Products.length)}});
         v3Carousel.appendChild(c);v3Cards.push(c);
         const t=document.createElement('button');
-        t.className='thumb';t.innerHTML=`<img src="${p.img}" alt="">`;
+        t.className='thumb';t.innerHTML=`<img loading="lazy" decoding="async" src="${p.img}" alt="">`;
         t.addEventListener('click',()=>v3Select(i));v3Thumbs.appendChild(t)});
     function v3Wrap(n){return(n+v3Products.length)%v3Products.length}
     function v3Position(){v3Cards.forEach((c,i)=>{let d=i-v3Current;

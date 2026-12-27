@@ -214,7 +214,7 @@ try {
             <!-- Image -->
             <div class="relative h-52 shrink-0 overflow-hidden rounded-[20px] sm:h-44 sm:w-52">
 
-              <img
+              <img loading="lazy" decoding="async"
                 src="${item.image || "img/sofatable.jpg"}"
                 alt="${item.name || ""}"
                 class="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
