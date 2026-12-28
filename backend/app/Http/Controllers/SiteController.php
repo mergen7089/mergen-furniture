@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -99,12 +101,19 @@ class SiteController extends Controller
         // Same reply whether or not the number is registered, so accounts cannot be probed.
         if (User::where('phone', $phone)->exists()) {
             $code = (string) random_int(100000, 999999);
-            Cache::put("reset:$phone", ['hash' => Hash::make($code), 'tries' => 0], now()->addMinutes(10));
-            Http::timeout(10)->get("https://api.kavenegar.com/v1/$key/verify/lookup.json", [
-                'receptor' => $phone,
-                'token' => $code,
-                'template' => config('kavenegar.template'),
-            ])->throw();
+            $until = now()->addMinutes(10);
+            Cache::put("reset:$phone", ['hash' => Hash::make($code), 'tries' => 0, 'until' => $until->timestamp], $until);
+            // A failed SMS must not answer differently, or it reveals which numbers are registered.
+            try {
+                Http::timeout(10)->get("https://api.kavenegar.com/v1/$key/verify/lookup.json", [
+                    'receptor' => $phone,
+                    'token' => $code,
+                    'template' => config('kavenegar.template'),
+                ])->throw();
+            } catch (\Throwable $e) {
+                // Not the exception itself: its message holds the URL with the API key and the code.
+                Log::error('Kavenegar SMS failed', ['type' => $e::class]);
+            }
         }
 
         return ['ok' => true];
@@ -121,7 +130,8 @@ class SiteController extends Controller
         $saved = Cache::get($k);
         if (! $saved || $saved['tries'] >= 5 || ! Hash::check($this->digits($d['code']), $saved['hash'])) {
             if ($saved) {
-                Cache::put($k, [...$saved, 'tries' => $saved['tries'] + 1], now()->addMinutes(10));
+                // Keep the original expiry; a wrong guess must not extend the code.
+                Cache::put($k, [...$saved, 'tries' => $saved['tries'] + 1], Carbon::createFromTimestamp($saved['until'] ?? now()->timestamp));
             }
 
             return response(['message' => 'کد درست نیست یا منقضی شده است.'], 422);

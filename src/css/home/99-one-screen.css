@@ -1,0 +1,114 @@
+/* دسکتاپ: هر بخش در یک صفحه، زیر هدر چسبان */
+@media (min-width: 901px) {
+  :root { --vp: calc(100svh - 67px); }
+
+  #slider01 { padding-block: 16px !important; }
+  #slider01 .max-w-1400 > div:first-child { margin-bottom: 0; }
+  #slider01 h2 { font-size: clamp(28px, 5.4vh, 56px); margin-top: 6px; }
+  #furnitureCarousel .owl-stage-outer { padding: 30px 0 22px; }
+  #furnitureCarousel .owl-item.center .furniture-card { transform: scale(1.12); }
+  #furnitureCarousel .furniture-card img { height: clamp(150px, calc(100svh - 385px), 330px); }
+  #furnitureCarousel .furniture-info { padding: 12px 18px; }
+  #furnitureCarousel .furniture-info h3 { margin-top: 2px; }
+  #furnitureCarousel .furniture-info p { line-height: 1.8; margin-top: 2px; }
+  #furnitureCarousel .owl-nav { margin-top: 0; }
+
+  #orbit-slider { min-height: 0; padding: 18px 5vw !important; }
+  #orbit-slider .mg-orbit-head { margin-bottom: 12px; }
+  #orbit-slider .mg-orbit-head h2 { font-size: clamp(28px, 5.6vh, 58px); margin-top: 6px; }
+  #orbit-slider .mg-orbit-stage { height: clamp(340px, calc(var(--vp) - 140px), 640px); }
+
+  #contact { padding-block: 16px !important; }
+  #contact .max-w-\[1400px\] > div:first-child { margin-bottom: 14px; }
+  #contact h2 { font-size: clamp(28px, 5.4vh, 56px) !important; margin-block: 4px 0 !important; }
+  #contact .c-a-5 { min-height: clamp(42px, 7.2vh, 62px); }
+
+  #collection { padding-block: 16px !important; }
+  #collection .max-w-\[1400px\] > div:first-child { margin-bottom: 14px; }
+  #collection .max-w-\[1400px\] > div:first-child > div > div:first-child { margin-bottom: 4px; }
+  #collection h2 { font-size: clamp(28px, 5.6vh, 60px); }
+  #collection #hero { min-height: 0; height: clamp(400px, calc(var(--vp) - 150px), 700px); }
+  #collection #hero + div { height: clamp(400px, calc(var(--vp) - 150px), 700px); overflow-y: auto; scrollbar-width: none; }
+  #collection #heroContent { padding: 28px 36px; }
+  #collection #title { font-size: clamp(30px, 6vh, 64px); margin-bottom: 8px; }
+  #collection #description { margin-bottom: 14px; line-height: 1.9; }
+  #collectionList .c-collection { min-height: 0; height: clamp(46px, calc((var(--vp) - 250px) / 5), 90px); padding-block: 0; }
+
+  #tabs { min-height: 0; padding-block: 16px !important; }
+  #tabs > div > div:first-of-type { margin-bottom: 12px; }
+  #tabs > div > div:first-of-type > div > div:first-child { margin-bottom: 6px; }
+  #tabs h2 { font-size: clamp(28px, 5.4vh, 56px); }
+  #meList { margin-bottom: 10px; padding: 5px; }
+  #meList .c-me-item { min-height: 56px; padding-block: 8px; }
+  #tabs [class*="group/me-visual"] { min-height: 0; height: clamp(300px, calc(var(--vp) - 220px), 640px); }
+
+  #slider03 { padding-block: 16px !important; }
+  #slider03 > .max-w-1400 > div:first-child { margin-bottom: 14px; }
+  #slider03 h2 { font-size: clamp(28px, 5.4vh, 56px); margin-top: 4px; }
+  #slider03 .custom-card img { height: clamp(170px, calc(100svh - 350px), 400px); }
+  #slider03 .custom-card > div { padding: 12px 18px; }
+  #slider03 .custom-card h3 { font-size: 20px; margin-block: 2px; }
+  #slider03 .custom-card p { line-height: 1.8; }
+  #slider03 .custom-carousel .owl-nav { margin-top: 8px; }
+
+  /* سیگنیچر */
+  #mergen-v3 { min-height: 600px; height: var(--vp); padding-block: 0; }
+  #mergen-v3 .v3-topbar { height: 56px; padding-block: 12px; }
+  #mergen-v3 .v3-intro { top: 56px; }
+  #mergen-v3 .v3-intro h2 { font-size: clamp(26px, 4.6vh, 39px); margin-top: 2px; }
+  #mergen-v3 .v3-intro p { margin: 0; }
+  #mergen-v3 .stage-wrap { top: 140px; height: calc(100% - 232px); }
+  #mergen-v3 .carousel { top: 0; height: 100%; }
+  #mergen-v3 .details { bottom: 8px; padding-inline: 90px; }
+  #mergen-v3 .drag-hint { display: none; }
+
+  /* محتوا وسط صفحه */
+  #slider01, #orbit-slider, #contact, #collection, #slider03 { min-height: var(--vp) !important; display: flex; flex-direction: column; justify-content: center; }
+  #slider01 > .max-w-1400, #slider03 > .max-w-1400, #contact > .max-w-\[1400px\], #collection > .max-w-\[1400px\] { width: 100%; }
+
+  /* گروینگ روم */
+  #mg-growing-room { padding-block: 16px !important; }
+  #mg-growing-room > .relative > div:first-child { margin-bottom: 12px; }
+  #mg-growing-room .grid.items-center { column-gap: 48px; row-gap: 0; }
+  #mg-growing-room h2 { font-size: clamp(28px, 6vh, 62px); line-height: 1.25; }
+  #mg-growing-room h2 + p { margin-top: 10px; line-height: 1.9; }
+  #mgGrowTimeline { margin-top: 20px; }
+  #mgGrowTeaser { margin-top: 10px; min-height: 0; padding-block: 6px; }
+  #mgGrowTimeline ~ a { margin-top: 8px; padding-block: 8px; }
+  #mgGrowVisual { height: clamp(360px, calc(var(--vp) - 100px), 680px); }
+  #mg-growing-room > .relative > div:last-child:not(.grid) { margin-top: 8px; }
+
+  /* سؤالات متداول: پر کردن یک صفحه */
+  #faq { min-height: var(--vp); display: flex; flex-direction: column; justify-content: center; }
+  #faq > div { width: 100%; }
+  #faq .c-faq-q { min-height: clamp(44px, 6.4vh, 72px) !important; padding-block: 4px !important; }
+  #faq #faqList { gap: 6px; }
+  #faq h2 { font-size: clamp(30px, 5.4vh, 56px) !important; }
+  #faq { padding-block: 14px !important; }
+}
+
+/* مرز بخش‌ها: دو زمینه یکی‌درمیان + خط باریک */
+#slider01, #orbit-slider, #contact, #collection, #mergen-v3, section.section-wrap.surface:not([id]),
+#tabs, #slider03, #materials, #mg-growing-room, #about, #console-slider, #faq, #slider02 {
+  border-top: 1px solid rgba(255,255,255,.09);
+}
+html:not(.dark) :is(#slider01, #orbit-slider, #contact, #collection, #mergen-v3, section.section-wrap.surface:not([id]),
+#tabs, #slider03, #materials, #mg-growing-room, #about, #console-slider, #faq, #slider02) {
+  border-top-color: rgba(90,59,36,.16);
+}
+html:not(.dark) :is(#contact, section.section-wrap.surface:not([id]), #slider03, #mg-growing-room, #console-slider) {
+  --bg: #f3e3c6; background-color: var(--bg) !important;
+}
+html:not(.dark) :is(#collection, #tabs, #materials, #faq) {
+  --bg: #fdf5e8; background-color: var(--bg) !important;
+}
+html:not(.dark) #about { background: linear-gradient(#fdf5e8, #fbf0dd) !important; }
+html.dark :is(#contact, section.section-wrap.surface:not([id]), #slider03, #mg-growing-room, #console-slider) {
+  --bg: #0e1c17; background-color: var(--bg) !important;
+}
+html.dark :is(#collection, #tabs, #materials, #faq, #about) {
+  --bg: #060c0a; background-color: var(--bg) !important;
+}
+
+/* تم تیره: توضیح بالای مدل‌های میز خوانده نمی‌شد */
+html.dark #slider03 p.text-black { color: #fff; }

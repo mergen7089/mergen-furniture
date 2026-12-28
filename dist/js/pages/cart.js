@@ -170,6 +170,8 @@ try {
         document.getElementById("cartCountLabel");
 
 
+      const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
       container.innerHTML = "";
 
 
@@ -215,8 +217,8 @@ try {
             <div class="relative h-52 shrink-0 overflow-hidden rounded-[20px] sm:h-44 sm:w-52">
 
               <img loading="lazy" decoding="async"
-                src="${item.image || "img/sofatable.jpg"}"
-                alt="${item.name || ""}"
+                src="${esc(item.image || "img/sofatable.jpg")}"
+                alt="${esc(item.name || "")}"
                 class="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
 
@@ -237,15 +239,15 @@ try {
                   <div>
 
                     <p class="text-[10px] text-[#7C6C58] dark:text-[#A9B7AF]">
-                      ${item.category || "محصول مرگن"}
+                      ${esc(item.category || "محصول مرگن")}
                     </p>
 
                     <h3 class="mt-2 text-lg font-bold">
-                      ${item.name || "محصول"}
+                      ${esc(item.name || "محصول")}
                     </h3>
 
                     <p class="mt-1 text-[9px] tracking-[0.2em] text-[#7C6C58] dark:text-[#A9B7AF]">
-                      ${item.englishName || "MERGEN"}
+                      ${esc(item.englishName || "MERGEN")}
                     </p>
 
                   </div>
@@ -265,17 +267,17 @@ try {
                 <div class="mt-5 flex flex-wrap items-center gap-2">
 
                   <span class="rounded-full bg-black/5 px-3 py-1.5 text-[10px] text-[#7C6C58] dark:bg-white/5 dark:text-[#A9B7AF]">
-                    ${item.material || "ساخت سفارشی"}
+                    ${esc(item.material || "ساخت سفارشی")}
                   </span>
 
                   <span class="flex items-center gap-2 rounded-full bg-black/5 px-3 py-1.5 text-[10px] text-[#7C6C58] dark:bg-white/5 dark:text-[#A9B7AF]">
 
                     <span
                       class="h-2.5 w-2.5 rounded-full border border-black/10"
-                      style="background:${item.colorHex || "#17251F"}"
+                      style="background:${esc(item.colorHex || "#17251F")}"
                     ></span>
 
-                    ${item.color || "انتخابی"}
+                    ${esc(item.color || "انتخابی")}
 
                   </span>
 
