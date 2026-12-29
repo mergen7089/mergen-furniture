@@ -28,3 +28,16 @@ html:not(.dark)[data-page="cart"] .cart-sum button > span:first-child:not(.relat
 /* بقیه‌ی سبزهای تیره‌ی صفحه در تم روشن */
 html:not(.dark)[data-page="cart"] [class~="bg-[#17251F]"]:not(.cart-sum, .cart-custom) { background-color: var(--btn-red); }
 html:not(.dark)[data-page="cart"] main > .pointer-events-none.absolute.inset-0::before { background: radial-gradient(40% 35% at 18% 22%, rgba(255,148,120,.22), transparent 70%), radial-gradient(38% 34% at 82% 30%, rgba(255,182,39,.16), transparent 70%); }
+
+/* دکمه‌های بالای صفحه: «انتخاب‌های شما» از اول رنگی است و با رفتن روی دو تای دیگر سفید می‌شود */
+[data-page="cart"] { --chip: #79D6AA; --chip-ink: #17251F; }
+html:not(.dark)[data-page="cart"] { --chip: var(--btn-red); --chip-ink: #fff; }
+[data-page="cart"] .cart-chip { border-color: var(--line); background: var(--surface); color: var(--ink-soft); }
+[data-page="cart"] .cart-chip:hover, [data-page="cart"] .cart-chip.is-current { border-color: var(--chip); color: var(--chip-ink); }
+[data-page="cart"] .cart-chip.is-current { background: var(--chip); }
+[data-page="cart"] .cart-chips:has(a:hover) .is-current { border-color: var(--line); background: #fff; color: #17251F; }
+/* تم تاریک: دکمه‌های «اعمال» و «ثبت سفارش» سبز تیره، با هاور سبز روشن */
+html.dark[data-page="cart"] .cart-sum button { background: #1d4a3d; color: #eafff4; }
+html.dark[data-page="cart"] .cart-sum button > span:first-child:not(.relative) { background: #79D6AA; }
+html.dark[data-page="cart"] .cart-sum button:hover { color: #0d1a14; }
+html.dark[data-page="cart"] #couponBtn:hover { background: #79D6AA; }

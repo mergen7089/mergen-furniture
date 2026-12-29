@@ -7,7 +7,7 @@
     <meta charset="utf-8">
     <meta content="width=device-width,initial-scale=1" name="viewport">
     <title>Product details | MERGEN Furniture</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="icon" href="img/logo.jpg">
     <meta content="Choose pieces, size, colour and material for MERGEN custom furniture." name="description">
     <link href="./css/style.css" rel="stylesheet">
     <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
@@ -23,9 +23,12 @@
             <nav id="ctCrumb" class="ct-crumb" aria-label="Breadcrumb"></nav>
             <div class="ct-layout">
                 <div class="ct-gallery">
-                    <div id="ctMain" class="swiper"><div class="swiper-wrapper"></div>
+                    <div class="ct-stage">
+                        <div id="ctMain" class="swiper"><div class="swiper-wrapper"></div></div>
                         <button type="button" class="ct-nav ct-prev" aria-label="Previous image">›</button>
                         <button type="button" class="ct-nav ct-next" aria-label="Next image">‹</button>
+                        <button type="button" id="ctExpand" class="ct-nav ct-expand" aria-label="Full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+                        <p class="ct-counter"><b id="ctNow">1</b> / <span id="ctOf"></span></p>
                     </div>
                     <div id="ctThumbs" class="swiper"><div class="swiper-wrapper"></div></div>
                 </div>
@@ -37,11 +40,17 @@
                     <div class="ct-order">
                         <h2>Your selection</h2>
                         <ul id="ctSummary" aria-live="polite"></ul>
+                        <p class="ct-total">Price <b id="ctTotal"></b></p>
                         <div class="ct-actions">
-                            <a id="ctOrder" class="ct-btn ct-primary">Request a quote</a>
+                            <button type="button" id="ctAdd" class="ct-btn ct-primary">Add to shopping cart</button>
+                            <a id="ctOrder" class="ct-btn">Request a quote</a>
                             <a id="ctWhatsapp" class="ct-btn" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp</a>
                         </div>
-                        <p class="ct-note">The final price is quoted after reviewing size and material. Photos are samples.</p>
+                        <div class="ct-actions">
+                            <button type="button" id="ctCompare" class="ct-btn" aria-pressed="false"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> <span>Compare</span></button>
+                            <button type="button" id="ctWish" class="ct-btn" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i> <span>علاقه‌مندی</span></button>
+                        </div>
+                        <p class="ct-note">Prices and images are samples. The final price is confirmed after checking dimensions and materials.</p>
                     </div>
                 </div>
             </div>
@@ -59,6 +68,7 @@
 <script src="./js/shared/footer-rooms.js"></script>
 <script src="./js/shared/footer-map.js"></script>
 <script src="./js/catalog/data.js"></script>
+<script src="./js/catalog/store.js"></script>
 <script src="./js/pages/catalog.js"></script>
 <script src="./js/core/start.js"></script>
 </body>

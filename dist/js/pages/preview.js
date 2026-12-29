@@ -7,7 +7,8 @@ try {
     let sent = false;
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const phone = form.querySelector('input[type="tel"]').value;
+      /* کاربر بدون صفر می‌نویسد؛ سرور 09… می‌خواهد */
+      const phone = '0' + form.querySelector('input[type="tel"]').value.replace(/^[0۰]/, '');
       try {
         if (!sent) {
           await mgApi('forgot', { phone });

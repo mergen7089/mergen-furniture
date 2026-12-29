@@ -13,7 +13,7 @@ for (const p of C.products) {
   if (!C.categories[p.cat]) bad.push(`${p.id}: دسته‌ی «${p.cat}» وجود ندارد`);
   if (!cols.has(p.col)) bad.push(`${p.id}: کالکشن «${p.col}» وجود ندارد`);
   if (!p.fa || !p.en) bad.push(`${p.id}: اسم فارسی و انگلیسی لازم است`);
-  if (!p.img?.length) bad.push(`${p.id}: عکس ندارد`);
+  if (!(p.img?.length >= 3)) bad.push(`${p.id}: حداقل سه عکس لازم است`);
   for (const f of p.img || []) if (!fs.existsSync(new URL('img/' + f, dist))) bad.push(`${p.id}: عکس ${f} در dist/img نیست`);
 }
 const groups = new Set(C.groups.map((g) => g[0]));

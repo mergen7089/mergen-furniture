@@ -17,6 +17,8 @@
 <script src="./js/shared/header-search.js"></script>
 <script src="./js/shared/footer-rooms.js"></script>
 <script src="./js/shared/footer-map.js"></script>
+<script src="./js/catalog/data.js"></script>
+<script src="./js/catalog/store.js"></script>
 <script src="./js/pages/compare.js"></script>
 <script src="./js/core/start.js"></script>
 <script src="./js/core/theme-init.js"></script>
@@ -31,37 +33,43 @@
 <!-- دکمه‌ی موقت تم؛ با اضافه شدن هدر حذفش کن -->
 
 
-<main class="mx-auto w-[min(1400px,calc(100%-32px))] pb-24 pt-16 sm:w-[min(1400px,calc(100%-70px))] sm:pt-20">
-<nav class="mb-8 flex items-center gap-3 text-xs tracking-wide text-soft" aria-label="Path"><a href="en/index.html" class="transition hover:text-at">Home</a><span class="opacity-40">/</span><span class="text-ink">Compare</span></nav>
+<main class="cp">
+    <nav class="cp-crumb" aria-label="Path"><a href="en/index.html">Home</a><span>/</span><span>Compare</span></nav>
+    <header class="cp-head">
+        <p>MERGEN / DUEL</p>
+        <h1>Three choices, <b>one winner.</b></h1>
+        <p class="cp-lead">Put products side by side, say what matters most and see which one the Mergen judge crowns.</p>
+        <a href="en/compare-3d.html" class="cp-3d">3D comparison →</a>
+    </header>
 
-<header class="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-line pb-9">
-<div class="flex items-end gap-5">
-<span class="select-none text-[84px] font-light leading-[.8] text-transparent sm:text-[128px]" style="-webkit-text-stroke:1.5px var(--acc)"><span id="bigNum">0</span><small class="text-[32px] sm:text-[44px]">/3</small></span>
-<div class="pb-1"><p class="mb-2 text-[11px] tracking-[.3em] text-at">SIDE BY SIDE · TRUE SCALE</p>
-<h1 class="text-3xl font-light leading-tight sm:text-5xl">Put them side by side,<br><b class="font-semibold">judge with your own eyes.</b></h1></div></div>
-<p class="max-w-sm text-sm leading-8 text-soft">See pieces at true size next to a 170 cm tall woman. Drag the handle at the bottom to overlap them and see the differences.</p>
-</header>
+    <section id="cpArena" class="cp-arena" aria-label="Selected products"></section>
 
-<section aria-label="Choose a product" class="mb-8"><p class="mb-3 text-xs text-soft">Choose up to three products</p><div id="picker" class="flex flex-wrap gap-2"></div></section>
+    <section id="cpJudge" class="cp-judge" aria-label="Mergen judge">
+        <div>
+            <h2>Mergen judge</h2>
+            <p>Drag the slider further for what matters more to you.</p>
+            <div id="cpWeights"></div>
+            <p id="cpVerdict" class="cp-verdict" aria-live="polite"></p>
+        </div>
+        <svg id="cpRadar" viewBox="-170 -140 340 280" role="img" aria-label="Comparison chart"></svg>
+    </section>
 
-<section class="rb relative mb-10 rounded-[30px]" aria-label="Comparison stage">
-<div class="relative z-[1] overflow-hidden rounded-[30px] border border-line bg-surface">
-<div id="stage" class="relative h-[400px] sm:h-[440px]" style="direction:ltr"><div id="layer" class="absolute inset-0"></div></div>
-<div class="border-t border-line px-6 py-6 sm:px-10">
-<div id="legend" class="mb-6 flex flex-wrap gap-x-8 gap-y-3 text-xs"></div>
-<div class="flex items-center gap-5 text-xs text-soft"><button id="toSide" class="fill relative shrink-0 rounded-full px-5 py-2">Side by side</button>
-<input id="morph" type="range" min="0" max="100" value="0" aria-label="Side by side to overlapped">
-<button id="toOver" class="fill relative shrink-0 rounded-full px-5 py-2">Overlapped</button></div>
-<div class="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5 text-xs"><span class="text-soft">Which photo goes on top?</span><div id="topPick" class="flex flex-wrap gap-2"></div></div>
-<p class="mt-3 text-[11px] leading-6 text-soft">In “Auto” mode the smallest piece is on top and all layers are semi-transparent. Each piece's frame and number stay visible even if its photo is underneath. Tap any photo to bring it to the front.</p></div></div></section>
+    <section aria-label="Comparison table">
+        <div class="cp-bar"><h2>Comparison table</h2><label><input id="cpOnly" type="checkbox"> Differences only</label></div>
+        <div id="cpTable" class="cp-table"></div>
+    </section>
 
-<section aria-label="Comparison table">
-<div class="mb-5 flex flex-wrap items-center justify-between gap-4"><h2 class="text-2xl font-medium">Technical details</h2>
-<label class="flex cursor-pointer items-center gap-3 text-xs text-soft"><input id="only" type="checkbox" class="peer sr-only"><span class="relative h-6 w-11 rounded-full border border-line bg-s2 transition peer-checked:bg-btn peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-acc after:absolute after:top-0.5 after:right-0.5 after:h-4 after:w-4 after:rounded-full after:bg-ink after:transition peer-checked:after:-translate-x-5"></span>Differences only</label></div>
-<div id="table" class="overflow-x-auto rounded-[26px] border border-line bg-surface"></div>
-</section>
+    <section class="cp-next" aria-label="Continue">
+        <div class="cp-actions">
+            <a href="en/cart.html" class="mg-soft">Go to cart</a>
+            <a href="en/collection.html" class="mg-soft">Go to collection</a>
+        </div>
+        <div class="cp-search">
+            <input id="cpSearch" type="search" placeholder="Search a product to compare… (e.g. sofa, table)" aria-label="Search products" autocomplete="off">
+            <div id="cpResults"></div>
+        </div>
+    </section>
 </main>
-<div id="toasts" class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 space-y-2"></div>
 
 <!-- 05 FOOTER (کپی از index.html) -->
         <script src="./js/shared/layout-footer.js"></script>

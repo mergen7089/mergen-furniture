@@ -6,7 +6,7 @@
     @apply h-[2px] bg-[#fff] w-full;
   }
   .c-mega-nav {
-    @apply hover:after:[transform:scaleX(1)] [&.active]:after:[transform:scaleX(1)] after:inset-x-[4px] after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[-9px] after:h-[2px] after:bg-[var(--accent)] light:after:bg-(color:--accent) after:[transition:.25s] py-0 px-[4px] border-0 border-none text-[length:inherit] relative bg-none cursor-pointer font-[weight:inherit] whitespace-nowrap text-inherit [font-style:inherit] leading-[inherit] font-[family-name:inherit];
+    @apply hover:after:[transform:scaleX(1)] [&.active]:after:[transform:scaleX(1)] after:inset-x-[4px] after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[-9px] after:h-[2px] after:bg-[var(--accent)] light:after:bg-(color:--accent) after:[transition:.25s] py-0 px-[4px] border-0 border-none text-[length:inherit] relative bg-none cursor-pointer font-bold whitespace-nowrap text-inherit [font-style:inherit] leading-[inherit] font-[family-name:inherit];
   }
   .c-a {
     @apply hover:after:[transform:scaleX(1)] after:inset-x-0 after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[24px] after:h-[2px] after:bg-(color:--brand-green) after:[transition:.25s] py-[37px] px-0 border-0 border-none relative bg-none cursor-pointer font-semibold text-[14px] whitespace-nowrap;
@@ -21,7 +21,7 @@
     @apply text-(color:--ink)! [text-shadow:none]! dark:text-[#f5f3ee]! py-[27px] px-[8px] text-[12px] relative whitespace-nowrap [transition:.2s] mx900:py-[22px] mx900:px-[12px] hover:after:[transform:scaleX(1)] [&.active]:after:[transform:scaleX(1)] after:inset-x-[8px] after:[transform:scaleX(0)] after:content-[''] after:absolute after:bottom-[17px] after:h-[1px] after:bg-(color:--brand-green) after:[transition:.2s];
   }
   .c-sticky-link {
-    @apply relative py-[6px] px-[2px] text-[15px] font-semibold [transition:transform_.3s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-y-[2px] hover:text-(color:--accent) after:content-[''] after:absolute after:inset-x-[2px] after:bottom-0 after:h-[2px] after:bg-[var(--accent)] light:after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.35s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
+    @apply relative py-[6px] px-[2px] text-[15px] font-bold [transition:transform_.3s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-y-[2px] hover:text-(color:--accent) after:content-[''] after:absolute after:inset-x-[2px] after:bottom-0 after:h-[2px] after:bg-[var(--accent)] light:after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.35s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
   }
   .c-lang {
     @apply inline-flex items-center gap-[6px] py-[5px] px-[11px] rounded-full border border-(color:--line) bg-transparent text-[12px] font-bold tracking-[1px] cursor-pointer [transition:color_.25s,border-color_.25s,background_.25s] hover:text-(color:--accent) hover:border-(color:--accent);

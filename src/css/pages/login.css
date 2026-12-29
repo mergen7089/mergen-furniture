@@ -32,9 +32,11 @@ html:not(.dark)[data-page="login"] .card { box-shadow: 0 35px 100px rgba(25,35,2
 html:not(.dark)[data-page="login"] .scene { background: #FBF0DD; }
 html:not(.dark)[data-page="login"] .scene:before { background: radial-gradient(800px 520px at 80% 12%, rgba(255,148,120,.24), transparent 62%), radial-gradient(700px 520px at 8% 92%, rgba(255,182,39,.18), transparent 62%), linear-gradient(rgba(36,28,21,.045) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(36,28,21,.045) 1px, transparent 1px) 0 0 / 64px 64px, #FBF0DD; }
 html:not(.dark)[data-page="login"] .scene:after { display: none; }
-html:not(.dark)[data-page="login"] .card::before { background: conic-gradient(from 0deg, transparent 0 72%, #FFC9B8 77%, #FF6A4D 79%, #FFC9B8 81%, transparent 86%); }
-html:not(.dark)[data-page="login"] .card::after { background: #fff; }
-html:not(.dark)[data-page="login"] .card { box-shadow: 0 30px 80px rgba(120,80,40,.16); background: var(--line); }
+/* تم روشن: دو نور گرم دور کارت می‌چرخند و موجی از نور از روی کارت رد می‌شود */
+@keyframes login-sheen { from { background-position: 120% 0 } to { background-position: -20% 0 } }
+html:not(.dark)[data-page="login"] .card { padding: 4px; background: #F1DFC0; box-shadow: 0 30px 80px rgba(214,67,31,.22); }
+html:not(.dark)[data-page="login"] .card::before { background: conic-gradient(from 0deg, transparent 0 8%, #FFB627 18%, #FF6A4D 24%, transparent 30% 58%, #FFB627 68%, #FF6A4D 74%, transparent 80%); }
+html:not(.dark)[data-page="login"] .card::after { inset: 4px; border-radius: 26px; background: linear-gradient(115deg, #fff 38%, #FFE1D6 50%, #fff 62%) 0 0 / 300% 100%; animation: login-sheen 6s linear infinite; }
 html:not(.dark)[data-page="login"] main input:not([type="checkbox"]) { color: var(--ink); background: #FBF6EC; border: 1px solid rgba(36,28,21,.16); }
 html:not(.dark)[data-page="login"] main input:not([type="checkbox"]):focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,106,77,.14); }
 html:not(.dark)[data-page="login"] main input::placeholder { color: #A8988A; }

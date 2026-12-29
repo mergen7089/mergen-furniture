@@ -28,7 +28,7 @@ try {
       if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
       if (/\d/.test(v)) score++;
       if (/[^A-Za-z0-9]/.test(v)) score++;
-      bars.forEach((b,i)=> b.style.background = i < score ? '#79D6AA' : 'rgba(255,255,255,.10)');
+      bars.forEach((b,i)=> b.style.background = i < score ? 'var(--mg)' : 'var(--line)');
     });
 
     const form = document.getElementById('registerForm');

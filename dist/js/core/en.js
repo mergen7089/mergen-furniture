@@ -1175,8 +1175,8 @@ const D = {
 "از علاقه‌مندی‌ها\">": "from wishlist",
 "همه": "All",
 "لیستت خالی است؛ بودجه‌ات دست‌نخورده مانده.": "Your list is empty; your budget is untouched.",
-"میلیون تومان بیشتر از بودجه‌ات است. شاید یکی را برای بعد نگه داری؟": "million Toman over your budget. Maybe keep one for later?",
-"میلیون تومان تا سقف بودجه‌ات باقی مانده.": "million Toman left in your budget.",
+"بیشتر از بودجه‌ات است. شاید یکی را برای بعد نگه داری؟": "over your budget. Maybe keep one for later?",
+"تا سقف بودجه‌ات باقی مانده.": "left in your budget.",
 "بازگردانی": "Undo",
 "» حذف شد": "removed",
 "همه‌ی قطعات به سبد اضافه شد": "All pieces added to the cart",
@@ -1291,7 +1291,54 @@ const D = {
 "سفارشی با این کد پیدا نشد.": "No order was found with this code.",
 "حذف": "Remove",
 "حذف شد": "removed",
-"از علاقه‌مندی‌ها": "from wishlist"
+"از علاقه‌مندی‌ها": "from wishlist",
+"سرویس خواب نوجوان": "Teen bedroom set",
+"کالکشن نیلا": "Nila collection",
+"کالکشن سامان": "Saman collection",
+"ارتباط با مدیر فروش": "Contact the sales manager",
+"مشاهده‌ی محصول": "View product",
+"کالکشن مرگن": "Mergen collection",
+"شناسایی": "Identify",
+"تأیید": "Verify",
+"بازیابی": "Restore",
+"مثلاً {n}": "e.g. {n}",
+"سه انتخاب،": "Three choices,",
+"یک برنده.": "one winner.",
+"محصول‌ها را کنار هم بگذار، بگو چه چیزی برایت مهم‌تر است و ببین داور مرگن تاج را به کدام می‌دهد.": "Put products side by side, say what matters most and see which one the Mergen judge crowns.",
+"مقایسه‌ی سه‌بعدی ←": "3D comparison →",
+"داور مرگن": "Mergen judge",
+"هر چه برایت مهم‌تر است، دستگیره‌اش را بیشتر بکش.": "Drag the slider further for what matters more to you.",
+"رفتن به سبد خرید": "Go to cart",
+"رفتن به کالکشن": "Go to collection",
+"محصولات انتخاب‌شده": "Selected products",
+"نمودار مقایسه": "Comparison chart",
+"جستجوی محصول برای مقایسه… (مثلاً مبل، میز)": "Search a product to compare… (e.g. sofa, table)",
+"سه‌بعدی": "3D",
+"مقایسه‌ی سه‌بعدی | مرگن": "3D comparison | Mergen",
+"اتاق‌های کودک": "Kids' rooms",
+"اتاق نوزاد یک": "Nursery one",
+"آرام و روشن برای روزهای اول.": "Calm and bright for the first days.",
+"اتاق کودک دو": "Kids' room two",
+"جا برای بازی و خیال.": "Room to play and imagine.",
+"اتاق کودک سه": "Kids' room three",
+"رنگ‌های ملایم، خواب آرام.": "Soft colours, restful sleep.",
+"اتاق کودک چهار": "Kids' room four",
+"گوشه‌ای برای یاد گرفتن.": "A corner for learning.",
+"اتاق کودک پنج": "Kids' room five",
+"با قد و سلیقه‌ی او بزرگ می‌شود.": "Grows with their height and taste.",
+"اتاق کودک شش": "Kids' room six",
+"ساخت سفارشی با زبان طراحی مرگن.": "Made to order in the Mergen design language.",
+"بسته به محل استفاده، MDF روکش چوب، ملامینه یا های‌گلاس انتخاب می‌شود. برای اتاق کودک، لبه‌ها نوارکاری و گوشه‌ها گرد می‌شوند تا سطح صاف و بی‌خطر بماند.": "Veneered, melamine or high-gloss MDF is chosen by where the piece is used. In kids' rooms, edges are banded and corners rounded so surfaces stay smooth and safe.",
+"قطعه‌ها با دستگاه CNC از روی نقشه برش و سوراخ‌کاری می‌شوند؛ اتصال‌ها دقیق جا می‌افتند و طرح‌های دلخواه روی درها و تاج تخت تکرارپذیرند.": "Parts are cut and drilled on a CNC machine from drawings, so joints fit precisely and custom patterns can be repeated on doors and headboards.",
+"رنگ بدنه و پرداخت مات، نیمه‌مات یا براق را خودتان انتخاب می‌کنید. می‌شود با بزرگ‌تر شدن کودک، رنگ درها و دستگیره‌ها را عوض کرد.": "You choose the body colour and a matte, satin or gloss finish. Door colours and handles can change as your child grows.",
+"ابعاد اتاق، جای پنجره و در، تعداد وسایل و سلیقه‌ی شما را می‌گیریم و قطعه‌ها را برای همان فضا طراحی می‌کنیم.": "We take your room size, window and door positions, the pieces you need and your taste, then design for that exact space.",
+"قیمت‌ها و تصاویر نمونه هستند. قیمت نهایی پس از بررسی ابعاد و متریال تأیید می‌شود.": "Prices and images are samples. The final price is confirmed after checking dimensions and materials.",
+"نمایش تمام‌صفحه": "Full screen",
+"ست مبل سپیده": "Sepideh sofa set",
+"ست مبل ستاره": "Setareh sofa set",
+"میز تلویزیون ماهور": "Mahoor TV unit",
+"سرویس خواب رستا": "Rasta bedroom set",
+"سرویس خواب ارغوان": "Arghavan bedroom set",
 };
 const FA = /[\u0600-\u06FF]/, NUM = /[0-9۰-۹]+(?:[٬,٫.][0-9۰-۹]+)*/g;
 const latin = s => s.replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/٬/g, ',').replace(/٫/g, '.').replace(/٪/g, '%').replace(/،/g, ',').replace(/؟/g, '?');
@@ -1303,8 +1350,12 @@ function exact(s) {
   let i = 0;
   return s.match(/^\s*/)[0] + D[key].replace(/\{n\}/g, () => nums[i++]) + s.match(/\s*$/)[0];
 }
+/* قیمت‌ها در نسخه‌ی انگلیسی به دلار: هر دلار ۳۰۰٬۰۰۰ تومان */
+const RATE = 300000, MONEY = /([0-9۰-۹][0-9۰-۹٬,٫.]*)\s*(میلیون )?تومان/g;
+const usd = (m, num, million) => '$' + Math.round(Number(latin(num).replace(/,/g, '')) * (million ? 1e6 : 1) / RATE).toLocaleString('en-US');
 function t(s) {
   if (!FA.test(s)) return s;
+  s = s.replace(MONEY, usd);
   let out = exact(s);
   if (out === null) {
     out = s.split(/(\n| · | \/ | • | — |«|»|: )/).map(p => exact(p) ?? p).join('');
@@ -1332,5 +1383,5 @@ new MutationObserver(list => {
   for (const m of list) if (m.type === 'childList') m.addedNodes.forEach(fix); else fix(m.target);
 }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR });
 /* تست کوچک: اگر ترجمه‌ی عدد و کلید خراب شود، در کنسول خطا می‌دهد */
-console.assert(t('۳ کشو') === '3 drawers', 'en.js: translation self-check failed');
+console.assert(t('۳ کشو') === '3 drawers' && t('۶۰٬۰۰۰٬۰۰۰ تومان') === '$200', 'en.js: translation self-check failed');
 })();

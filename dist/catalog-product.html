@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta content="width=device-width,initial-scale=1" name="viewport">
     <title>جزئیات محصول | MERGEN Furniture</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="icon" href="img/logo.jpg">
     <meta content="انتخاب قطعه‌ها، اندازه، رنگ و متریال محصولات سفارشی مرگن." name="description">
     <link href="./css/style.css" rel="stylesheet">
     <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
@@ -21,9 +21,12 @@
             <nav id="ctCrumb" class="ct-crumb" aria-label="مسیر صفحه"></nav>
             <div class="ct-layout">
                 <div class="ct-gallery">
-                    <div id="ctMain" class="swiper"><div class="swiper-wrapper"></div>
+                    <div class="ct-stage">
+                        <div id="ctMain" class="swiper"><div class="swiper-wrapper"></div></div>
                         <button type="button" class="ct-nav ct-prev" aria-label="تصویر قبلی">›</button>
                         <button type="button" class="ct-nav ct-next" aria-label="تصویر بعدی">‹</button>
+                        <button type="button" id="ctExpand" class="ct-nav ct-expand" aria-label="نمایش تمام‌صفحه"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+                        <p class="ct-counter"><b id="ctNow">۱</b> / <span id="ctOf"></span></p>
                     </div>
                     <div id="ctThumbs" class="swiper"><div class="swiper-wrapper"></div></div>
                 </div>
@@ -35,11 +38,17 @@
                     <div class="ct-order">
                         <h2>انتخاب شما</h2>
                         <ul id="ctSummary" aria-live="polite"></ul>
+                        <p class="ct-total">قیمت <b id="ctTotal"></b></p>
                         <div class="ct-actions">
-                            <a id="ctOrder" class="ct-btn ct-primary">ثبت درخواست سفارش</a>
+                            <button type="button" id="ctAdd" class="ct-btn ct-primary">افزودن به سبد خرید</button>
+                            <a id="ctOrder" class="ct-btn">ثبت درخواست سفارش</a>
                             <a id="ctWhatsapp" class="ct-btn" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ارسال در واتساپ</a>
                         </div>
-                        <p class="ct-note">قیمت نهایی پس از بررسی ابعاد و متریال اعلام می‌شود. تصاویر نمونه هستند.</p>
+                        <div class="ct-actions">
+                            <button type="button" id="ctCompare" class="ct-btn" aria-pressed="false"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> <span>مقایسه</span></button>
+                            <button type="button" id="ctWish" class="ct-btn" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i> <span>علاقه‌مندی</span></button>
+                        </div>
+                        <p class="ct-note">قیمت‌ها و تصاویر نمونه هستند. قیمت نهایی پس از بررسی ابعاد و متریال تأیید می‌شود.</p>
                     </div>
                 </div>
             </div>
@@ -57,6 +66,7 @@
 <script src="./js/shared/footer-rooms.js"></script>
 <script src="./js/shared/footer-map.js"></script>
 <script src="./js/catalog/data.js"></script>
+<script src="./js/catalog/store.js"></script>
 <script src="./js/pages/catalog.js"></script>
 <script src="./js/core/start.js"></script>
 </body>

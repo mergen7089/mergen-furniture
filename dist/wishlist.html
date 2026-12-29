@@ -16,6 +16,8 @@
 <script src="./js/shared/header-search.js"></script>
 <script src="./js/shared/footer-rooms.js"></script>
 <script src="./js/shared/footer-map.js"></script>
+<script src="./js/catalog/data.js"></script>
+<script src="./js/catalog/store.js"></script>
 <script src="./js/pages/wishlist.js"></script>
 <script src="./js/core/start.js"></script>
 <script src="./js/core/theme-init.js"></script>
@@ -35,7 +37,6 @@
 
 <header class="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-line pb-9">
 <div class="flex items-end gap-5">
-<span id="bigNum" class="select-none text-[84px] font-light leading-[.8] text-transparent sm:text-[128px]" style="-webkit-text-stroke:1.5px var(--acc)">۰</span>
 <div class="pb-1"><p class="mb-2 text-[11px] tracking-[.3em] text-at">MY SPACE · WISHLIST</p>
 <h1 class="text-3xl font-light leading-tight sm:text-5xl">خانه‌ی رؤیایی‌ات را<br><b class="font-semibold">همین‌جا بچین.</b></h1></div></div>
 <p class="max-w-sm text-sm leading-8 text-soft">هر قطعه‌ای که دلت را برد اینجا نگه می‌داریم؛ بودجه‌ات را بسنج، رنگ‌ها را انتخاب کن و وقتی مطمئن شدی، یک‌جا به سبد ببر.</p>
@@ -72,7 +73,7 @@
 <label class="mt-5 mb-6 flex items-center justify-between gap-3 text-xs text-soft">بودجه‌ی من
 <span class="flex items-center gap-2 rounded-full border border-line px-4 py-2 transition focus-within:border-acc"><input id="budget" type="number" min="1" step="5" class="num w-14 bg-transparent text-center text-sm text-ink focus:outline-hidden" aria-label="بودجه به میلیون تومان"><span>میلیون</span></span></label>
 <button id="addAll" class="mb-3 w-full rounded-full bg-btn px-6 py-4 text-sm font-medium text-onbtn transition hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_var(--acc)]">افزودن همه به سبد</button>
-<div class="flex gap-3"><button id="copy" class="flex-1 rounded-full border border-line px-4 py-3 text-xs text-ink transition hover:border-acc hover:text-at">کپی لیست</button><button id="clear" class="flex-1 rounded-full border border-line px-4 py-3 text-xs text-soft transition hover:border-red-400 hover:text-red-400">پاک کردن همه</button></div>
+<div class="flex gap-3"><button id="copy" class="flex-1 rounded-full border border-line px-4 py-3 text-xs text-ink transition hover:border-acc hover:text-at">کپی لیست</button><button id="clear" class="flex-1 rounded-full border border-line px-4 py-3 text-xs text-soft transition hover:border-red-400 hover:text-red-400 dark:hover:border-(--accent) dark:hover:text-(--accent)">پاک کردن همه</button></div>
 </div></div></aside>
 </div>
 </main>

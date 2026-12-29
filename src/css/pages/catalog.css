@@ -39,15 +39,37 @@
 .ct-crumb a:hover { color: var(--accent); }
 .ct-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 44px; align-items: start; }
 .ct-gallery { position: sticky; top: 84px; }
-#ctMain { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; aspect-ratio: 4 / 3; }
+.ct-price { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.ct-stage { position: relative; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: #fff; }
+#ctMain { aspect-ratio: 4 / 3; perspective: 1400px; }
+#ctMain .swiper-slide { overflow: hidden; background: #fff; }
 #ctMain img { width: 100%; height: 100%; object-fit: contain; }
-.ct-nav { position: absolute; top: 50%; z-index: 2; width: 38px; height: 38px; border-radius: 50%; background: #0007; color: #fff; font-size: 22px; transform: translateY(-50%); cursor: pointer; }
+.ct-gallery:not(.ct-full) #ctMain .swiper-slide-active img { animation: ct-breathe 5.4s ease-out both; }
+@keyframes ct-breathe { from { transform: scale(1.07); filter: saturate(.85) brightness(1.06); } to { transform: scale(1); filter: none; } }
+.ct-nav { position: absolute; top: 50%; z-index: 3; width: 40px; height: 40px; border-radius: 50%; background: #0007; color: #fff; font-size: 22px; transform: translateY(-50%); cursor: pointer; backdrop-filter: blur(6px); transition: background .25s; }
+.ct-nav:hover { background: var(--accent); color: var(--bg); }
 .ct-prev { right: 12px; }
 .ct-next { left: 12px; }
-#ctThumbs { overflow: hidden; margin-top: 10px; }
-#ctThumbs .swiper-slide { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; aspect-ratio: 4 / 3; background: #fff; opacity: .55; cursor: pointer; }
-#ctThumbs .swiper-slide-thumb-active { opacity: 1; border-color: var(--accent); }
+.ct-expand { top: 12px; left: 12px; transform: none; font-size: 14px; }
+.ct-counter { position: absolute; z-index: 3; top: 14px; right: 14px; padding: 4px 12px; border-radius: 999px; background: #0007; color: #fff; font-size: 11px; pointer-events: none; }
+.ct-counter b { font-size: 15px; }
+#ctThumbs { overflow: hidden; margin-top: 12px; }
+#ctThumbs .swiper-slide { position: relative; width: 96px; height: 70px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; opacity: .5; cursor: pointer; transition: opacity .3s, width .5s cubic-bezier(.2,.8,.2,1); }
+#ctThumbs .swiper-slide-thumb-active { width: 150px; opacity: 1; border-color: var(--accent); }
 #ctThumbs img { width: 100%; height: 100%; object-fit: cover; }
+#ctThumbs i { position: absolute; inset: auto 0 0 0; height: 4px; background: var(--accent); transform-origin: right; transform: scaleX(0); }
+#ctThumbs .swiper-slide-thumb-active i { transform: scaleX(var(--play, 0)); }
+.ct-gallery.ct-full { position: fixed; inset: 0; z-index: 6000; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px; background: #050806f2; }
+.ct-full .ct-stage { flex: 1; min-height: 0; background: transparent; border: 0; }
+.ct-full #ctMain { height: 100%; aspect-ratio: auto; }
+.ct-full #ctMain .swiper-slide { background: transparent; }
+.ct-total { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.ct-total b { font-size: 19px; color: var(--accent); }
+.ct-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.ct-btn:disabled { opacity: .4; cursor: default; }
+#mgToast { position: fixed; z-index: 7000; bottom: 24px; left: 50%; max-width: calc(100% - 32px); padding: 13px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 13px; box-shadow: 0 20px 50px #0005; transform: translate(-50%, 24px); opacity: 0; visibility: hidden; transition: .35s; }
+#mgToast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+#mgToast a { font-weight: 800; text-decoration: underline; }
 
 .ct-info h2, .ct-related h2 { margin: 22px 0 10px; font-size: 17px; font-weight: 700; }
 .ct-info h2 small { font-size: 11px; font-weight: 400; color: var(--ink-soft); }

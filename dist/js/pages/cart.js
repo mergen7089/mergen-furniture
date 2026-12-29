@@ -218,7 +218,7 @@ try {
 
               <img loading="lazy" decoding="async"
                 src="${esc(item.image || "img/sofatable.jpg")}"
-                alt="${esc(item.name || "")}"
+                alt="${esc((mgEN && item.nameEn) || item.name || "")}"
                 class="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
               />
 
@@ -243,7 +243,7 @@ try {
                     </p>
 
                     <h3 class="mt-2 text-lg font-bold">
-                      ${esc(item.name || "محصول")}
+                      ${esc((mgEN && item.nameEn) || item.name || "محصول")}
                     </h3>
 
                     <p class="mt-1 text-[9px] tracking-[0.2em] text-[#7C6C58] dark:text-[#A9B7AF]">
@@ -541,11 +541,11 @@ try {
 
     const demoProduct = {
 
-      id: "aura-console",
+      id: "console-sepideh",
 
-      name: "میز کنسول آورا",
+      name: "میز کنسول سپیده",
 
-      englishName: "AURA CONSOLE",
+      englishName: "Sepideh",
 
       category: "میز کنسول",
 
@@ -555,11 +555,11 @@ try {
 
       colorHex: "#17251F",
 
-      price: 128000000,
+      price: 18000000,
 
       qty: 1,
 
-      image: "img/sofatable.jpg"
+      image: "img/console.webp"
 
     };
 

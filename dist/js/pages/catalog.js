@@ -10,11 +10,10 @@
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const $ = (id) => document.getElementById(id);
 
-  const byId = new Map(C.products.map((p) => [p.id, p]));
+  const { byId, cat, money } = mgStore;
   const col = (id) => C.collections.find((c) => c.id === id);
-  const cat = (p) => C.categories[p.cat];
   const inCat = (key) => C.products.filter((p) => p.cat === key);
-  const title = (p) => (mgEN ? `${p.en} ${cat(p).en.toLowerCase()}` : `${cat(p).fa} ${p.fa}`);
+  const title = mgStore.title;
   const src = (file) => 'img/' + file;
   const link = (q) => mgUrl('catalog.html' + (q ? '?' + q : ''));
   const plink = (p) => mgUrl('catalog-product.html?id=' + p.id);
@@ -26,7 +25,48 @@
 
   const card = (p) => `<a class="ct-card" href="${plink(p)}">
     <span class="ct-shot"><img loading="lazy" decoding="async" src="${src(p.img[0])}" alt="${esc(title(p))}"></span>
-    <span class="ct-card-text"><b>${esc(title(p))}</b><small>${T('کالکشن', 'Collection')} ${esc(L(col(p.col)))}</small></span></a>`;
+    <span class="ct-card-text"><b>${esc(title(p))}</b><small>${T('کالکشن', 'Collection')} ${esc(L(col(p.col)))}</small><span class="ct-price">${money(mgStore.price(p))}</span></span></a>`;
+
+  /* ===================== گالری محصول =====================
+     Swiper: ورق‌خوردن سه‌بعدی، پخش خودکار با نوار پیشرفت، تصاویر کوچک و بزرگ‌نمایی تمام‌صفحه */
+  function gallery(p) {
+    const slides = (lazy) => p.img.map((f, i) => `<div class="swiper-slide"><div class="swiper-zoom-container"><img src="${src(f)}" alt="${esc(title(p))} - ${n(i + 1)}"${lazy && i ? ' loading="lazy"' : ''}></div></div>`).join('');
+    const main = $('ctMain'), thumbsBox = $('ctThumbs'), box = main.closest('.ct-gallery');
+    main.querySelector('.swiper-wrapper').innerHTML = slides(true);
+    thumbsBox.querySelector('.swiper-wrapper').innerHTML = p.img.map((f) => `<div class="swiper-slide"><img src="${src(f)}" alt=""><i></i></div>`).join('');
+    $('ctOf').textContent = n(p.img.length);
+    if (!window.Swiper) return;
+    const thumbs = new Swiper(thumbsBox, { slidesPerView: 'auto', spaceBetween: 10, watchSlidesProgress: true });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const swiper = new Swiper(main, {
+      thumbs: { swiper: thumbs },
+      navigation: { prevEl: '.ct-prev', nextEl: '.ct-next' },
+      keyboard: true,
+      grabCursor: true,
+      rewind: true,
+      speed: calm ? 0 : 900,
+      zoom: { maxRatio: 3 },
+      autoplay: calm ? false : { delay: 4500, pauseOnMouseEnter: true, disableOnInteraction: false },
+      effect: 'creative',
+      creativeEffect: {
+        prev: { translate: ['-28%', 0, -420], rotate: [0, 0, -6], opacity: 0, shadow: true },
+        next: { translate: ['100%', 0, 0], rotate: [0, -28, 0] },
+      },
+      on: {
+        slideChange: (s) => { $('ctNow').textContent = n(s.realIndex + 1); },
+        autoplayTimeLeft: (s, left, progress) => box.style.setProperty('--play', 1 - progress),
+      },
+    });
+    const full = (open) => {
+      box.classList.toggle('ct-full', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (!open) swiper.zoom.out();
+      if (swiper.autoplay) open ? swiper.autoplay.stop() : swiper.autoplay.start();
+      swiper.update();
+    };
+    $('ctExpand').addEventListener('click', () => full(!box.classList.contains('ct-full')));
+    addEventListener('keydown', (e) => e.key === 'Escape' && box.classList.contains('ct-full') && full(false));
+  }
 
   /* ===================== لیست محصولات و کالکشن‌ها ===================== */
   PAGES.catalog = function () {
@@ -104,10 +144,7 @@
     const p = byId.get(new URLSearchParams(location.search).get('id'));
     if (!p) { $('ctMissing').hidden = false; return; }
     const k = cat(p), c = col(p.col);
-    const rules = (p.parts || k.parts || [['self', 1]]).map(([id, def, over]) => {
-      const base = id === 'self' ? { fa: k.fa, en: k.en, max: 12, self: true } : C.parts[id];
-      return { id, ...base, ...over, def };
-    });
+    const rules = mgStore.rules(p);
     const sel = {
       capacity: k.capacity ? k.capacity[0] : 0,
       opts: {},
@@ -134,13 +171,7 @@
     $('ctDesc').textContent = (mgEN ? p.descEn : p.desc) || T(
       `${c.note}. ساخت سفارشی در کارگاه مرگن؛ ابعاد، رنگ و متریال با سلیقه‌ی شما نهایی می‌شود.`,
       `${c.noteEn}. Made to order in the MERGEN workshop; size, colour and material are finalised with you.`);
-    const shots = p.img.map((f, i) => `<div class="swiper-slide"><img src="${src(f)}" alt="${esc(title(p))} - ${n(i + 1)}"${i ? ' loading="lazy"' : ''}></div>`).join('');
-    $('ctMain').firstElementChild.innerHTML = shots;
-    $('ctThumbs').firstElementChild.innerHTML = shots;
-    if (window.Swiper) {
-      const thumbs = new Swiper('#ctThumbs', { slidesPerView: 4, spaceBetween: 10, watchSlidesProgress: true });
-      new Swiper('#ctMain', { thumbs: { swiper: thumbs }, navigation: { prevEl: '.ct-prev', nextEl: '.ct-next' }, keyboard: true });
-    }
+    gallery(p);
 
     const step = (id, q, max, label) => `<span class="ct-step">
       <button type="button" data-k="${id}:-" aria-label="${esc(T('کم کردن ', 'Less ') + label)}"${q <= 0 ? ' disabled' : ''}>−</button><output>${n(q)}</output>
@@ -179,6 +210,7 @@
       return out;
     }
 
+    let total = 0, detail = '';
     function render() {
       const focus = document.activeElement?.dataset?.k;
       const capacity = sel.capacity && (p.cat === 'dining' || tableOn())
@@ -199,6 +231,15 @@
 
       const picked = lines();
       const any = rules.some((r) => qty(r));
+      total = rules.reduce((sum, r) => {
+        const s = sel.parts[r.id], n = qty(r);
+        if (!n) return sum;
+        const extra = r.self && p.cat === 'dining' ? (sel.capacity - 6) * 3000000 : 0;
+        return sum + n * (mgStore.partPrice(p, r, s.size, s.model) + extra);
+      }, 0);
+      detail = any ? picked.join('، ') : '';
+      $('ctTotal').textContent = money(total);
+      $('ctAdd').disabled = !any;
       $('ctSummary').innerHTML = any ? picked.map((x) => `<li>${esc(x)}</li>`).join('') : `<li>${T('حداقل یک قطعه انتخاب کنید.', 'Choose at least one piece.')}</li>`;
       const text = [T('محصول: ', 'Product: ') + title(p) + ` (${p.id})`, T('کالکشن: ', 'Collection: ') + L(c), ...picked.map((x) => '• ' + x), T('لطفاً قیمت و زمان ساخت را اعلام کنید.', 'Please send me the price and lead time.')].join('\n');
       const u = new URLSearchParams({ type: k.order, summary: text });
@@ -228,6 +269,28 @@
       else return;
       render();
     });
+    $('ctAdd').addEventListener('click', () => {
+      mgStore.addCart(p, { price: total, detail });
+      mgStore.toast(T('به سبد خرید اضافه شد.', 'Added to cart.'), 'cart.html', T('مشاهده‌ی سبد', 'View cart'));
+    });
+    /* دکمه‌های مقایسه و علاقه‌مندی */
+    const flag = (id, key, on, off, max, page, label) => {
+      const b = $(id);
+      const paint = () => {
+        const has = mgStore.known(key).includes(p.id);
+        b.setAttribute('aria-pressed', has);
+        b.querySelector('span').textContent = has ? on : off;
+      };
+      b.addEventListener('click', () => {
+        const added = mgStore.toggle(key, p.id, max);
+        paint();
+        if (added === null) mgStore.toast(T('حداکثر سه محصول را می‌شود مقایسه کرد.', 'You can compare up to three products.'), page, label);
+        else if (added) mgStore.toast(T('اضافه شد.', 'Added.'), page, label);
+      });
+      paint();
+    };
+    flag('ctCompare', mgStore.COMPARE, T('در فهرست مقایسه', 'In comparison'), T('مقایسه', 'Compare'), 3, 'compare.html', T('رفتن به مقایسه', 'Open comparison'));
+    flag('ctWish', mgStore.WISH, T('در علاقه‌مندی‌ها', 'In wishlist'), T('علاقه‌مندی', 'Wishlist'), 100, 'wishlist.html', T('مشاهده‌ی لیست', 'View list'));
     render();
 
     const more = k.match.map((key) => mate(key, p));
