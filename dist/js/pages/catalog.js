@@ -1,0 +1,236 @@
+/* =============================================================================
+   MERGEN — کاتالوگ: catalog.html (لیست و کالکشن‌ها) و catalog-product.html (محصول)
+   داده‌ها فقط در js/catalog/data.js هستند؛ این فایل برای محصول جدید تغییر نمی‌کند.
+   ============================================================================= */
+(() => {
+  const C = window.CATALOG || CATALOG;
+  const L = (o, k = 'fa') => (mgEN ? o[k === 'fa' ? 'en' : k + 'En'] : o[k]);
+  const T = (fa, en) => (mgEN ? en : fa);
+  const n = (x) => x.toLocaleString(mgEN ? 'en' : 'fa-IR', { useGrouping: false });
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const $ = (id) => document.getElementById(id);
+
+  const byId = new Map(C.products.map((p) => [p.id, p]));
+  const col = (id) => C.collections.find((c) => c.id === id);
+  const cat = (p) => C.categories[p.cat];
+  const inCat = (key) => C.products.filter((p) => p.cat === key);
+  const title = (p) => (mgEN ? `${p.en} ${cat(p).en.toLowerCase()}` : `${cat(p).fa} ${p.fa}`);
+  const src = (file) => 'img/' + file;
+  const link = (q) => mgUrl('catalog.html' + (q ? '?' + q : ''));
+  const plink = (p) => mgUrl('catalog-product.html?id=' + p.id);
+  /* محصول هم‌کالکشن در یک دسته؛ اگر نبود، یکی را ثابت (نه تصادفی) انتخاب می‌کند */
+  const mate = (key, p) => {
+    const list = inCat(key);
+    return list.find((x) => x.col === p.col && x.id !== p.id) || list.filter((x) => x.id !== p.id)[C.collections.findIndex((c) => c.id === p.col) % Math.max(1, list.length - (key === p.cat ? 1 : 0))];
+  };
+
+  const card = (p) => `<a class="ct-card" href="${plink(p)}">
+    <span class="ct-shot"><img loading="lazy" decoding="async" src="${src(p.img[0])}" alt="${esc(title(p))}"></span>
+    <span class="ct-card-text"><b>${esc(title(p))}</b><small>${T('کالکشن', 'Collection')} ${esc(L(col(p.col)))}</small></span></a>`;
+
+  /* ===================== لیست محصولات و کالکشن‌ها ===================== */
+  PAGES.catalog = function () {
+    const q = new URLSearchParams(location.search);
+    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', s: '', shown: 24 };
+    if (state.cat && C.categories[state.cat]) state.group = C.categories[state.cat].group;
+
+    const chip = (key, value, label, on) => `<button type="button" class="ct-chip" data-key="${key}" data-value="${value}" aria-pressed="${on}">${esc(label)}</button>`;
+    const fold = (s) => s.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/‌/g, ' ').toLowerCase().trim();
+
+    function renderCollections() {
+      $('ctGrid').innerHTML = C.collections.map((c) => {
+        const items = C.products.filter((p) => p.col === c.id);
+        const shots = ['sofa', 'bedroom', 'dining', 'tv'].map((k) => items.find((p) => p.cat === k)).filter(Boolean);
+        return `<a class="ct-col" href="${link('col=' + c.id)}"><span class="ct-mosaic">${(shots.length ? shots : items).slice(0, 4).map((p) => `<img loading="lazy" decoding="async" src="${src(p.img[0])}" alt="">`).join('')}</span>
+          <span class="ct-card-text"><b>${esc(L(c))}</b><small>${esc(L(c, 'note'))} · ${n(items.length)} ${T('محصول', 'items')}</small></span></a>`;
+      }).join('');
+    }
+
+    function render() {
+      const collections = state.view === 'collections';
+      $('ctFilters').hidden = collections;
+      $('ctGrid').className = collections ? 'ct-grid ct-grid-col' : 'ct-grid';
+      $('ctTabProducts').setAttribute('aria-current', collections ? 'false' : 'page');
+      $('ctTabCollections').setAttribute('aria-current', collections ? 'page' : 'false');
+      const c = col(state.col);
+      $('ctTitle').textContent = collections ? T('کالکشن‌ها', 'Collections') : c ? T('کالکشن ' + c.fa, c.en + ' collection') : T('محصولات مرگن', 'MERGEN products');
+      $('ctLead').textContent = c && !collections ? L(c, 'note') + T('. همه‌ی قطعه‌ها با هم ست هستند.', '. Every piece is designed to match.')
+        : collections ? T('هر کالکشن یک خانواده‌ی هماهنگ از مبل، خواب، میز و دکور است.', 'Each collection is a matching family of sofas, bedrooms, tables and décor.')
+        : T('مدل را انتخاب کنید، قطعه‌ها را بچینید و درخواست ساخت بدهید.', 'Pick a model, choose your pieces and request a quote.');
+      history.replaceState(null, '', location.pathname + (() => {
+        const u = new URLSearchParams();
+        for (const k of ['view', 'col', state.cat ? 'cat' : 'group']) if (state[k]) u.set(k, state[k]);
+        return String(u) ? '?' + u : '';
+      })());
+      $('ctMore').hidden = true;
+      $('ctCount').textContent = '';
+      $('ctEmpty').hidden = true;
+      if (collections) return renderCollections();
+
+      $('ctGroups').innerHTML = chip('group', '', T('همه', 'All'), !state.group) + C.groups.map(([id, fa, en]) => chip('group', id, T(fa, en), state.group === id)).join('');
+      const subs = Object.entries(C.categories).filter(([, v]) => v.group === state.group);
+      $('ctCats').innerHTML = subs.length > 1 ? chip('cat', '', T('همه‌ی این بخش', 'All in section'), !state.cat) + subs.map(([k, v]) => chip('cat', k, L(v, 'plural'), state.cat === k)).join('') : '';
+      $('ctCol').value = state.col;
+
+      const words = fold(state.s).split(/\s+/).filter(Boolean);
+      const list = C.products.filter((p) =>
+        (!state.col || p.col === state.col) && (!state.cat || p.cat === state.cat) && (!state.group || cat(p).group === state.group) &&
+        words.every((w) => fold(`${title(p)} ${L(col(p.col))} ${L(cat(p), 'plural')}`).includes(w)));
+      $('ctGrid').innerHTML = list.slice(0, state.shown).map(card).join('');
+      $('ctCount').textContent = `${n(list.length)} ${T('محصول', 'products')}`;
+      $('ctEmpty').hidden = list.length > 0;
+      $('ctMore').hidden = list.length <= state.shown;
+    }
+
+    $('ctCol').innerHTML = `<option value="">${T('همه‌ی کالکشن‌ها', 'All collections')}</option>` + C.collections.map((c) => `<option value="${c.id}">${esc(L(c))}</option>`).join('');
+    $('ctCol').addEventListener('change', (e) => { state.col = e.target.value; state.shown = 24; render(); });
+    $('ctSearch').addEventListener('input', (e) => { state.s = e.target.value; state.shown = 24; render(); });
+    $('ctMore').addEventListener('click', () => { state.shown += 24; render(); });
+    $('ctFilters').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-key]');
+      if (!b) return;
+      const { key, value } = b.dataset;
+      state[key] = value;
+      if (key === 'group') state.cat = '';
+      state.shown = 24;
+      render();
+      $('ctFilters').querySelector(`[data-key="${key}"][data-value="${value}"]`)?.focus();
+    });
+    render();
+  };
+
+  /* ===================== صفحه‌ی محصول ===================== */
+  PAGES['catalog-product'] = function () {
+    const p = byId.get(new URLSearchParams(location.search).get('id'));
+    if (!p) { $('ctMissing').hidden = false; return; }
+    const k = cat(p), c = col(p.col);
+    const rules = (p.parts || k.parts || [['self', 1]]).map(([id, def, over]) => {
+      const base = id === 'self' ? { fa: k.fa, en: k.en, max: 12, self: true } : C.parts[id];
+      return { id, ...base, ...over, def };
+    });
+    const sel = {
+      capacity: k.capacity ? k.capacity[0] : 0,
+      opts: {},
+      parts: Object.fromEntries(rules.map((r) => [r.id, {
+        qty: r.def,
+        size: r.size ?? 0,
+        model: r.ref ? mate(r.ref, p).id : '',
+      }])),
+    };
+    const tableOn = () => !!sel.parts.table?.qty;
+    /* تعداد نهایی هر قطعه: صندلیِ میز ناهارخوری همیشه برابر ظرفیت میز است */
+    const qty = (r) => {
+      if (p.cat === 'dining' && r.id === 'chair') return sel.parts.chair.qty ? sel.capacity : 0;
+      if (p.cat === 'chair' && r.id === 'self' && tableOn()) return sel.capacity;
+      return sel.parts[r.id].qty;
+    };
+
+    document.title = `${title(p)} | MERGEN`;
+    $('ctProduct').hidden = false;
+    $('ctCrumb').innerHTML = `<a href="${mgUrl('index.html')}">${T('خانه', 'Home')}</a> / <a href="${link()}">${T('محصولات', 'Products')}</a> / <a href="${link('cat=' + p.cat)}">${esc(L(k, 'plural'))}</a> / <span>${esc(title(p))}</span>`;
+    $('ctColLink').href = link('col=' + p.col);
+    $('ctColLink').textContent = T('کالکشن ' + c.fa, c.en + ' collection');
+    $('ctName').textContent = title(p);
+    $('ctDesc').textContent = (mgEN ? p.descEn : p.desc) || T(
+      `${c.note}. ساخت سفارشی در کارگاه مرگن؛ ابعاد، رنگ و متریال با سلیقه‌ی شما نهایی می‌شود.`,
+      `${c.noteEn}. Made to order in the MERGEN workshop; size, colour and material are finalised with you.`);
+    const shots = p.img.map((f, i) => `<div class="swiper-slide"><img src="${src(f)}" alt="${esc(title(p))} - ${n(i + 1)}"${i ? ' loading="lazy"' : ''}></div>`).join('');
+    $('ctMain').firstElementChild.innerHTML = shots;
+    $('ctThumbs').firstElementChild.innerHTML = shots;
+    if (window.Swiper) {
+      const thumbs = new Swiper('#ctThumbs', { slidesPerView: 4, spaceBetween: 10, watchSlidesProgress: true });
+      new Swiper('#ctMain', { thumbs: { swiper: thumbs }, navigation: { prevEl: '.ct-prev', nextEl: '.ct-next' }, keyboard: true });
+    }
+
+    const step = (id, q, max, label) => `<span class="ct-step">
+      <button type="button" data-k="${id}:-" aria-label="${esc(T('کم کردن ', 'Less ') + label)}"${q <= 0 ? ' disabled' : ''}>−</button><output>${n(q)}</output>
+      <button type="button" data-k="${id}:+" aria-label="${esc(T('اضافه کردن ', 'More ') + label)}"${q >= max ? ' disabled' : ''}>+</button></span>`;
+
+    function partRow(r) {
+      const s = sel.parts[r.id], q = qty(r), label = L(r);
+      const linked = p.cat === 'dining' && r.id === 'chair';
+      const locked = p.cat === 'chair' && r.id === 'self' && tableOn();
+      const control = linked
+        ? `<label class="ct-switch"><input type="checkbox" data-k="${r.id}:on"${s.qty ? ' checked' : ''}> ${s.qty ? n(q) + T(' عدد', ' pcs') : T('بدون صندلی', 'No chairs')}</label>`
+        : locked ? `<span class="ct-locked">${n(q)} ${T('عدد (برابر ظرفیت میز)', 'pcs (matches table)')}</span>`
+        : step(r.id, q, r.max, label);
+      const sizes = r.sizes && q ? `<div class="ct-sizes" role="group" aria-label="${esc(T('اندازه', 'Size'))}">${(mgEN ? r.sizesEn : r.sizes).map((v, i) => `<button type="button" class="ct-chip" data-k="${r.id}:size:${i}" aria-pressed="${s.size === i}">${v} ${T('سانت', 'cm')}</button>`).join('')}</div>` : '';
+      let model = '';
+      if (r.ref && q) {
+        const m = byId.get(s.model);
+        model = `<div class="ct-model"><a href="${plink(m)}"><img src="${src(m.img[0])}" alt="${esc(title(m))}"></a>
+          <label><span>${T('مدل', 'Model')}</span><select data-k="${r.id}:model">${inCat(r.ref).map((x) => `<option value="${x.id}"${x.id === s.model ? ' selected' : ''}>${esc(title(x))}${x.col === p.col ? T(' (هم‌کالکشن)', ' (same collection)') : ''}</option>`).join('')}</select></label></div>`;
+      }
+      return `<li class="ct-part${q ? '' : ' ct-off'}"><div class="ct-part-head"><span>${esc(label)}</span>${control}</div>${sizes}${model}</li>`;
+    }
+
+    function lines() {
+      const out = rules.filter((r) => qty(r)).map((r) => {
+        const s = sel.parts[r.id];
+        let name = L(r);
+        if (r.sizes) name += ` ${(mgEN ? r.sizesEn : r.sizes)[s.size]} ${T('سانت', 'cm')}`;
+        if (r.ref) name += ` ${T('مدل ', '— ')}${L(byId.get(s.model))}`;
+        return `${name} × ${n(qty(r))}`;
+      });
+      if (sel.capacity && (p.cat === 'dining' || tableOn())) out.push(`${T('ظرفیت میز', 'Table seats')}: ${n(sel.capacity)} ${T('نفره', '')}`.trim());
+      for (const key of k.options || ['wood', 'color', 'finish']) {
+        if (sel.opts[key] != null) out.push(`${L(C.options[key])}: ${C.options[key].values[sel.opts[key]][mgEN ? 1 : 0]}`);
+      }
+      return out;
+    }
+
+    function render() {
+      const focus = document.activeElement?.dataset?.k;
+      const capacity = sel.capacity && (p.cat === 'dining' || tableOn())
+        ? `<fieldset class="ct-field"><legend>${T('ظرفیت میز', 'Table seats')}</legend>${k.capacity.map((v) => `<button type="button" class="ct-chip" data-k="cap:${v}" aria-pressed="${sel.capacity === v}">${n(v)} ${T('نفره', 'seats')}</button>`).join('')}</fieldset>` : '';
+      const seats = rules.reduce((sum, r) => sum + (r.seats || 0) * qty(r), 0);
+      const options = (k.options || ['wood', 'color', 'finish']).map((key) => {
+        const o = C.options[key];
+        const picked = sel.opts[key] == null ? T('به پیشنهاد کارشناس', 'Advise me') : o.values[sel.opts[key]][mgEN ? 1 : 0];
+        return `<fieldset class="ct-field"><legend>${esc(L(o))}: <b>${esc(picked)}</b></legend>${o.values.map(([fa, en, hex], i) => hex
+          ? `<button type="button" class="ct-swatch" style="--sw:${hex}" data-k="opt:${key}:${i}" aria-pressed="${sel.opts[key] === i}" aria-label="${esc(T(fa, en))}" title="${esc(T(fa, en))}"></button>`
+          : `<button type="button" class="ct-chip" data-k="opt:${key}:${i}" aria-pressed="${sel.opts[key] === i}">${esc(T(fa, en))}</button>`).join('')}</fieldset>`;
+      }).join('');
+      $('ctConfig').innerHTML = `${capacity}<h2>${T('قطعه‌ها', 'Pieces')}${seats ? ` <small>${n(seats)} ${T('نفر نشیمن', 'seats')}</small>` : ''}</h2><ul class="ct-parts">${rules.map(partRow).join('')}</ul>${options}`;
+      if (focus) {
+        const el = $('ctConfig').querySelector(`[data-k="${focus}"]`);
+        (el && !el.disabled ? el : el?.parentElement.querySelector('button:not(:disabled)'))?.focus();
+      }
+
+      const picked = lines();
+      const any = rules.some((r) => qty(r));
+      $('ctSummary').innerHTML = any ? picked.map((x) => `<li>${esc(x)}</li>`).join('') : `<li>${T('حداقل یک قطعه انتخاب کنید.', 'Choose at least one piece.')}</li>`;
+      const text = [T('محصول: ', 'Product: ') + title(p) + ` (${p.id})`, T('کالکشن: ', 'Collection: ') + L(c), ...picked.map((x) => '• ' + x), T('لطفاً قیمت و زمان ساخت را اعلام کنید.', 'Please send me the price and lead time.')].join('\n');
+      const u = new URLSearchParams({ type: k.order, summary: text });
+      for (const [id, href] of [['ctOrder', mgUrl('custom-order.html?' + u)], ['ctWhatsapp', `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`]]) {
+        const a = $(id);
+        if (any) a.setAttribute('href', href); else a.removeAttribute('href');
+        a.setAttribute('aria-disabled', !any);
+      }
+    }
+
+    function act(key) {
+      const [id, what, value] = key.split(':');
+      if (id === 'cap') sel.capacity = Number(what);
+      else if (id === 'opt') sel.opts[what] = sel.opts[what] === Number(value) ? null : Number(value);
+      else if (what === '+' || what === '-') sel.parts[id].qty += what === '+' ? 1 : -1;
+      else if (what === 'size') sel.parts[id].size = Number(value);
+      render();
+    }
+    $('ctConfig').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-k]');
+      if (b) act(b.dataset.k);
+    });
+    $('ctConfig').addEventListener('change', (e) => {
+      const [id, what] = (e.target.dataset.k || '').split(':');
+      if (what === 'on') sel.parts[id].qty = e.target.checked ? 1 : 0;
+      else if (what === 'model') sel.parts[id].model = e.target.value;
+      else return;
+      render();
+    });
+    render();
+
+    const more = k.match.map((key) => mate(key, p));
+    $('ctRelated').innerHTML = more.map(card).join('');
+  };
+})();

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html data-page="catalog-product" class="scroll-smooth" dir="ltr" lang="en">
+<head>
+<base href="../">
+<script src="./js/core/i18n.js"></script>
+<script src="./js/core/en.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Product details | MERGEN Furniture</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta content="Choose pieces, size, colour and material for MERGEN custom furniture." name="description">
+    <link href="./css/style.css" rel="stylesheet">
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+    <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./css/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+<script src="./js/core/theme-init.js"></script>
+</head>
+<body>
+    <script src="./js/shared/layout-header.js"></script>
+    <main id="top" class="ct-wrap">
+        <p id="ctMissing" class="ct-empty" hidden>This product was not found. <a href="en/catalog.html">Back to products</a></p>
+        <article id="ctProduct" hidden>
+            <nav id="ctCrumb" class="ct-crumb" aria-label="Breadcrumb"></nav>
+            <div class="ct-layout">
+                <div class="ct-gallery">
+                    <div id="ctMain" class="swiper"><div class="swiper-wrapper"></div>
+                        <button type="button" class="ct-nav ct-prev" aria-label="Previous image">›</button>
+                        <button type="button" class="ct-nav ct-next" aria-label="Next image">‹</button>
+                    </div>
+                    <div id="ctThumbs" class="swiper"><div class="swiper-wrapper"></div></div>
+                </div>
+                <div class="ct-info">
+                    <a id="ctColLink" class="ct-kicker"></a>
+                    <h1 id="ctName"></h1>
+                    <p id="ctDesc" class="ct-desc"></p>
+                    <div id="ctConfig"></div>
+                    <div class="ct-order">
+                        <h2>Your selection</h2>
+                        <ul id="ctSummary" aria-live="polite"></ul>
+                        <div class="ct-actions">
+                            <a id="ctOrder" class="ct-btn ct-primary">Request a quote</a>
+                            <a id="ctWhatsapp" class="ct-btn" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp</a>
+                        </div>
+                        <p class="ct-note">The final price is quoted after reviewing size and material. Photos are samples.</p>
+                    </div>
+                </div>
+            </div>
+            <section class="ct-related">
+                <h2>Complete the set</h2>
+                <div id="ctRelated" class="ct-grid ct-grid-3"></div>
+            </section>
+        </article>
+    </main>
+    <script src="./js/shared/layout-footer.js"></script>
+<script src="./js/vendor/swiper-bundle.min.js"></script>
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/catalog/data.js"></script>
+<script src="./js/pages/catalog.js"></script>
+<script src="./js/core/start.js"></script>
+</body>
+</html>

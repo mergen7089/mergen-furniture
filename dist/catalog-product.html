@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html data-page="catalog-product" class="scroll-smooth" dir="rtl" lang="fa">
+<head>
+<script src="./js/core/i18n.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>جزئیات محصول | MERGEN Furniture</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta content="انتخاب قطعه‌ها، اندازه، رنگ و متریال محصولات سفارشی مرگن." name="description">
+    <link href="./css/style.css" rel="stylesheet">
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+    <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./css/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+<script src="./js/core/theme-init.js"></script>
+</head>
+<body>
+    <script src="./js/shared/layout-header.js"></script>
+    <main id="top" class="ct-wrap">
+        <p id="ctMissing" class="ct-empty" hidden>این محصول پیدا نشد. <a href="catalog.html">بازگشت به محصولات</a></p>
+        <article id="ctProduct" hidden>
+            <nav id="ctCrumb" class="ct-crumb" aria-label="مسیر صفحه"></nav>
+            <div class="ct-layout">
+                <div class="ct-gallery">
+                    <div id="ctMain" class="swiper"><div class="swiper-wrapper"></div>
+                        <button type="button" class="ct-nav ct-prev" aria-label="تصویر قبلی">›</button>
+                        <button type="button" class="ct-nav ct-next" aria-label="تصویر بعدی">‹</button>
+                    </div>
+                    <div id="ctThumbs" class="swiper"><div class="swiper-wrapper"></div></div>
+                </div>
+                <div class="ct-info">
+                    <a id="ctColLink" class="ct-kicker"></a>
+                    <h1 id="ctName"></h1>
+                    <p id="ctDesc" class="ct-desc"></p>
+                    <div id="ctConfig"></div>
+                    <div class="ct-order">
+                        <h2>انتخاب شما</h2>
+                        <ul id="ctSummary" aria-live="polite"></ul>
+                        <div class="ct-actions">
+                            <a id="ctOrder" class="ct-btn ct-primary">ثبت درخواست سفارش</a>
+                            <a id="ctWhatsapp" class="ct-btn" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ارسال در واتساپ</a>
+                        </div>
+                        <p class="ct-note">قیمت نهایی پس از بررسی ابعاد و متریال اعلام می‌شود. تصاویر نمونه هستند.</p>
+                    </div>
+                </div>
+            </div>
+            <section class="ct-related">
+                <h2>برای تکمیل ست</h2>
+                <div id="ctRelated" class="ct-grid ct-grid-3"></div>
+            </section>
+        </article>
+    </main>
+    <script src="./js/shared/layout-footer.js"></script>
+<script src="./js/vendor/swiper-bundle.min.js"></script>
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/catalog/data.js"></script>
+<script src="./js/pages/catalog.js"></script>
+<script src="./js/core/start.js"></script>
+</body>
+</html>

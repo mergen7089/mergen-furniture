@@ -254,3 +254,6 @@ mergen-furniture/
 ---
 
 **MERGEN Furniture — Designed Around Living.**
+
+## کاتالوگ محصولات
+راهنمای افزودن و ویرایش محصولات: [docs/CATALOG.md](docs/CATALOG.md)

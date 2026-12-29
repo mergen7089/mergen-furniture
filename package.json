@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --watch",
     "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/style.css --minify",
-    "en": "node scripts/en.mjs"
+    "en": "node scripts/en.mjs",
+    "check": "node scripts/check-catalog.mjs"
   },
   "type": "commonjs",
   "dependencies": {

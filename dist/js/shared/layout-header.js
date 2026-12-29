@@ -17,6 +17,7 @@
                         class="block not-italic font-normal text-[14px] leading-[normal] font-[family-name:Arial] tracking-[2px] mt-[5px] mx900:text-[10px]">Furniture</small>
                 </a>
                 <nav class="hdr-nav gap-[27px] [flex:1] flex justify-center mx900:gap-[12px] mx900:hidden">
+                    <a href="catalog.html" class="c-mega-nav">محصولات</a>
                     <button class="mega-nav c-mega-nav" data-mega="living">مبلمان</button>
                     <button class="mega-nav c-mega-nav" data-mega="bedroom">سرویس خواب</button>
                     <button class="mega-nav c-mega-nav" data-mega="products">سرویس ناهارخوری</button>
@@ -67,6 +68,7 @@
                 <a href="${H}#about" class="c-side-link"><span class="c-side-num">08</span><span>درباره‌ی مرگن</span></a>
                 <a href="${H}#faq" class="c-side-link"><span class="c-side-num">09</span><span>سوالات متداول</span></a>
                 <a href="${H}#contact" class="c-side-link"><span class="c-side-num">10</span><span>تماس با ما</span></a>
+                <a href="catalog.html" class="c-side-link"><span class="c-side-num">11</span><span>محصولات و کالکشن‌ها</span></a>
             </nav>
             <div class="shrink-0 flex flex-col gap-[16px] p-[28px] border-t border-(color:--line) pb-[40px]!">
                 <a href="${H}#contact" class="side-cta c-side-cta">ارتباط با مدیریت</a>
@@ -110,6 +112,7 @@
                 <a class="not-italic font-bold text-[23px] leading-[normal] font-[family-name:Arial] tracking-[-1px] [direction:ltr] w-auto flex items-center gap-[10px]"
                     href="${H}#top">MERGEN<img src="img/logo.jpg" alt="" class="h-[36px] w-[36px] rounded-full object-cover"></a>
                 <nav class="gap-[28px] [flex:1] flex justify-center mx1050:hidden">
+                    <a href="catalog.html" class="c-sticky-link">محصولات</a>
                     <a href="${H}#slider01" class="c-sticky-link">مبلمان</a>
                     <a href="${H}#layers" class="c-sticky-link">سرویس خواب</a>
                     <a href="${H}#slider01" class="c-sticky-link">سرویس ناهارخوری</a>

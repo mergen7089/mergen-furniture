@@ -45,10 +45,10 @@
                         </div>
                     </a>
                     <a class="room group/room c-room" href="${H}#collection">
-                        <i class="c-i-2"></i><img class="room-thumb room-thumb--low" src="./img/workshop.webp" alt="" loading="lazy">
+                        <i class="c-i-2"></i><img class="room-thumb" src="./img/workshop.webp" alt="" loading="lazy">
                         <div class="c-div-4">
                             <span class="c-span-9">05 INTERIOR</span>
-                            <h3 class="c-h3-2">داخلی</h3>
+                            <h3 class="c-h3-2">دکوراسیون داخلی</h3>
                             <b class="c-b-3">↙</b>
                         </div>
                     </a>
@@ -152,6 +152,7 @@
                         <div class="mx900:col-span-2">
                             <strong class="mb-2 block text-[14px] text-(color:--ink)">ساعت کاری</strong>
                             <p class="m-0 text-[13px] leading-[2.3] text-(color:--ink-soft)">دفتر مرکزی: ۹ تا ۱۸<br>فروشگاه: ۱۰ تا ۲۱<br>کارگاه: با هماهنگی قبلی</p>
+                            <a href="catalog.html" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">محصولات و کالکشن‌ها</a>
                             <a href="footer-links.html#about" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">درباره ما</a>
                             <a href="${H}#faq" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">سؤالات متداول</a>
                         </div>

@@ -88,8 +88,9 @@ html:not(.dark) .mergen-footer .room .room-thumb { opacity: .42 !important; filt
 html:not(.dark) .mergen-footer .room:is(:hover,:focus-visible) .room-thumb { opacity: 1 !important; filter: none !important; }
 
 @media (min-width: 551px) {
-  .mergen-footer .room-thumb--low { top: calc(100% - 64px); }
-  html[dir="ltr"] .mergen-footer .room:nth-child(3n) .room-thumb { left: 65% !important; }
+  /* ردیف پایین قرینه‌ی ردیف بالا: تیتر بالای کادر، عکس وسطِ پایین */
+  .mergen-footer .room:nth-child(n+4) > div { top: 26px; bottom: auto; }
+  .mergen-footer .room:nth-child(n+4) .room-thumb { top: calc(100% - 46px) !important; left: 50% !important; }
 }
 
 /* کارت‌های تماس: هاور مثل تب‌های Mergen Experience */

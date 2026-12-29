@@ -96,18 +96,22 @@ html:not(.dark) :is(#slider01, #orbit-slider, #contact, #collection, #mergen-v3,
 #tabs, #slider03, #materials, #mg-growing-room, #about, #console-slider, #faq, #slider02) {
   border-top-color: rgba(90,59,36,.16);
 }
-html:not(.dark) :is(#contact, section.section-wrap.surface:not([id]), #slider03, #mg-growing-room, #console-slider) {
-  --bg: #f3e3c6; background-color: var(--bg) !important;
-}
-html:not(.dark) :is(#collection, #tabs, #materials, #faq) {
-  --bg: #fdf5e8; background-color: var(--bg) !important;
-}
-html:not(.dark) #about { background: linear-gradient(#fdf5e8, #fbf0dd) !important; }
-html.dark :is(#contact, section.section-wrap.surface:not([id]), #slider03, #mg-growing-room, #console-slider) {
-  --bg: #0e1c17; background-color: var(--bg) !important;
-}
-html.dark :is(#collection, #tabs, #materials, #faq, #about) {
-  --bg: #060c0a; background-color: var(--bg) !important;
+/* رنگ پس‌زمینه یک‌درمیان، به ترتیب سکشن‌ها. داخل layer base چون کلاس‌های !important سکشن‌ها را باید پشت سر بگذارد.
+   اگر ترتیب سکشن‌ها عوض شد، همین دو فهرست را جابه‌جا کنید. */
+@layer base {
+  html:not(.dark) :is(#slider02, #contact, #collection, section.section-wrap.surface:not([id]), #materials, #mg-growing-room, #console-slider) {
+    --bg: #f3e3c6; background-color: var(--bg) !important;
+  }
+  html:not(.dark) :is(#slider01, #orbit-slider, #tabs, #slider03, #faq) {
+    --bg: #fdf5e8; background-color: var(--bg) !important;
+  }
+  html:not(.dark) #about { background: linear-gradient(#fdf5e8, #fbf0dd) !important; }
+  html.dark :is(#slider02, #contact, #collection, section.section-wrap.surface:not([id]), #materials, #mg-growing-room, #console-slider) {
+    --bg: #0e1c17; background-color: var(--bg) !important;
+  }
+  html.dark :is(#slider01, #orbit-slider, #tabs, #slider03, #faq, #about) {
+    --bg: #060c0a; background-color: var(--bg) !important;
+  }
 }
 
 /* تم تیره: توضیح بالای مدل‌های میز خوانده نمی‌شد */

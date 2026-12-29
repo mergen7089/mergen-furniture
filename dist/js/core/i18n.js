@@ -11,3 +11,23 @@ if (mgEN) window.addEventListener('click', e => {
     if (h.length > 1) location.assign(location.pathname + location.search + h);
   } else a.setAttribute('href', mgUrl(h));
 });
+/* نسخه‌ی فارسی: همه‌ی اعداد صفحه (حتی آن‌هایی که بعداً ساخته می‌شوند) فارسی نمایش داده می‌شوند */
+if (!mgEN) {
+  /* عددِ چسبیده به حروف لاتین (مثل 3D یا ایمیل) دست نمی‌خورد */
+  const fa = s => s.replace(/(?<![A-Za-z\d@._])\d+(?![A-Za-z\d@])/g, m => m.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]));
+  const fix = node => {
+    if (node.nodeType === 3) {
+      if (node.parentElement && !node.parentElement.closest('script,style,textarea,[contenteditable]')) {
+        const v = fa(node.data);
+        if (v !== node.data) node.data = v;
+      }
+    } else if (node.nodeType === 1) {
+      const p = node.getAttribute('placeholder');
+      if (p && fa(p) !== p) node.setAttribute('placeholder', fa(p));
+      node.childNodes.forEach(fix);
+    }
+  };
+  new MutationObserver(list => {
+    for (const m of list) if (m.type === 'childList') m.addedNodes.forEach(fix); else fix(m.target);
+  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
+}

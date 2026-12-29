@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-page="catalog" class="scroll-smooth" dir="rtl" lang="fa">
+<head>
+<script src="./js/core/i18n.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>محصولات و کالکشن‌ها | MERGEN Furniture</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta content="مبل، سرویس خواب، ناهارخوری، میز و کنسول سفارشی مرگن در کالکشن‌های هماهنگ." name="description">
+    <link href="./css/style.css" rel="stylesheet">
+    <link href="./fonts/vazirmatn/vazirmatn.css" rel="stylesheet">
+    <link href="./css/vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./css/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+<script src="./js/core/theme-init.js"></script>
+</head>
+<body>
+    <script src="./js/shared/layout-header.js"></script>
+    <main id="top" class="ct-wrap">
+        <section class="ct-head">
+            <small>MERGEN / CATALOG</small>
+            <h1 id="ctTitle">محصولات مرگن</h1>
+            <p id="ctLead"></p>
+            <nav class="ct-tabs" aria-label="بخش‌های کاتالوگ">
+                <a id="ctTabProducts" href="catalog.html">محصولات</a>
+                <a id="ctTabCollections" href="catalog.html?view=collections">کالکشن‌ها</a>
+            </nav>
+        </section>
+        <section id="ctFilters" class="ct-filters" aria-label="فیلتر محصولات">
+            <div class="ct-tools">
+                <input id="ctSearch" type="search" placeholder="جستجوی محصول یا کالکشن…" aria-label="جستجوی محصول">
+                <select id="ctCol" aria-label="کالکشن"></select>
+            </div>
+            <div id="ctGroups" class="ct-chips"></div>
+            <div id="ctCats" class="ct-chips ct-sub"></div>
+        </section>
+        <p id="ctCount" class="ct-count" role="status"></p>
+        <div id="ctGrid" class="ct-grid"></div>
+        <p id="ctEmpty" class="ct-empty" hidden>محصولی پیدا نشد. عبارت یا فیلتر دیگری را امتحان کنید.</p>
+        <button id="ctMore" type="button" class="ct-btn ct-more" hidden>نمایش بیشتر</button>
+    </main>
+    <script src="./js/shared/layout-footer.js"></script>
+<script src="./js/vendor/swiper-bundle.min.js"></script>
+<script src="./js/core/boot.js"></script>
+<script src="./js/shared/header.js"></script>
+<script src="./js/shared/header-search.js"></script>
+<script src="./js/shared/footer-rooms.js"></script>
+<script src="./js/shared/footer-map.js"></script>
+<script src="./js/catalog/data.js"></script>
+<script src="./js/pages/catalog.js"></script>
+<script src="./js/core/start.js"></script>
+</body>
+</html>

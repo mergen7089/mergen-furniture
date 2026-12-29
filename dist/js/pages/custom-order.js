@@ -8,6 +8,17 @@ PAGES['custom-order'] = function () {
   const cards = [...document.querySelectorAll('[data-project]')];
   const radios = [...document.querySelectorAll('input[name="project"]')];
 
+  /* ---- ترکیب انتخاب‌شده در کاتالوگ: نوع پروژه و توضیحات را پر می‌کند ---- */
+  const q = new URLSearchParams(location.search);
+  if (q.get('summary')) {
+    $('description').value = q.get('summary').slice(0, 2000);
+    const r = radios.find((x) => x.value === q.get('type'));
+    if (r) {
+      r.checked = true;
+      cards.forEach((c) => c.toggleAttribute('data-selected', c.dataset.project === r.value));
+    }
+  }
+
   /* ---- اسلایدر نوع پروژه ---- */
   if (window.Swiper) {
     new Swiper('.co-category-swiper', {
