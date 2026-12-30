@@ -4,6 +4,7 @@
 <title>مدیریت مرگن</title>
 <style>body{font-family:tahoma,sans-serif;margin:16px}table{width:100%;border-collapse:collapse;margin-bottom:32px}td,th{border:1px solid #ccc;padding:6px;vertical-align:top;text-align:right}.d{white-space:pre-line}</style>
 <h2>سفارش‌ها</h2>
+<p><b>توجه:</b> مبلغ داخل «جزئیات» را مرورگر مشتری حساب کرده است؛ پیش از تأیید، خودتان کنترل کنید.</p>
 <table>
 <tr><th>کد</th><th>مشتری</th><th>جزئیات</th><th>وضعیت</th></tr>
 @foreach ($orders as $o)
@@ -17,7 +18,8 @@
 </tr>
 @endforeach
 </table>
-{{ $orders->links('pagination::simple-default') }}
+<p>@if ($orders->previousPageUrl())<a href="{{ $orders->previousPageUrl() }}">صفحه‌ی قبل</a>@endif
+@if ($orders->nextPageUrl())<a href="{{ $orders->nextPageUrl() }}">صفحه‌ی بعد</a>@endif</p>
 <h2>کاربران</h2>
 <table>@foreach ($users as $u)<tr><td>{{ $u->name }}</td><td>{{ $u->phone }}</td><td>{{ $u->email }}</td></tr>@endforeach</table>
 <h2>خبرنامه</h2>

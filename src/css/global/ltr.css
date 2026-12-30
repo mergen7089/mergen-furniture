@@ -46,3 +46,6 @@ html[dir="ltr"] .mgs-field::after { right: auto; left: 0; }
 /* اسم متریال از چپ، و متن راهنمای جستجو در موبایل بریده نشود */
 html[dir="ltr"] #materialGrid * { text-align: left; }
 @media (max-width: 550px) { html[dir="ltr"] .mgs-field input { font-size: 20px; } }
+
+/* فلشِ «ادامه» در انگلیسی رو به راست */
+html[dir="ltr"] .mg-flip { display: inline-block; transform: scaleX(-1); }

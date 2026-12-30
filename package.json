@@ -11,7 +11,6 @@
   "type": "commonjs",
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "owl.carousel2": "^2.2.2",
     "tailwindcss": "^4.3.3",
     "vazirmatn": "^33.0.3"
   },

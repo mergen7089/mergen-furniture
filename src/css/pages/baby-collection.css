@@ -76,8 +76,8 @@ html:not(.dark)[data-page="baby-collection"] main button.active { background: rg
 
 /* ---- کارت‌های THE SYSTEM ---- */
 [data-page="baby-collection"] .piece-card { position: relative; cursor: pointer; }
-[data-page="baby-collection"] .piece-card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; background: conic-gradient(from var(--mg-ring), #79d6aa, transparent 25%, #ff7a62 50%, transparent 75%, #79d6aa); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: mg-ring-spin 3s linear infinite; }
-html.dark[data-page="baby-collection"] .piece-card:is(:hover, [aria-pressed="true"])::after { opacity: 1; }
+/* نوار چرخان دور کارت‌ها و عکس CRAFT: سبز در تم تاریک، قرمز در تم روشن (--accent) */
+[data-page="baby-collection"] .piece-card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 3px; pointer-events: none; background: conic-gradient(from var(--mg-ring), var(--accent), transparent 30%, var(--accent) 50%, transparent 80%, var(--accent)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: mg-ring-spin 5s linear infinite; }
 html:not(.dark)[data-page="baby-collection"] main .piece-card:is(:hover, [aria-pressed="true"]) { background: #ffe4dd; border-color: #ff7a62; }
 .baby-models:not(:empty) { margin-top: 28px; }
 .baby-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
@@ -88,7 +88,7 @@ html:not(.dark)[data-page="baby-collection"] main .piece-card:is(:hover, [aria-p
 @keyframes baby-pop { from { opacity: 0; transform: translateY(24px) scale(.9); filter: blur(8px); } }
 
 /* ---- قاب عکس کارگاه: نور سبز و قرمز چرخان ---- */
-.baby-frame { padding: 3px; border-radius: 29px; background: conic-gradient(from var(--mg-ring), #79d6aa, transparent 22%, #ff5a45 50%, transparent 72%, #79d6aa); animation: mg-ring-spin 5s linear infinite; box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 22%, transparent); }
+.baby-frame { padding: 3px; border-radius: 29px; background: conic-gradient(from var(--mg-ring), var(--accent), transparent 30%, var(--accent) 50%, transparent 80%, var(--accent)); animation: mg-ring-spin 5s linear infinite; box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 22%, transparent); }
 .baby-craft { position: fixed; inset: 0; z-index: 6000; display: grid; place-items: center; padding: 20px; background: #0009; }
 .baby-craft[hidden] { display: none; }
 .baby-craft article { position: relative; width: min(440px, 100%); padding: 34px 30px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 40px 100px #0008; animation: baby-slide .9s cubic-bezier(.16,1,.3,1) both; }
@@ -107,4 +107,5 @@ html:not(.dark)[data-page="baby-collection"] main .baby-cta { background: linear
 [data-page="baby-collection"] main .baby-back { transition: color .3s, background-color .3s; }
 html.dark[data-page="baby-collection"] main .baby-back:hover { color: #06100c; background: #79d6aa; }
 html:not(.dark)[data-page="baby-collection"] main .baby-back:hover { color: #fff; background: var(--btn-red); }
-@media (prefers-reduced-motion: reduce) { .baby-frame, .baby-craft article, .baby-model, [data-page="baby-collection"] .baby-cta { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { [data-page="baby-collection"] .piece-card::after, .baby-frame, .baby-craft article, .baby-model, [data-page="baby-collection"] .baby-cta { animation: none !important; } }
+.baby-frame > div { background: var(--surface); } /* اگر عکس لود نشود، نوار چرخان جای آن دیده نشود */

@@ -115,3 +115,12 @@
   .ct-card-text { padding: 9px 10px; }
   .ct-card-text b { font-size: 12px; }
 }
+
+/* رنگ دکمه‌های فیلتر: قرمز ملایم در تم روشن، سبز در تم تاریک */
+[data-page="catalog"] { --ct-fill: #e86f5f; --ct-fill-hover: #d95f50; --ct-rim: #f6a89c; }
+html.dark[data-page="catalog"] { --ct-fill: #1d5c42; --ct-fill-hover: #27755a; --ct-rim: #8fdcb8; }
+[data-page="catalog"] :is(#ctGroups, #ctCats) .ct-chip, [data-page="catalog"] #ctMore { border-color: var(--ct-rim); }
+[data-page="catalog"] :is(#ctGroups, #ctCats) .ct-chip:is(:hover, [aria-pressed="true"]), [data-page="catalog"] #ctMore:hover { background: var(--ct-fill); border-color: var(--ct-fill); color: #fff; }
+[data-page="catalog"] #ctCol { background-color: var(--ct-fill); border-color: var(--ct-fill); color: #fff; cursor: pointer; }
+[data-page="catalog"] #ctCol:hover { background-color: var(--ct-fill-hover); border-color: var(--ct-rim); }
+[data-page="catalog"] #ctCol option { background: var(--surface); color: var(--ink); }

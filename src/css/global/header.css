@@ -261,7 +261,7 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
     white-space: nowrap;
   }
   .hdr-nav .c-mega-nav {
-    font-size: clamp(14px, 1.1vw, 16px) !important;
+    font-size: clamp(15px, 1.22vw, 17.5px) !important;
     padding-inline: 1px !important;
   }
   .hdr-icons {
@@ -318,7 +318,7 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
   .hdr-inner { gap: 9px !important; }
   .hdr-logo { flex-basis: 112px !important; }
   .hdr-nav { gap: 6px !important; }
-  .hdr-nav .c-mega-nav { font-size: 13px !important; }
+  .hdr-nav .c-mega-nav { font-size: 14px !important; }
   .hdr-icons { gap: 3px !important; }
 }
 

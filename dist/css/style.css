@@ -9471,7 +9471,7 @@ html.dark .theme-seg [data-theme-set="dark"], html:not(.dark) .theme-seg [data-t
     white-space: nowrap;
   }
   .hdr-nav .c-mega-nav {
-    font-size: clamp(14px, 1.1vw, 16px) !important;
+    font-size: clamp(15px, 1.22vw, 17.5px) !important;
     padding-inline: 1px !important;
   }
   .hdr-icons {
@@ -9536,7 +9536,7 @@ html.dark .theme-seg [data-theme-set="dark"], html:not(.dark) .theme-seg [data-t
     gap: 6px !important;
   }
   .hdr-nav .c-mega-nav {
-    font-size: 13px !important;
+    font-size: 14px !important;
   }
   .hdr-icons {
     gap: 3px !important;
@@ -14802,7 +14802,7 @@ html.dark .hdr-icons > .c-button, html.dark .hdr-icons > .theme-seg button {
     gap: clamp(9px, 1vw, 15px) !important;
   }
   .hdr-nav .c-mega-nav {
-    font-size: 15px !important;
+    font-size: clamp(15px, 1.22vw, 17.5px) !important;
     padding-inline: 2px !important;
   }
   .hdr-nav > * {
@@ -14837,7 +14837,7 @@ html.dark .hdr-icons > .c-button, html.dark .hdr-icons > .theme-seg button {
     gap: 7px !important;
   }
   .hdr-nav .c-mega-nav {
-    font-size: 13px !important;
+    font-size: 14px !important;
   }
   .hdr-icons {
     gap: 4px !important;
@@ -16706,6 +16706,29 @@ html.dark[data-page="wishlist"] {
     transition: none !important;
   }
 }
+[data-page="wishlist"] #chips button {
+  border-color: #FF6A4D;
+  color: var(--ink);
+  background: transparent;
+}
+[data-page="wishlist"] #chips button:hover, [data-page="wishlist"] #chips button[aria-selected="true"] {
+  background: #FF6A4D;
+  border-color: #FF6A4D;
+  color: #fff;
+}
+[data-page="wishlist"] #sort {
+  background: #FF6A4D;
+  border-color: #FF6A4D;
+  color: #fff;
+  cursor: pointer;
+}
+[data-page="wishlist"] #sort:hover {
+  background: #ef5537;
+}
+[data-page="wishlist"] #sort option {
+  background: var(--surface);
+  color: var(--ink);
+}
 [data-page="cart"] main > .pointer-events-none.absolute.inset-0 > * {
   display: none;
 }
@@ -17664,17 +17687,13 @@ html:not(.dark)[data-page="baby-collection"] main button.active {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 2px;
+  padding: 3px;
   pointer-events: none;
-  opacity: 0;
-  background: conic-gradient(from var(--mg-ring), #79d6aa, transparent 25%, #ff7a62 50%, transparent 75%, #79d6aa);
+  background: conic-gradient(from var(--mg-ring), var(--accent), transparent 30%, var(--accent) 50%, transparent 80%, var(--accent));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: mg-ring-spin 3s linear infinite;
-}
-html.dark[data-page="baby-collection"] .piece-card:is(:hover, [aria-pressed="true"])::after {
-  opacity: 1;
+  animation: mg-ring-spin 5s linear infinite;
 }
 html:not(.dark)[data-page="baby-collection"] main .piece-card:is(:hover, [aria-pressed="true"]) {
   background: #ffe4dd;
@@ -17729,7 +17748,7 @@ html:not(.dark)[data-page="baby-collection"] main .piece-card:is(:hover, [aria-p
 .baby-frame {
   padding: 3px;
   border-radius: 29px;
-  background: conic-gradient(from var(--mg-ring), #79d6aa, transparent 22%, #ff5a45 50%, transparent 72%, #79d6aa);
+  background: conic-gradient(from var(--mg-ring), var(--accent), transparent 30%, var(--accent) 50%, transparent 80%, var(--accent));
   animation: mg-ring-spin 5s linear infinite;
   box-shadow: 0 0 40px var(--accent);
   @supports (color: color-mix(in lab, red, red)) {
@@ -17828,9 +17847,12 @@ html:not(.dark)[data-page="baby-collection"] main .baby-back:hover {
   background: var(--btn-red);
 }
 @media (prefers-reduced-motion: reduce) {
-  .baby-frame, .baby-craft article, .baby-model, [data-page="baby-collection"] .baby-cta {
+  [data-page="baby-collection"] .piece-card::after, .baby-frame, .baby-craft article, .baby-model, [data-page="baby-collection"] .baby-cta {
     animation: none !important;
   }
+}
+.baby-frame > div {
+  background: var(--surface);
 }
 @keyframes co-fade {
   from {
@@ -18413,6 +18435,38 @@ html:not(.dark)[data-page="baby-collection"] main .baby-back:hover {
     font-size: 12px;
   }
 }
+[data-page="catalog"] {
+  --ct-fill: #e86f5f;
+  --ct-fill-hover: #d95f50;
+  --ct-rim: #f6a89c;
+}
+html.dark[data-page="catalog"] {
+  --ct-fill: #1d5c42;
+  --ct-fill-hover: #27755a;
+  --ct-rim: #8fdcb8;
+}
+[data-page="catalog"] :is(#ctGroups, #ctCats) .ct-chip, [data-page="catalog"] #ctMore {
+  border-color: var(--ct-rim);
+}
+[data-page="catalog"] :is(#ctGroups, #ctCats) .ct-chip:is(:hover, [aria-pressed="true"]), [data-page="catalog"] #ctMore:hover {
+  background: var(--ct-fill);
+  border-color: var(--ct-fill);
+  color: #fff;
+}
+[data-page="catalog"] #ctCol {
+  background-color: var(--ct-fill);
+  border-color: var(--ct-fill);
+  color: #fff;
+  cursor: pointer;
+}
+[data-page="catalog"] #ctCol:hover {
+  background-color: var(--ct-fill-hover);
+  border-color: var(--ct-rim);
+}
+[data-page="catalog"] #ctCol option {
+  background: var(--surface);
+  color: var(--ink);
+}
 @media (min-width: 901px) {
   :root {
     --vp: calc(100svh - 67px);
@@ -18788,6 +18842,10 @@ html[dir="ltr"] #materialGrid * {
   html[dir="ltr"] .mgs-field input {
     font-size: 20px;
   }
+}
+html[dir="ltr"] .mg-flip {
+  display: inline-block;
+  transform: scaleX(-1);
 }
 @property --tw-translate-x {
   syntax: "*";

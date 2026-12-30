@@ -24,9 +24,14 @@ php artisan tinker --execute="App\Models\User::where('phone','09XXXXXXXXX')->upd
 ```
 KAVENEGAR_KEY=...
 KAVENEGAR_TEMPLATE=verify
+KAVENEGAR_DAILY_LIMIT=100
 ```
 
-روی هاست: ریشه‌ی دامنه باید پوشه‌ی `public` باشد، `APP_ENV=production`، `APP_DEBUG=false` و HTTPS روشن.
+سقف‌ها: برای هر شماره ۳ پیامک در ساعت و در کل ۱۰۰ پیامک در روز؛ ۱۰ ورود ناموفق برای هر حساب در ۱۵ دقیقه؛ ۵ سفارش در روز برای هر شماره و ۲۰ برای هر IP.
+
+تست‌های امنیتی: فایل `backend/tests/Feature/SecurityTest.php` را در `mergen-app/tests/Feature/` بگذارید و `php artisan test` بزنید.
+
+روی هاست: ریشه‌ی دامنه باید پوشه‌ی `public` باشد، `APP_ENV=production`، `APP_DEBUG=false`، `SESSION_SECURE_COOKIE=true` و HTTPS روشن (HTTP به HTTPS منتقل شود).
 
 ## نسخه‌ی انگلیسی
 

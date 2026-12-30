@@ -144,3 +144,10 @@ html.dark[data-page="wishlist"] {
   }
 }
 
+
+/* دسته‌ها و مرتب‌سازی: قرمز مرجانی در هر دو تم */
+[data-page="wishlist"] #chips button { border-color: #FF6A4D; color: var(--ink); background: transparent; }
+[data-page="wishlist"] #chips button:hover, [data-page="wishlist"] #chips button[aria-selected="true"] { background: #FF6A4D; border-color: #FF6A4D; color: #fff; }
+[data-page="wishlist"] #sort { background: #FF6A4D; border-color: #FF6A4D; color: #fff; cursor: pointer; }
+[data-page="wishlist"] #sort:hover { background: #ef5537; }
+[data-page="wishlist"] #sort option { background: var(--surface); color: var(--ink); }

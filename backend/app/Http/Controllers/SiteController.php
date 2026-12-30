@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 class SiteController extends Controller
@@ -26,10 +26,18 @@ class SiteController extends Controller
 
     private const PHONE = ['required', 'regex:/^09\d{9}$/'];
 
+    private const TOO_MANY = 'تلاش زیاد بود؛ کمی بعد دوباره امتحان کنید.';
+
+    /** Counts one hit on $key and answers 429 once more than $max happen inside $seconds. */
+    private function limit(string $key, int $max, int $seconds): void
+    {
+        abort_if(RateLimiter::hit($key, $seconds) > $max, 429, self::TOO_MANY);
+    }
+
     /** Validates input after turning Persian/Arabic digits in the phone into Latin ones. */
     private function input(Request $r, array $rules): array
     {
-        if ($r->filled('phone')) {
+        if (is_string($r->input('phone'))) {
             $r->merge(['phone' => $this->digits($r->string('phone'))]);
         }
 
@@ -74,9 +82,15 @@ class SiteController extends Controller
         $d = $this->input($r, ['id' => 'required|string|max:255', 'password' => 'required|string|max:100']);
         $field = str_contains($d['id'], '@') ? 'email' : 'phone';
         $id = $field === 'phone' ? $this->digits($d['id']) : $d['id'];
+        // Per account, so changing IP does not give more guesses.
+        $tries = 'login:'.Str::lower($id);
+        abort_if(RateLimiter::tooManyAttempts($tries, 10), 429, self::TOO_MANY);
         if (! Auth::attempt([$field => $id, 'password' => $d['password']], $r->boolean('remember'))) {
+            RateLimiter::hit($tries, 900);
+
             return response(['message' => 'اطلاعات ورود درست نیست.'], 422);
         }
+        RateLimiter::clear($tries);
         $r->session()->regenerate();
 
         return $this->me();
@@ -98,11 +112,19 @@ class SiteController extends Controller
         if (! $key) {
             return response(['message' => 'ارسال پیامک هنوز فعال نیست؛ لطفاً با ما تماس بگیرید.'], 503);
         }
+        // Counted before looking the number up, so the reply never shows whether it is registered.
+        $this->limit("sms:$phone", 3, 3600);
         // Same reply whether or not the number is registered, so accounts cannot be probed.
         if (User::where('phone', $phone)->exists()) {
+            // Silent when the day's budget is spent: a different reply would reveal the account.
+            if (RateLimiter::hit('sms-total', 86400) > config('kavenegar.daily_limit')) {
+                Log::warning('Kavenegar daily SMS limit reached');
+
+                return ['ok' => true];
+            }
             $code = (string) random_int(100000, 999999);
-            $until = now()->addMinutes(10);
-            Cache::put("reset:$phone", ['hash' => Hash::make($code), 'tries' => 0, 'until' => $until->timestamp], $until);
+            Cache::put("reset:$phone", Hash::make($code), now()->addMinutes(10));
+            RateLimiter::clear("reset-try:$phone");
             // A failed SMS must not answer differently, or it reveals which numbers are registered.
             try {
                 Http::timeout(10)->get("https://api.kavenegar.com/v1/$key/verify/lookup.json", [
@@ -127,13 +149,10 @@ class SiteController extends Controller
             'password' => 'required|string|min:8|max:100',
         ]);
         $k = "reset:{$d['phone']}";
-        $saved = Cache::get($k);
-        if (! $saved || $saved['tries'] >= 5 || ! Hash::check($this->digits($d['code']), $saved['hash'])) {
-            if ($saved) {
-                // Keep the original expiry; a wrong guess must not extend the code.
-                Cache::put($k, [...$saved, 'tries' => $saved['tries'] + 1], Carbon::createFromTimestamp($saved['until'] ?? now()->timestamp));
-            }
-
+        $hash = Cache::get($k);
+        // Counted before checking, so parallel guesses cannot share one try.
+        if (! is_string($hash) || RateLimiter::hit("reset-try:{$d['phone']}", 600) > 5
+            || ! Hash::check($this->digits($d['code']), $hash)) {
             return response(['message' => 'کد درست نیست یا منقضی شده است.'], 422);
         }
         $u = User::where('phone', $d['phone'])->firstOrFail();
@@ -151,6 +170,7 @@ class SiteController extends Controller
             'phone' => self::PHONE,
             'details' => 'required|string|max:4000',
         ]);
+        $this->limit("order:{$d['phone']}", 5, 86400);
         // shortcut: prices inside details come from the browser; compute them on the server before adding online payment.
         $code = 'MG-'.Str::upper(Str::random(8));
         DB::table('orders')->insert([...$d, 'code' => $code, 'user_id' => Auth::id(), 'created_at' => now(), 'updated_at' => now()]);
@@ -169,7 +189,8 @@ class SiteController extends Controller
     public function subscribe(Request $r)
     {
         $d = $this->input($r, ['phone' => self::PHONE, 'email' => 'required|email|max:255']);
-        DB::table('subscribers')->updateOrInsert(['phone' => $d['phone']], ['email' => $d['email'], 'updated_at' => now()]);
+        // Never overwrite: anyone who knows a phone number could change its email.
+        DB::table('subscribers')->insertOrIgnore([...$d, 'created_at' => now(), 'updated_at' => now()]);
 
         return ['ok' => true];
     }
@@ -178,11 +199,11 @@ class SiteController extends Controller
     {
         abort_unless(Auth::user()?->is_admin, 403);
 
-        return view('admin', [
+        return response()->view('admin', [
             'orders' => DB::table('orders')->latest('id')->paginate(50),
             'users' => User::latest('id')->limit(100)->get(),
             'subscribers' => DB::table('subscribers')->latest('id')->limit(100)->get(),
-        ]);
+        ])->withHeaders(['X-Frame-Options' => 'DENY', 'X-Content-Type-Options' => 'nosniff']);
     }
 
     public function status(Request $r, int $id)
