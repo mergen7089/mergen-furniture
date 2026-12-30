@@ -151,3 +151,8 @@ html.dark[data-page="wishlist"] {
 [data-page="wishlist"] #sort { background: #FF6A4D; border-color: #FF6A4D; color: #fff; cursor: pointer; }
 [data-page="wishlist"] #sort:hover { background: #ef5537; }
 [data-page="wishlist"] #sort option { background: var(--surface); color: var(--ink); }
+
+/* در تم تاریک همان دسته‌ها و مرتب‌سازی سبزند */
+html.dark[data-page="wishlist"] #chips button { border-color: #3fae80; }
+html.dark[data-page="wishlist"] #chips button:hover, html.dark[data-page="wishlist"] #chips button[aria-selected="true"], html.dark[data-page="wishlist"] #sort { background: #1d5c42; border-color: #3fae80; color: #fff; }
+html.dark[data-page="wishlist"] #sort:hover { background: #27755a; }

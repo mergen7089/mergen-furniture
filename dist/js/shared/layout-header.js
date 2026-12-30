@@ -59,13 +59,13 @@
             </div>
             <nav class="flex flex-col flex-1 min-h-0 overflow-y-auto px-[28px] py-[10px]">
                 <a href="${H}#top" class="c-side-link"><span class="c-side-num">01</span><span>خانه</span></a>
-                <a href="${H}#slider01" class="c-side-link"><span class="c-side-num">02</span><span>مبلمان</span></a>
-                <a href="${H}#layers" class="c-side-link"><span class="c-side-num">03</span><span>سرویس خواب</span></a>
-                <a href="${H}#mergen-v3" class="c-side-link"><span class="c-side-num">04</span><span>سرویس ناهارخوری</span></a>
-                <a href="${H}#slider02" class="c-side-link"><span class="c-side-num">05</span><span>انواع میز</span></a>
-                <a href="${H}#collection" class="c-side-link"><span class="c-side-num">06</span><span>کنسول و استند</span></a>
-                <a href="${H}#slider03" class="c-side-link"><span class="c-side-num">07</span><span>محصولات سفارشی</span></a>
-                <a href="${H}#about" class="c-side-link"><span class="c-side-num">08</span><span>درباره‌ی مرگن</span></a>
+                <a href="catalog.html?group=seating" class="c-side-link"><span class="c-side-num">02</span><span>مبلمان</span></a>
+                <a href="catalog.html?group=sleep" class="c-side-link"><span class="c-side-num">03</span><span>سرویس خواب</span></a>
+                <a href="catalog.html?group=dining" class="c-side-link"><span class="c-side-num">04</span><span>سرویس ناهارخوری</span></a>
+                <a href="catalog.html?group=tables" class="c-side-link"><span class="c-side-num">05</span><span>انواع میز</span></a>
+                <a href="catalog.html?group=storage" class="c-side-link"><span class="c-side-num">06</span><span>کنسول و استند</span></a>
+                <a href="custom-order.html" class="c-side-link"><span class="c-side-num">07</span><span>محصولات سفارشی</span></a>
+                <a href="footer-links.html#about" class="c-side-link"><span class="c-side-num">08</span><span>درباره‌ی مرگن</span></a>
                 <a href="${H}#faq" class="c-side-link"><span class="c-side-num">09</span><span>سوالات متداول</span></a>
                 <a href="${H}#contact" class="c-side-link"><span class="c-side-num">10</span><span>تماس با ما</span></a>
                 <a href="catalog.html" class="c-side-link"><span class="c-side-num">11</span><span>محصولات و کالکشن‌ها</span></a>
@@ -113,11 +113,11 @@
                     href="${H}#top">MERGEN<img src="img/logo.jpg" alt="" class="h-[36px] w-[36px] rounded-full object-cover"></a>
                 <nav class="gap-[28px] [flex:1] flex justify-center mx1050:hidden">
                     <a href="catalog.html" class="c-sticky-link">محصولات</a>
-                    <a href="${H}#slider01" class="c-sticky-link">مبلمان</a>
-                    <a href="${H}#layers" class="c-sticky-link">سرویس خواب</a>
-                    <a href="${H}#slider01" class="c-sticky-link">سرویس ناهارخوری</a>
-                    <a href="${H}#slider02" class="c-sticky-link">انواع میز</a>
-                    <a href="${H}#collection" class="c-sticky-link">کنسول و جاکفشی</a>
+                    <a href="catalog.html?group=seating" class="c-sticky-link">مبلمان</a>
+                    <a href="catalog.html?group=sleep" class="c-sticky-link">سرویس خواب</a>
+                    <a href="catalog.html?group=dining" class="c-sticky-link">سرویس ناهارخوری</a>
+                    <a href="catalog.html?group=tables" class="c-sticky-link">انواع میز</a>
+                    <a href="catalog.html?group=storage" class="c-sticky-link">کنسول و جاکفشی</a>
                     <a href="${H}#faq" class="c-sticky-link">محصولات سفارشی</a>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr]">

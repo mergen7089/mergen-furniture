@@ -171,7 +171,7 @@
                     </div>
                 </div>
                 <div class="flex justify-between gap-2 border-t border-(color:--line) pt-4 text-[11px] text-(color:--ink-soft)">
-                    <span>© ۲۰۲۶ مرگن</span>
+                    <span>© 2026 مرگن</span>
                     <span dir="ltr">MERGEN FURNITURE</span>
                 </div>
             </div>

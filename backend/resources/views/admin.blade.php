@@ -20,6 +20,22 @@
 </table>
 <p>@if ($orders->previousPageUrl())<a href="{{ $orders->previousPageUrl() }}">صفحه‌ی قبل</a>@endif
 @if ($orders->nextPageUrl())<a href="{{ $orders->nextPageUrl() }}">صفحه‌ی بعد</a>@endif</p>
+<h2>نظرسنجی و کدهای هدیه (۲۰۰ هزار تومان)</h2>
+<table>
+<tr><th>کد</th><th>شماره</th><th>امتیاز</th><th>پاسخ‌ها</th><th>اعتبار</th></tr>
+@php($fa = ['classic'=>'کلاسیک','warm'=>'گرم و لوکس','modern'=>'مدرن','hotel'=>'هتلی','walnut'=>'گردو','oak'=>'بلوط','white'=>'سفید','smoke'=>'دودی','sofa'=>'مبل','bed'=>'سرویس خواب','dining'=>'ناهارخوری','table'=>'میز و کنسول','instagram'=>'اینستاگرام','friend'=>'دوستان','google'=>'گوگل','shop'=>'کارگاه'])
+@foreach ($surveys as $g)
+<tr>
+<td dir="ltr">{{ $g->code }}</td>
+<td>{{ $g->phone }}</td>
+<td>{{ $g->rating }} از ۵</td>
+<td class="d">{{ implode('، ', array_filter([$fa[$g->mood] ?? '', $fa[$g->wood] ?? '', $fa[$g->piece] ?? '', $fa[$g->source] ?? ''])) }}
+{{ $g->note }}</td>
+<td>@if ($g->used_at) استفاده شده @elseif ($g->expires_at < now()) منقضی @else
+<form method="post" action="/admin/gifts/{{ $g->id }}">@csrf <button>استفاده شد</button></form>@endif</td>
+</tr>
+@endforeach
+</table>
 <h2>کاربران</h2>
 <table>@foreach ($users as $u)<tr><td>{{ $u->name }}</td><td>{{ $u->phone }}</td><td>{{ $u->email }}</td></tr>@endforeach</table>
 <h2>خبرنامه</h2>

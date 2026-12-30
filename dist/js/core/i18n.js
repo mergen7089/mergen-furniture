@@ -14,7 +14,7 @@ if (mgEN) window.addEventListener('click', e => {
 /* نسخه‌ی فارسی: همه‌ی اعداد صفحه (حتی آن‌هایی که بعداً ساخته می‌شوند) فارسی نمایش داده می‌شوند */
 if (!mgEN) {
   /* عددِ چسبیده به حروف لاتین (مثل 3D یا ایمیل) دست نمی‌خورد */
-  const fa = s => s.replace(/(?<![A-Za-z\d@._])\d+(?![A-Za-z\d@])/g, m => m.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]));
+  const fa = s => s.replace(/(?<![A-Za-z\d@._])\d+(?![A-Za-z\d@])/g, m => /^(19|20)\d\d$/.test(m) ? m : m.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])); /* سال میلادی لاتین می‌ماند */
   const fix = node => {
     if (node.nodeType === 3) {
       if (node.parentElement && !node.parentElement.closest('script,style,textarea,[contenteditable]')) {

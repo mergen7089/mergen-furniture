@@ -163,6 +163,27 @@ class SecurityTest extends TestCase
         $this->assertSame(['first@example.com'], DB::table('subscribers')->pluck('email')->all());
     }
 
+    public function test_unknown_address_shows_the_site_404(): void
+    {
+        $this->get('/nope/deeper')->assertNotFound()->assertSee('<base href="/">', false)->assertSee('js/pages/404.js', false);
+        $this->get('/en/nope')->assertNotFound()->assertSee('lang="en"', false);
+    }
+
+    public function test_one_gift_code_per_phone_and_only_admin_can_spend_it(): void
+    {
+        $send = fn () => $this->fromNewIp()->postJson('/api/survey',
+            ['phone' => self::PHONE, 'mood' => 'warm', 'wood' => 'oak', 'piece' => 'sofa', 'rating' => 5]);
+        $this->assertMatchesRegularExpression('/^MG-[A-Z0-9]{8}$/', $send()->assertOk()->json('code'));
+        $send()->assertStatus(422);
+
+        $id = DB::table('surveys')->value('id');
+        $this->post("/admin/gifts/$id")->assertForbidden();
+        $this->actingAs($this->user('09120000009', admin: true));
+        $this->get('/admin')->assertOk()->assertSee('MG-');
+        $this->post("/admin/gifts/$id");
+        $this->assertNotNull(DB::table('surveys')->value('used_at'));
+    }
+
     public function test_array_phone_is_a_validation_error_not_a_crash(): void
     {
         $this->postJson('/api/subscribe', ['phone' => ['a'], 'email' => 'a@example.com'])->assertStatus(422);

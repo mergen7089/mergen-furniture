@@ -38,7 +38,9 @@
 @import "./css/home/18-about-brand-story.css";
 @import "./css/home/19-console-slider.css";
 @import "./css/home/20-faq.css";
+@import "./css/home/21-catalog-book.css";
 @import "./css/global/footer.css";
+@import "./css/global/survey.css";
 @import "./css/home/99-final-overrides.css";
 @import "./css/pages/00-properties.css";
 @import "./css/pages/footer-links.css";
@@ -52,6 +54,7 @@
 @import "./css/pages/baby-collection.css";
 @import "./css/pages/custom-order.css";
 @import "./css/pages/catalog.css";
+@import "./css/pages/404.css";
 @import "./css/home/99-one-screen.css";
 @import "./css/global/ltr.css";
 

@@ -124,3 +124,18 @@ html.dark[data-page="catalog"] { --ct-fill: #1d5c42; --ct-fill-hover: #27755a; -
 [data-page="catalog"] #ctCol { background-color: var(--ct-fill); border-color: var(--ct-fill); color: #fff; cursor: pointer; }
 [data-page="catalog"] #ctCol:hover { background-color: var(--ct-fill-hover); border-color: var(--ct-rim); }
 [data-page="catalog"] #ctCol option { background: var(--surface); color: var(--ink); }
+
+/* نوار قیمت */
+.ct-range { margin: 14px 0; padding: 16px 20px 12px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+.ct-range[hidden] { display: none; }
+.ct-range-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.ct-range-head output { color: var(--accent); font-weight: 700; }
+.ct-bars { display: flex; align-items: flex-end; gap: 3px; height: 46px; margin-top: 10px; padding: 0 9px; }
+.ct-bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--line); transition: background .3s, height .5s; }
+.ct-bars i.on { background: var(--accent); }
+.ct-slider { position: relative; height: 22px; }
+.ct-slider::before, .ct-slider::after { content: ''; position: absolute; top: 9px; height: 4px; border-radius: 4px; background: var(--line); inset-inline: 0; }
+.ct-slider::after { background: var(--accent); inset-inline: calc(var(--a, 0) * (100% - 20px) + 10px) calc((1 - var(--b, 1)) * (100% - 20px) + 10px); }
+.ct-slider input { position: absolute; z-index: 1; inset: 0; width: 100%; margin: 0; appearance: none; background: none; pointer-events: none; }
+.ct-slider input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border: 4px solid var(--accent); border-radius: 50%; background: #fff; box-shadow: 0 2px 8px #0005; pointer-events: auto; cursor: grab; }
+.ct-slider input::-moz-range-thumb { width: 12px; height: 12px; border: 4px solid var(--accent); border-radius: 50%; background: #fff; pointer-events: auto; cursor: grab; }

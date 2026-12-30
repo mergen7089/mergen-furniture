@@ -1,0 +1,14 @@
+/* کتاب سه‌بعدی کاتالوگ (صفحه‌ی اصلی، بعد از کالکشن‌ها) */
+.mg-book { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; gap: 40px; padding: 80px max(5vw, 20px); background: var(--bg); color: var(--ink); overflow: hidden; }
+.mg-book-copy small { letter-spacing: .2em; font-size: 11px; color: var(--accent); }
+.mg-book-copy h2 { font-size: clamp(28px, 3vw, 46px); line-height: 1.5; margin: 10px 0; }
+.mg-book-copy p { line-height: 2; opacity: .75; margin-bottom: 26px; }
+.mg-book-btn { display: inline-block; padding: 14px 30px; border-radius: 99px; background: var(--accent); color: #fff; }
+.mg-book-btn[aria-disabled="true"] { opacity: .55; }
+.mg-book-3d { display: flex; direction: ltr; aspect-ratio: 16 / 10; width: 100%; max-width: 900px; margin-inline: auto; perspective: 1800px; transform-style: preserve-3d; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .35)); }
+.mg-page { flex: 1; background: #fdfbf6 url("../img/interior.webp") no-repeat; background-size: 200% 100%; border: 10px solid #fdfbf6; transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+.mg-page-r { background-position: left center; transform-origin: right center; transform: rotateY(16deg); border-radius: 8px 2px 2px 8px; box-shadow: inset -30px 0 40px -20px rgba(0, 0, 0, .55), -6px 6px 0 #d8d0bf; }
+.mg-page-l { background-position: right center; transform-origin: left center; transform: rotateY(-16deg); border-radius: 2px 8px 8px 2px; box-shadow: inset 30px 0 40px -20px rgba(0, 0, 0, .55), 6px 6px 0 #d8d0bf; }
+.mg-book-3d:hover .mg-page-r { transform: rotateY(7deg); }
+.mg-book-3d:hover .mg-page-l { transform: rotateY(-7deg); }
+@media (max-width: 900px) { .mg-book { grid-template-columns: 1fr; text-align: center; } }

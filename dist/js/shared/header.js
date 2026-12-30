@@ -21,36 +21,53 @@ try {
      document.addEventListener('click',e=>{if(supPanel.classList.contains('open')&&!supPanel.contains(e.target)&&!supBtn.contains(e.target))supToggle(false);});}
     document.querySelectorAll('[data-theme-set]').forEach(btn=>btn.addEventListener('click',()=>setTheme(btn.dataset.themeSet)));
     const sticky=document.getElementById('sticky');
-    window.addEventListener('scroll',()=>{sticky.classList.toggle('show',scrollY>150);
-    document.getElementById('backTop').classList.toggle('show',scrollY>650)},{passive:true});
+    /* هدر چسبان: موقع اسکرول همراه صفحه بیرون می‌رود و وقتی ایستادی نرم از بالا برمی‌گردد */
+    let hdrFrom=null,hdrTimer,lastY=scrollY;
+    window.addEventListener('scroll',()=>{
+        document.getElementById('backTop').classList.toggle('show',scrollY>650);
+        if(sticky.classList.contains('show')){
+            if(hdrFrom===null)hdrFrom=lastY;
+            const h=sticky.offsetHeight,d=Math.min(h,Math.abs(scrollY-hdrFrom));
+            sticky.style.transition='none';sticky.style.transform=`translateY(${-d}px)`;
+            if(d>=h||scrollY<=150){sticky.classList.remove('show');sticky.style.transform='';}
+        }
+        lastY=scrollY;
+        clearTimeout(hdrTimer);
+        hdrTimer=setTimeout(()=>{
+            hdrFrom=null;if(scrollY<=150)return;
+            sticky.style.transition='transform .8s cubic-bezier(.22,1,.36,1)';
+            sticky.classList.add('show');sticky.style.transform='none';
+        },350);
+    },{passive:true});
     const mega=document.getElementById('megaMenu'),
     overlay=document.getElementById('megaOverlay'),
     megaButtons=[...document.querySelectorAll('.mega-nav')];
+    /* هر گزینه: 'عنوان|آدرس'. بدون آدرس یعنی کار سفارشی (custom-order.html) */
     const megaData={
-    products:['MERGEN INTERIOR / COLLECTION','طراحی برای<br>زندگی متفاوت',
-    ['مبلمان','مبل راحتی','مبل مدرن','صندلی','میز جلو مبلی'],
-    ['اتاق خواب','سرویس خواب','تخت و دراور','کمد دیواری','کلوزت روم'],
-    ['دکوراسیون','کابینت','TV Wall','دکور فروشگاه','طراحی داخلی']]
+    products:['COLLECTION / DINING','Dining<br>Collection',
+    ['ناهارخوری','میز ناهارخوری|cat=dining','صندلی ناهارخوری|cat=chair','همه‌ی ناهارخوری|group=dining'],
+    ['تکمیل فضا','کنسول|cat=console','میز LCD|cat=tv','میز دکوراتیو|cat=deco'],
+    ['خدمات','طراحی سفارشی','اجرای پروژه','مشاوره']]
     ,living:['COLLECTION / 01','Living<br>Collection',
-    ['مجموعه‌ها','مبل مدرن','مبل مینیمال','مبل راحتی'],
-    ['تکمیل فضا','میز جلو مبلی','کنسول','میز عسلی'],
+    ['مبلمان','مبل|cat=sofa','صندلی چوبی|cat=woodchair','مجموعه‌ها|view=collections'],
+    ['تکمیل فضا','میز جلومبلی|cat=coffee','میز عسلی|cat=side','کنسول|cat=console','میز LCD|cat=tv'],
     ['خدمات','طراحی سفارشی','اجرای پروژه','مشاوره']]
     ,bedroom:['COLLECTION / 02','Bedroom<br>Collection',
-    ['محصولات','تخت خواب','سرویس کامل','میز آرایش'],
-    ['فضا','کمد دیواری','کلوزت روم','دراور'],
+    ['سرویس خواب','سرویس خواب|cat=bedroom','سرویس خواب نوجوان|cat=teen','سرویس خواب نوزاد|cat=baby','کمد لباس|cat=wardrobe'],
+    ['اتاق کودک','تخت کودک|cat=kidbed','کمد کودک|cat=kidwardrobe','دراور کودک|cat=kidchest','میز مطالعه کودک|cat=kidstudy'],
     ['سفارش','طراحی اختصاصی','مشاوره','اندازه‌گیری']]
     ,tables:['COLLECTION / 03','Tables<br>& Chairs',
-    ['میزها','میز ناهارخوری','میز مدیریت','میز کامپیوتر'],
-    ['میزهای کوچک','جلو مبلی','میز عسلی','کنسول'],
-    ['صندلی','صندلی ناهارخوری','صندلی اداری','صندلی سفارشی']]
+    ['میزها','میز ناهارخوری|cat=dining','میز کامپیوتر|cat=computer','میز تحریر|cat=writing','میز کنفرانس|cat=conference','میز پیشخوان|cat=counter'],
+    ['میزهای کوچک','میز جلومبلی|cat=coffee','میز عسلی|cat=side','میز دکوراتیو|cat=deco','میز تلفن|cat=phone'],
+    ['صندلی','صندلی ناهارخوری|cat=chair','صندلی چوبی|cat=woodchair','صندلی سفارشی']]
     ,interior:['INTERIOR DESIGN','Architecture<br>of Living',
-    ['فضای داخلی','کابینت','TV Wall','دکور فروشگاه'],
+    ['کنسول و استند','کنسول|cat=console','میز LCD|cat=tv','جاکفشی|cat=shoe','کتابخانه|cat=bookcase','کاور رادیاتور|cat=radiator'],
     ['چوب و کف','درب چوبی','پارکت','قرنیز و روکوب'],
     ['پروژه','طراحی داخلی','اجرای کامل','پروژه تجاری']]
     };function renderMega(key){const d=megaData[key]||megaData.products;document.getElementById('megaKicker').innerHTML=d[0];
     document.getElementById('megaTitle').innerHTML=d[1];
     ['megaCol1','megaCol2','megaCol3','megaCol4'].forEach((id,n)=>{const col=document.getElementById(id).parentElement;if(!d[n+2]){col.style.display='none';return}col.style.display='';document.getElementById(id+'Title').textContent=d[n+2][0];
-    document.getElementById(id).innerHTML=d[n+2].slice(1).map(x=>`<a href="${HOME_URL}#${key==='bedroom'?'layers':key==='interior'?'slider02':'slider01'}">${x}</a>`).join('')})}
+    document.getElementById(id).innerHTML=d[n+2].slice(1).map(x=>{const[t,q]=x.split('|');return `<a href="${q?'catalog.html?'+q:'custom-order.html'}">${t}</a>`}).join('')})}
     /* ---- مگامنو: هاور روان (تأخیر کوتاه برای جلوگیری از پرش) + تعویض نرم محتوا ---- */
     let megaTimer=null,megaKey=null;
     const setActive=k=>megaButtons.forEach(b=>b.classList.toggle('active',b.dataset.mega===k));
@@ -103,4 +120,23 @@ try {
     /* هایلایت لینک فعال در section-nav هنگام اسکرول */
     const links=[...document.querySelectorAll('.section-nav a')],targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -55%'});targets.forEach(x=>io.observe(x));
 } catch (e) { console.error('MERGEN JS [SECTION 01 HEADER — دارک‌مود، هدر استیکی، مگامنو، ناوبری بخش‌ها، بازگشت به بالا]:', e); }
+});
+
+/* ---- توقف اسکرول رو به پایین: اگر بیشتر صفحه هنوز همان سکشن است، انتهایش به پایین صفحه می‌چسبد ---- */
+SHARED.push(function () {
+    if (!matchMedia('(min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
+    let last = scrollY, down = false, held = false, timer, done;
+    const snap = () => {
+        if (held || !down || document.documentElement.style.overflow === 'hidden') return;
+        // هر سکشن فقط یک بار می‌چسبد؛ وگرنه با اسکرول‌های کوچک نمی‌شود از آن رد شد
+        if (done && done.getBoundingClientRect().bottom > innerHeight + 2) done = null;
+        for (const s of document.querySelectorAll('section')) {
+            const r = s.getBoundingClientRect(), gap = innerHeight - r.bottom;
+            if (r.height >= innerHeight * .7 && gap > 2 && gap < innerHeight / 2) { if (s !== done) { done = s; scrollBy({ top: -gap, behavior: 'smooth' }); } return; }
+        }
+    };
+    const later = () => { clearTimeout(timer); timer = setTimeout(snap, 220); };
+    addEventListener('scroll', () => { if (scrollY !== last) down = scrollY > last; last = scrollY; later(); }, { passive: true });
+    addEventListener('pointerdown', () => { held = true; });
+    addEventListener('pointerup', () => { held = false; later(); });
 });

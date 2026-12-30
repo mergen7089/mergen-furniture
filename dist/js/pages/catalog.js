@@ -23,7 +23,7 @@
     return list.find((x) => x.col === p.col && x.id !== p.id) || list.filter((x) => x.id !== p.id)[C.collections.findIndex((c) => c.id === p.col) % Math.max(1, list.length - (key === p.cat ? 1 : 0))];
   };
 
-  const card = (p) => `<a class="ct-card" href="${plink(p)}">
+  const card = (p) => `<a class="ct-card" style="view-transition-name:p-${p.id}" href="${plink(p)}">
     <span class="ct-shot"><img loading="lazy" decoding="async" src="${src(p.img[0])}" alt="${esc(title(p))}"></span>
     <span class="ct-card-text"><b>${esc(title(p))}</b><small>${T('کالکشن', 'Collection')} ${esc(L(col(p.col)))}</small><span class="ct-price">${money(mgStore.price(p))}</span></span></a>`;
 
@@ -71,7 +71,7 @@
   /* ===================== لیست محصولات و کالکشن‌ها ===================== */
   PAGES.catalog = function () {
     const q = new URLSearchParams(location.search);
-    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', s: '', shown: 24 };
+    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', s: '', shown: 24, key: '', lo: null, hi: null };
     if (state.cat && C.categories[state.cat]) state.group = C.categories[state.cat].group;
 
     const chip = (key, value, label, on) => `<button type="button" class="ct-chip" data-key="${key}" data-value="${value}" aria-pressed="${on}">${esc(label)}</button>`;
@@ -105,7 +105,7 @@
       $('ctMore').hidden = true;
       $('ctCount').textContent = '';
       $('ctEmpty').hidden = true;
-      if (collections) return renderCollections();
+      if (collections) { $('ctPrice').hidden = true; return renderCollections(); }
 
       $('ctGroups').innerHTML = chip('group', '', T('همه', 'All'), !state.group) + C.groups.map(([id, fa, en]) => chip('group', id, T(fa, en), state.group === id)).join('');
       const subs = Object.entries(C.categories).filter(([, v]) => v.group === state.group);
@@ -116,11 +116,60 @@
       const list = C.products.filter((p) =>
         (!state.col || p.col === state.col) && (!state.cat || p.cat === state.cat) && (!state.group || cat(p).group === state.group) &&
         words.every((w) => fold(`${title(p)} ${L(col(p.col))} ${L(cat(p), 'plural')}`).includes(w)));
-      $('ctGrid').innerHTML = list.slice(0, state.shown).map(card).join('');
-      $('ctCount').textContent = `${n(list.length)} ${T('محصول', 'products')}`;
-      $('ctEmpty').hidden = list.length > 0;
-      $('ctMore').hidden = list.length <= state.shown;
+      const key = [state.col, state.cat, state.group, state.s].join('|');
+      if (key !== state.key) Object.assign(state, { key, lo: null, hi: null });
+      priceBar(list);
+      show(list);
     }
+
+    /* ---- نوار قیمت: بازه و ستون‌ها از محصولات همین فهرست ساخته می‌شوند ---- */
+    const STEP = 500000, BARS = 28;
+    let listed = [], later;
+    function show(list) {
+      const fit = list.filter((p) => (state.lo === null || mgStore.price(p) >= state.lo) && (state.hi === null || mgStore.price(p) <= state.hi));
+      const all = fit.length === list.length;
+      $('ctGrid').innerHTML = fit.slice(0, state.shown).map(card).join('');
+      $('ctCount').textContent = all ? `${n(list.length)} ${T('محصول', 'products')}` : `${n(fit.length)} ${T('مدل از', 'of')} ${n(list.length)}`;
+      $('ctEmpty').hidden = fit.length > 0;
+      $('ctMore').hidden = fit.length <= state.shown;
+    }
+    function priceBar(list) {
+      listed = list;
+      const prices = list.map((p) => mgStore.price(p));
+      const min = Math.floor(Math.min(...prices) / STEP) * STEP, max = Math.ceil(Math.max(...prices) / STEP) * STEP;
+      $('ctPrice').hidden = !(max - min > STEP);
+      if ($('ctPrice').hidden) return;
+      for (const [id, v] of [['ctLo', state.lo ?? min], ['ctHi', state.hi ?? max]]) Object.assign($(id), { min, max, step: STEP, value: v });
+      const count = Array(BARS).fill(0);
+      prices.forEach((v) => count[Math.min(BARS - 1, Math.floor(((v - min) / (max - min)) * BARS))]++);
+      const top = Math.max(...count);
+      $('ctBars').innerHTML = count.map((c) => `<i style="height:${c ? 18 + (c / top) * 82 : 5}%"></i>`).join('');
+      paint();
+    }
+    function paint() {
+      const lo = +$('ctLo').value, hi = +$('ctHi').value, min = +$('ctLo').min, span = $('ctLo').max - min;
+      const a = (lo - min) / span, b = (hi - min) / span;
+      $('ctSlider').style.setProperty('--a', a);
+      $('ctSlider').style.setProperty('--b', b);
+      [...$('ctBars').children].forEach((bar, i) => bar.classList.toggle('on', (i + 1) / BARS > a && i / BARS < b));
+      $('ctRangeText').textContent = `${T('از', 'From')} ${money(lo)} ${T('تا', 'to')} ${money(hi)}`;
+      $('ctRangeReset').hidden = state.lo === null && state.hi === null;
+    }
+    function filterPrice() {
+      clearTimeout(later);
+      later = setTimeout(() => {
+        const smooth = document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        smooth ? document.startViewTransition(() => show(listed)) : show(listed);
+      }, 160);
+    }
+    $('ctPrice').addEventListener('input', (e) => {
+      const lo = $('ctLo'), hi = $('ctHi');
+      if (+lo.value > +hi.value) e.target.value = e.target === lo ? hi.value : lo.value;
+      state.lo = lo.value === lo.min ? null : +lo.value;
+      state.hi = hi.value === hi.max ? null : +hi.value;
+      state.shown = 24; paint(); filterPrice();
+    });
+    $('ctRangeReset').addEventListener('click', () => { state.lo = state.hi = null; priceBar(listed); filterPrice(); });
 
     $('ctCol').innerHTML = `<option value="">${T('همه‌ی کالکشن‌ها', 'All collections')}</option>` + C.collections.map((c) => `<option value="${c.id}">${esc(L(c))}</option>`).join('');
     $('ctCol').addEventListener('change', (e) => { state.col = e.target.value; state.shown = 24; render(); });

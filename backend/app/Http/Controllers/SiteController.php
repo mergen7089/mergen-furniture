@@ -186,6 +186,37 @@ class SiteController extends Controller
         return $o ? (array) $o : response(['message' => 'سفارشی با این کد پیدا نشد.'], 404);
     }
 
+    /** One survey and one gift code per phone number. */
+    public function survey(Request $r)
+    {
+        $d = $this->input($r, [
+            'phone' => self::PHONE,
+            'mood' => 'required|in:classic,warm,modern,hotel',
+            'wood' => 'required|in:walnut,oak,white,smoke',
+            'piece' => 'required|in:sofa,bed,dining,table',
+            'rating' => 'required|integer|between:1,5',
+            'source' => 'nullable|in:instagram,friend,google,shop',
+            'note' => 'nullable|string|max:500',
+        ]);
+        $code = 'MG-'.Str::upper(Str::random(8));
+        // insertOrIgnore on the unique phone: two parallel requests cannot both get a code.
+        $added = DB::table('surveys')->insertOrIgnore([...$d, 'code' => $code,
+            'expires_at' => now()->addDays(30), 'created_at' => now(), 'updated_at' => now()]);
+        if (! $added) {
+            return response(['message' => 'با این شماره قبلاً کد هدیه گرفته شده است.'], 422);
+        }
+
+        return ['code' => $code];
+    }
+
+    public function useGift(Request $r, int $id)
+    {
+        abort_unless($r->user()?->is_admin, 403);
+        DB::table('surveys')->where('id', $id)->whereNull('used_at')->update(['used_at' => now(), 'updated_at' => now()]);
+
+        return back();
+    }
+
     public function subscribe(Request $r)
     {
         $d = $this->input($r, ['phone' => self::PHONE, 'email' => 'required|email|max:255']);
@@ -203,6 +234,7 @@ class SiteController extends Controller
             'orders' => DB::table('orders')->latest('id')->paginate(50),
             'users' => User::latest('id')->limit(100)->get(),
             'subscribers' => DB::table('subscribers')->latest('id')->limit(100)->get(),
+            'surveys' => DB::table('surveys')->latest('id')->limit(200)->get(),
         ])->withHeaders(['X-Frame-Options' => 'DENY', 'X-Content-Type-Options' => 'nosniff']);
     }
 

@@ -1,0 +1,19 @@
+/* صفحه‌ی ۴۰۴ */
+.nf { display: grid; justify-items: center; gap: 16px; padding: 60px 20px 90px; text-align: center; }
+.nf-board { width: min(640px, 100%); overflow: visible; filter: drop-shadow(0 24px 40px #0005); }
+.nf-wood { fill: #b98556; }
+.nf-grain { fill: none; stroke: #8f603a; stroke-width: 3; opacity: .45; }
+.nf-cut path { fill: none; stroke: #4a2b16; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 0 #e3bd90); }
+.nf-bit circle { fill: #d9dde0; stroke: #6b7278; stroke-width: 5; }
+.nf-bit path { stroke: #6b7278; stroke-width: 4; }
+.nf-bit[hidden] { display: none; }
+.nf-dust circle { fill: #e8c79b; animation: nf-fall .8s cubic-bezier(.3, .1, .7, 1) forwards; }
+@keyframes nf-fall { to { transform: translate(var(--x), 70px); opacity: 0; } }
+.nf h1 { margin-top: 18px; font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; }
+.nf p { font-size: 14px; opacity: .75; }
+.nf nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.nf nav a { padding: 12px 24px; border: 1px solid #1d5c42; border-radius: 999px; font-size: 13px; transition: background .25s, color .25s, transform .25s; }
+.nf nav a:hover { background: #1d5c42; color: #fff; transform: translateY(-2px); }
+.nf nav a.nf-main { background: #1d5c42; color: #fff; }
+html:not(.dark) .nf nav a { border-color: var(--btn-red); }
+html:not(.dark) .nf nav a:hover, html:not(.dark) .nf nav a.nf-main { background: var(--btn-red); color: #fff; }

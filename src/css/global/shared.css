@@ -274,3 +274,37 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
 /* دکمه/کارت آرام، هم‌شکل کارت‌های «ارتباط با مرگن» در صفحه‌ی اصلی */
 .mg-soft { border: 1px solid var(--line); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent); cursor: pointer; transition: transform .65s cubic-bezier(.16,1,.3,1), border-color .5s, background-color .5s, box-shadow .6s; }
 .mg-soft:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background-color: color-mix(in srgb, var(--accent) 10%, transparent); transform: translateX(-5px); box-shadow: 0 18px 45px rgba(0,0,0,.14); }
+
+/* ---- فلش اختصاصی ماوس (فقط دستگاه‌های ماوس‌دار) ---- */
+@media (pointer: fine) {
+  html {
+    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23FF6A4D' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23fff' stroke='%23FF6A4D' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+    cursor: var(--cur);
+  }
+  html.dark {
+    --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%2379d6aa' stroke='%2308120f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23fff' stroke='%2379d6aa' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+  }
+  body { cursor: var(--cur); }
+  a[href], button, select, summary, label, [role="button"], .cursor-pointer, input[type="checkbox"], input[type="radio"], input[type="submit"] { cursor: var(--cur-link) !important; }
+  input, textarea { cursor: text; }
+  button:disabled { cursor: not-allowed !important; }
+}
+
+/* ---- جابه‌جایی نرم بین صفحه‌ها (مرورگرهایی که پشتیبانی نکنند، مثل قبل) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+}
+
+/* ---- حرکت نرم‌تر اسلایدرهای Owl (خود Owl زمان را inline می‌گذارد) ---- */
+.owl-stage { transition-timing-function: cubic-bezier(.45, .05, .15, 1) !important; }
+
+/* ---- زوم نرم عکس‌ها در محصولات و کالکشن‌ها ---- */
+:is(.ct-card, .ct-col) { overflow: hidden; }
+:is(.ct-card img, .ct-col img, [data-page="collection"] .swiper-slide img, #ctMain img) { transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+:is(.ct-card:hover img, .ct-col:hover img, [data-page="collection"] .swiper-slide:hover img, #ctMain:hover img) { transform: scale(1.07); }
+
+[data-page="baby-collection"] main div > img:not(#heroImage) { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+[data-page="baby-collection"] main div:hover > img:not(#heroImage) { scale: 1.07; }

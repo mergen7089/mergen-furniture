@@ -33,6 +33,10 @@ KAVENEGAR_DAILY_LIMIT=100
 
 روی هاست: ریشه‌ی دامنه باید پوشه‌ی `public` باشد، `APP_ENV=production`، `APP_DEBUG=false`، `SESSION_SECURE_COOKIE=true` و HTTPS روشن (HTTP به HTTPS منتقل شود).
 
+## فرم «اتاق خودت را بساز» و کد هدیه
+پاسخ‌ها و کدها در جدول `surveys` می‌مانند (یک کد برای هر شماره، اعتبار ۳۰ روز) و در پنل مدیریت دیده می‌شوند. بعد از به‌روزرسانی `php artisan migrate` لازم است.
+کاتالوگ: فایل PDF را در `dist/files/mergen-catalog.pdf` بگذارید تا دکمه‌ی دانلود فعال شود.
+
 ## نسخه‌ی انگلیسی
 
 صفحه‌های فارسی `dist/*.html` هستند. نسخه‌ی انگلیسی `dist/en/` از روی آن‌ها ساخته می‌شود: `npm run en` (در پوشه‌ی اصلی پروژه).
