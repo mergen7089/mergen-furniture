@@ -73,7 +73,7 @@
   align-items: center;
   gap: 20px;
   min-width: max-content;
-  transition: transform 1.25s cubic-bezier(.45, .05, .15, 1);
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1);
   will-change: transform;
   direction: ltr;
 }
@@ -94,7 +94,7 @@
   transform: scale(.62);
   opacity: .28;
   filter: brightness(.5) saturate(.7);
-  transition: transform 1.25s cubic-bezier(.45, .05, .15, 1),
+  transition: transform .9s cubic-bezier(.22, .61, .36, 1),
         opacity .9s ease,
         filter .9s ease,
         box-shadow .6s ease,

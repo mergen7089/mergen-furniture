@@ -31,14 +31,21 @@
             <div class="ct-tools">
                 <input id="ctSearch" type="search" placeholder="Search products or collections…" aria-label="Search products">
                 <select id="ctCol" aria-label="Collection"></select>
+                <select id="ctSort" aria-label="Sort">
+                    <option value="">Sort: default</option>
+                    <option value="cheap">Price: low to high</option>
+                    <option value="dear">Price: high to low</option>
+                    <option value="sold">Best selling</option>
+                    <option value="liked">Most popular</option>
+                </select>
+                <div id="ctPrice" class="ct-range" role="group" aria-label="Price range" hidden>
+                    <output id="ctRangeText"></output>
+                    <div id="ctSlider" class="ct-slider"><input id="ctLo" type="range" aria-label="Lowest price"><input id="ctHi" type="range" aria-label="Highest price"></div>
+                    <button id="ctRangeReset" type="button" class="ct-chip" aria-label="All prices" title="All prices" hidden>×</button>
+                </div>
             </div>
             <div id="ctGroups" class="ct-chips"></div>
             <div id="ctCats" class="ct-chips ct-sub"></div>
-        </section>
-        <section id="ctPrice" class="ct-range" aria-label="Price range" hidden>
-            <div class="ct-range-head"><b>Price range</b><output id="ctRangeText"></output><button id="ctRangeReset" type="button" class="ct-chip" hidden>All prices</button></div>
-            <div id="ctBars" class="ct-bars" aria-hidden="true"></div>
-            <div id="ctSlider" class="ct-slider"><input id="ctLo" type="range" aria-label="Lowest price"><input id="ctHi" type="range" aria-label="Highest price"></div>
         </section>
         <p id="ctCount" class="ct-count" role="status"></p>
         <div id="ctGrid" class="ct-grid"></div>
@@ -49,7 +56,6 @@
 <script src="./js/vendor/swiper-bundle.min.js"></script>
 <script src="./js/core/boot.js"></script>
 <script src="./js/shared/header.js"></script>
-<script src="./js/shared/survey.js"></script>
 <script src="./js/shared/header-search.js"></script>
 <script src="./js/shared/footer-rooms.js"></script>
 <script src="./js/shared/footer-map.js"></script>

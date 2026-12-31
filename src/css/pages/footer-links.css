@@ -992,3 +992,20 @@ html:not(.dark)[data-page="footer-links"] :is(.cd, .stage) { background-color:#f
 [data-page="footer-links"] .rg:nth-child(2) { inset:20px; }
 [data-page="footer-links"] .rg:nth-child(3) { inset:38px; }
 [data-page="footer-links"] #top h1 { font-size:clamp(30px,4.5vw,54px); }
+
+/* دو بخش در یک صفحه: (بالای صفحه + رهگیری) و (مرجوعی + حریم خصوصی) */
+#survey .sv { margin-top: 0; }
+@media (min-width: 900px) {
+  [data-page="footer-links"] .fl-pair { display: flex; flex-direction: column; min-height: calc(100svh - 154px); scroll-snap-align: start; }
+  [data-page="footer-links"] .fl-pair + .fl-pair { min-height: calc(100svh - 94px); }
+  [data-page="footer-links"] .fl-pair > section:is(#top, #ordertracking, #returns, #privacy) { min-height: 0; flex: 1 1 auto; padding-block: 1.2svh; scroll-margin-top: 94px; }
+  [data-page="footer-links"] .fl-pair :is(.orb) { width: min(17svh, 140px); height: min(17svh, 140px); margin-bottom: 0; }
+  [data-page="footer-links"] .fl-pair .logo { width: 9svh; height: 9svh; }
+  [data-page="footer-links"] .fl-pair h1 { font-size: clamp(24px, 5svh, 44px); line-height: 1.2; }
+  [data-page="footer-links"] .fl-pair h2 { font-size: clamp(20px, 3.8svh, 34px); }
+  [data-page="footer-links"] .fl-pair h2 ~ p { margin: 2px 0 1.2svh; }
+  [data-page="footer-links"] #ordertracking { align-items: center; text-align: center; }
+  [data-page="footer-links"] #rt .cd { padding-block: 1.2svh; }
+  [data-page="footer-links"] #pv.privacy-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-page="footer-links"] #pv :is(.flip, .flip-inner) { min-height: min(19svh, 160px); }
+}

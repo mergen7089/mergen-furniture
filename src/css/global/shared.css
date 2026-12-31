@@ -279,12 +279,12 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
 @media (pointer: fine) {
   html {
     --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23FF6A4D' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
-    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23fff' stroke='%23FF6A4D' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23fff' stroke='%23FF6A4D' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
     cursor: var(--cur);
   }
   html.dark {
     --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%2379d6aa' stroke='%2308120f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
-    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23fff' stroke='%2379d6aa' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+    --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 24 12 14 15 10 25Z' fill='%23fff' stroke='%2379d6aa' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
   }
   body { cursor: var(--cur); }
   a[href], button, select, summary, label, [role="button"], .cursor-pointer, input[type="checkbox"], input[type="radio"], input[type="submit"] { cursor: var(--cur-link) !important; }
@@ -298,8 +298,6 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
 }
 
-/* ---- حرکت نرم‌تر اسلایدرهای Owl (خود Owl زمان را inline می‌گذارد) ---- */
-.owl-stage { transition-timing-function: cubic-bezier(.45, .05, .15, 1) !important; }
 
 /* ---- زوم نرم عکس‌ها در محصولات و کالکشن‌ها ---- */
 :is(.ct-card, .ct-col) { overflow: hidden; }
@@ -308,3 +306,12 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
 
 [data-page="baby-collection"] main div > img:not(#heroImage) { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
 [data-page="baby-collection"] main div:hover > img:not(#heroImage) { scale: 1.07; }
+
+/* نور دور ماوس: فقط روشن می‌کند و کلیک‌ها از آن رد می‌شوند */
+.mg-glow { position: fixed; top: -260px; left: -260px; width: 520px; height: 520px; z-index: 9995; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .4s; background: radial-gradient(closest-side, rgba(255,190,140,.16), transparent); mix-blend-mode: soft-light; }
+html.dark .mg-glow { background: radial-gradient(closest-side, rgba(150,255,210,.13), transparent); mix-blend-mode: plus-lighter; }
+
+/* دکمه‌ی «مدل چهار»: کادر نازک و بی‌رنگ؛ هنگام هاور سبز (تم تاریک) یا قرمز (تم روشن) */
+html body .mg-btn4 { border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: transparent; color: var(--ink); transition: color .3s, background-color .3s, border-color .3s, transform .3s; }
+html.dark body .mg-btn4:not(:disabled):is(:hover, [aria-pressed="true"]) { background: #79d6aa; border-color: #79d6aa; color: #06100c; }
+html:not(.dark) body .mg-btn4:not(:disabled):is(:hover, [aria-pressed="true"]) { background: var(--btn-red); border-color: var(--btn-red); color: #fff; }

@@ -41,3 +41,4 @@ html.dark[data-page="cart"] .cart-sum button { background: #1d4a3d; color: #eaff
 html.dark[data-page="cart"] .cart-sum button > span:first-child:not(.relative) { background: #79D6AA; }
 html.dark[data-page="cart"] .cart-sum button:hover { color: #0d1a14; }
 html.dark[data-page="cart"] #couponBtn:hover { background: #79D6AA; }
+html.dark[data-page="cart"] .cart-chips:has(a:hover) .is-current { background: #0f3326; border-color: #1d5c42; color: #fff; }

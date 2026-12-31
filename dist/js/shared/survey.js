@@ -1,9 +1,10 @@
 SHARED.push(function () {
 /* ==========================================================
-   «اتاق خودت را بساز» — نظرسنجی کشویی با اتاقی که کامل می‌شود و کد هدیه
-   پنل از لبه‌ی صفحه کشیده می‌شود؛ مرحله‌ها با Swiper ورق می‌خورند
+   «اتاق خودت را بساز» — نظرسنجی داخل صفحه‌ی footer-links با اتاقی که کامل
+   می‌شود و کارت هدیه؛ مرحله‌ها با Swiper ورق می‌خورند
    ========================================================== */
-if (/^(login|register|preview)$/.test(PAGE)) return;
+const host = document.getElementById('survey');
+if (!host) return;
 const KEY = 'mergen-gift';
 const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
 const opt = (name, value, label, inner) => `<button type="button" class="sv-opt" data-q="${name}" data-v="${value}">${inner}<span>${label}</span></button>`;
@@ -16,10 +17,7 @@ const sources = [['instagram', 'اینستاگرام'], ['friend', 'معرفی �
 const root = document.createElement('div');
 root.className = 'sv';
 root.innerHTML = `
-<button type="button" class="sv-tab" aria-expanded="false"><i class="fa-solid fa-gift"></i><span>کد هدیه</span></button>
-<div class="sv-veil"></div>
-<aside class="sv-panel" role="dialog" aria-modal="true" aria-label="اتاق خودت را بساز" inert>
-  <header><b>اتاق خودت را بساز</b><button type="button" class="sv-close" aria-label="بستن">×</button></header>
+<div class="sv-panel">
   <div class="sv-room" aria-hidden="true">
     <i class="r-wall"></i><i class="r-floor"></i><i class="r-window"></i>
     <i class="r-piece fa-solid fa-couch"></i><i class="r-lamp fa-solid fa-lightbulb"></i><i class="r-frame fa-solid fa-image"></i>
@@ -41,11 +39,11 @@ root.innerHTML = `
     <p>موقع سفارش یا تماس، این کد را به ما بگو. تا ۳۰ روز اعتبار دارد.</p>
   </div>
   <button type="button" class="sv-back" hidden>مرحله‌ی قبل</button>
-</aside>`;
-document.body.appendChild(root);
+</div>`;
+host.appendChild(root);
 
 const $ = (s) => root.querySelector(s);
-const panel = $('.sv-panel'), tab = $('.sv-tab'), back = $('.sv-back'), room = $('.sv-room');
+const panel = $('.sv-panel'), back = $('.sv-back'), room = $('.sv-room');
 const answers = { rating: 4 };
 let swiper, loading;
 
@@ -78,17 +76,8 @@ const prize = (code, party) => {
   }
 };
 
-const open = (on) => {
-  root.classList.toggle('open', on); panel.inert = !on; tab.setAttribute('aria-expanded', String(on));
-  if (!on) return tab.focus();
-  if (saved()) { prize(saved()); room.classList.add('has-wood', 'has-piece', 'has-lamp', 'has-frame'); }
-  else load().then(() => swiper.update());
-  $('.sv-close').focus();
-};
-tab.addEventListener('click', () => open(true));
-$('.sv-close').addEventListener('click', () => open(false));
-$('.sv-veil').addEventListener('click', () => open(false));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('open')) open(false); });
+if (saved()) { prize(saved()); room.classList.add('has-wood', 'has-piece', 'has-lamp', 'has-frame'); }
+else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' }).observe(host);
 back.addEventListener('click', () => swiper.slidePrev());
 
 panel.addEventListener('click', (e) => {

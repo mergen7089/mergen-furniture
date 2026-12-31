@@ -122,7 +122,7 @@ try {
                 }
                 /* بعد از پرش به کپی دیگر، کلاس فوکوس باید روی کارت وسط جدید هم بنشیند (علت چشمک زدن) */
                 if (focusedRow === rowKey) setFocus(rowKey);
-            }, 1350);
+            }, 1000);
         }
 
         function tick() {
@@ -134,12 +134,12 @@ try {
                 if (paused) return;
                 focusedRow = next;
                 setFocus(next);
-            }, 1350);
+            }, 1000);
         }
 
         function start() {
             clearInterval(timer);
-            timer = setInterval(tick, 3200);
+            timer = setInterval(tick, 2700);
         }
 
         scene.querySelectorAll('.ms-row').forEach(row => {

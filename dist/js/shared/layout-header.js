@@ -48,7 +48,7 @@
         </header>
         <div class="[&.open]:opacity-100 [&.open]:visible inset-0 opacity-0 invisible fixed bg-[#0007] z-[900] [transition:.3s]" id="megaOverlay">
         </div>
-        <div id="sideOverlay" class="fixed inset-0 z-[4990] bg-black/55 backdrop-blur-[3px] opacity-0 invisible [transition:opacity_.35s_ease,visibility_0s_linear_.35s] [&.open]:opacity-100 [&.open]:visible [&.open]:[transition:opacity_.35s_ease,visibility_0s]">
+        <div id="sideOverlay" class="fixed inset-0 z-[4990] bg-black/65 opacity-0 invisible [transition:opacity_.35s_ease,visibility_0s_linear_.35s] [&.open]:opacity-100 [&.open]:visible [&.open]:[transition:opacity_.35s_ease,visibility_0s]">
         </div>
         <aside id="sideMenu" aria-hidden="true" aria-label="منوی اصلی"
             class="fixed top-0 right-0 z-[5000] font-[Vazirmatn,Tahoma,sans-serif] h-full w-[min(410px,88vw)] flex flex-col overflow-y-auto bg-(color:--surface) text-(color:--ink) border-l border-(color:--line) shadow-[-30px_0_80px_rgba(0,0,0,.35)] translate-x-full invisible [transition:translate_.55s_cubic-bezier(.2,.8,.2,1),visibility_0s_linear_.55s] [&.open]:translate-x-0 [&.open]:visible [&.open]:[transition:translate_.55s_cubic-bezier(.2,.8,.2,1),visibility_0s]">
@@ -57,7 +57,7 @@
                         class="block text-[26px] font-bold tracking-[-1.5px] font-[family-name:Arial]">MERGEN</b><small
                         class="block mt-[4px] text-[12px] tracking-[2px] font-[family-name:Arial]">Furniture</small></a><img src="./img/logo.jpg" alt="MERGEN" class="h-[44px] w-[44px] rounded-full object-cover"></div><button id="sideClose" aria-label="بستن منو" class="c-side-close"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <nav class="flex flex-col flex-1 min-h-0 overflow-y-auto px-[28px] py-[10px]">
+            <nav class="flex flex-col flex-1 min-h-0 overflow-y-auto overscroll-contain scroll-smooth px-[28px] py-[10px]">
                 <a href="${H}#top" class="c-side-link"><span class="c-side-num">01</span><span>خانه</span></a>
                 <a href="catalog.html?group=seating" class="c-side-link"><span class="c-side-num">02</span><span>مبلمان</span></a>
                 <a href="catalog.html?group=sleep" class="c-side-link"><span class="c-side-num">03</span><span>سرویس خواب</span></a>
@@ -69,6 +69,7 @@
                 <a href="${H}#faq" class="c-side-link"><span class="c-side-num">09</span><span>سوالات متداول</span></a>
                 <a href="${H}#contact" class="c-side-link"><span class="c-side-num">10</span><span>تماس با ما</span></a>
                 <a href="catalog.html" class="c-side-link"><span class="c-side-num">11</span><span>محصولات و کالکشن‌ها</span></a>
+                <a href="collection.html#shop-room" class="c-side-link"><span class="c-side-num">12</span><span>خرید از روی اتاق</span></a>
             </nav>
             <div class="shrink-0 flex flex-col gap-[16px] p-[28px] border-t border-(color:--line) pb-[40px]!">
                 <a href="${H}#contact" class="side-cta c-side-cta">ارتباط با مدیریت</a>

@@ -95,4 +95,9 @@ PAGES['custom-order'] = function () {
     location.href = 'https://wa.me/989119725419?text=' + encodeURIComponent(lines.filter(Boolean).join('\n'));
   });
   render();
+  document.querySelectorAll('.faq-q').forEach((q) => q.addEventListener('click', () => {
+    const item = q.parentElement;
+    document.querySelectorAll('.faq-item').forEach((x) => { if (x !== item) x.classList.remove('open'); });
+    item.classList.toggle('open');
+  }));
 };

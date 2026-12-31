@@ -71,7 +71,7 @@
   /* ===================== لیست محصولات و کالکشن‌ها ===================== */
   PAGES.catalog = function () {
     const q = new URLSearchParams(location.search);
-    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', s: '', shown: 24, key: '', lo: null, hi: null };
+    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', s: '', sort: '', shown: 24, key: '', lo: null, hi: null };
     if (state.cat && C.categories[state.cat]) state.group = C.categories[state.cat].group;
 
     const chip = (key, value, label, on) => `<button type="button" class="ct-chip" data-key="${key}" data-value="${value}" aria-pressed="${on}">${esc(label)}</button>`;
@@ -123,11 +123,20 @@
     }
 
     /* ---- نوار قیمت: بازه و ستون‌ها از محصولات همین فهرست ساخته می‌شوند ---- */
-    const STEP = 500000, BARS = 28;
+    const STEP = 500000;
+    /* shortcut: آمار فروش و پسند واقعی نداریم؛ ترتیب «پرفروش» و «محبوب» نمونه است. وقتی داده آمد، p.sold و p.liked را در data.js بگذار */
+    const demo = (p, salt) => [...(p.id + salt)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7);
+    const SORTS = {
+      cheap: (a, b) => mgStore.price(a) - mgStore.price(b),
+      dear: (a, b) => mgStore.price(b) - mgStore.price(a),
+      sold: (a, b) => (b.sold ?? demo(b, 's')) - (a.sold ?? demo(a, 's')),
+      liked: (a, b) => (b.liked ?? demo(b, 'l')) - (a.liked ?? demo(a, 'l')),
+    };
     let listed = [], later;
     function show(list) {
       const fit = list.filter((p) => (state.lo === null || mgStore.price(p) >= state.lo) && (state.hi === null || mgStore.price(p) <= state.hi));
       const all = fit.length === list.length;
+      if (state.sort) fit.sort(SORTS[state.sort]);
       $('ctGrid').innerHTML = fit.slice(0, state.shown).map(card).join('');
       $('ctCount').textContent = all ? `${n(list.length)} ${T('محصول', 'products')}` : `${n(fit.length)} ${T('مدل از', 'of')} ${n(list.length)}`;
       $('ctEmpty').hidden = fit.length > 0;
@@ -140,10 +149,6 @@
       $('ctPrice').hidden = !(max - min > STEP);
       if ($('ctPrice').hidden) return;
       for (const [id, v] of [['ctLo', state.lo ?? min], ['ctHi', state.hi ?? max]]) Object.assign($(id), { min, max, step: STEP, value: v });
-      const count = Array(BARS).fill(0);
-      prices.forEach((v) => count[Math.min(BARS - 1, Math.floor(((v - min) / (max - min)) * BARS))]++);
-      const top = Math.max(...count);
-      $('ctBars').innerHTML = count.map((c) => `<i style="height:${c ? 18 + (c / top) * 82 : 5}%"></i>`).join('');
       paint();
     }
     function paint() {
@@ -151,7 +156,6 @@
       const a = (lo - min) / span, b = (hi - min) / span;
       $('ctSlider').style.setProperty('--a', a);
       $('ctSlider').style.setProperty('--b', b);
-      [...$('ctBars').children].forEach((bar, i) => bar.classList.toggle('on', (i + 1) / BARS > a && i / BARS < b));
       $('ctRangeText').textContent = `${T('از', 'From')} ${money(lo)} ${T('تا', 'to')} ${money(hi)}`;
       $('ctRangeReset').hidden = state.lo === null && state.hi === null;
     }
@@ -172,6 +176,7 @@
     $('ctRangeReset').addEventListener('click', () => { state.lo = state.hi = null; priceBar(listed); filterPrice(); });
 
     $('ctCol').innerHTML = `<option value="">${T('همه‌ی کالکشن‌ها', 'All collections')}</option>` + C.collections.map((c) => `<option value="${c.id}">${esc(L(c))}</option>`).join('');
+    $('ctSort').addEventListener('change', (e) => { state.sort = e.target.value; state.shown = 24; render(); });
     $('ctCol').addEventListener('change', (e) => { state.col = e.target.value; state.shown = 24; render(); });
     $('ctSearch').addEventListener('input', (e) => { state.s = e.target.value; state.shown = 24; render(); });
     $('ctMore').addEventListener('click', () => { state.shown += 24; render(); });
@@ -204,12 +209,11 @@
       }])),
     };
     const tableOn = () => !!sel.parts.table?.qty;
-    /* تعداد نهایی هر قطعه: صندلیِ میز ناهارخوری همیشه برابر ظرفیت میز است */
-    const qty = (r) => {
-      if (p.cat === 'dining' && r.id === 'chair') return sel.parts.chair.qty ? sel.capacity : 0;
-      if (p.cat === 'chair' && r.id === 'self' && tableOn()) return sel.capacity;
-      return sel.parts[r.id].qty;
-    };
+    /* صندلیِ میز ناهارخوری: پیش‌فرض برابر ظرفیت میز است ولی می‌شود کمترش کرد (مثلاً میز ۱۰ نفره با ۴ صندلی) */
+    const seat = p.cat === 'dining' ? 'chair' : p.cat === 'chair' ? 'self' : '';
+    const seated = (r) => r.id === seat && (p.cat === 'dining' || tableOn());
+    const qty = (r) => (seated(r) ? Math.min(sel.parts[r.id].qty, sel.capacity) : sel.parts[r.id].qty);
+    if (p.cat === 'dining' && sel.parts.chair?.qty) sel.parts.chair.qty = sel.capacity;
 
     document.title = `${title(p)} | MERGEN`;
     $('ctProduct').hidden = false;
@@ -228,12 +232,7 @@
 
     function partRow(r) {
       const s = sel.parts[r.id], q = qty(r), label = L(r);
-      const linked = p.cat === 'dining' && r.id === 'chair';
-      const locked = p.cat === 'chair' && r.id === 'self' && tableOn();
-      const control = linked
-        ? `<label class="ct-switch"><input type="checkbox" data-k="${r.id}:on"${s.qty ? ' checked' : ''}> ${s.qty ? n(q) + T(' عدد', ' pcs') : T('بدون صندلی', 'No chairs')}</label>`
-        : locked ? `<span class="ct-locked">${n(q)} ${T('عدد (برابر ظرفیت میز)', 'pcs (matches table)')}</span>`
-        : step(r.id, q, r.max, label);
+      const control = step(r.id, q, seated(r) ? sel.capacity : r.max, label);
       const sizes = r.sizes && q ? `<div class="ct-sizes" role="group" aria-label="${esc(T('اندازه', 'Size'))}">${(mgEN ? r.sizesEn : r.sizes).map((v, i) => `<button type="button" class="ct-chip" data-k="${r.id}:size:${i}" aria-pressed="${s.size === i}">${v} ${T('سانت', 'cm')}</button>`).join('')}</div>` : '';
       let model = '';
       if (r.ref && q) {
@@ -270,7 +269,7 @@
         const picked = sel.opts[key] == null ? T('به پیشنهاد کارشناس', 'Advise me') : o.values[sel.opts[key]][mgEN ? 1 : 0];
         return `<fieldset class="ct-field"><legend>${esc(L(o))}: <b>${esc(picked)}</b></legend>${o.values.map(([fa, en, hex], i) => hex
           ? `<button type="button" class="ct-swatch" style="--sw:${hex}" data-k="opt:${key}:${i}" aria-pressed="${sel.opts[key] === i}" aria-label="${esc(T(fa, en))}" title="${esc(T(fa, en))}"></button>`
-          : `<button type="button" class="ct-chip" data-k="opt:${key}:${i}" aria-pressed="${sel.opts[key] === i}">${esc(T(fa, en))}</button>`).join('')}</fieldset>`;
+          : `<button type="button" class="ct-chip mg-btn4" data-k="opt:${key}:${i}" aria-pressed="${sel.opts[key] === i}">${esc(T(fa, en))}</button>`).join('')}</fieldset>`;
       }).join('');
       $('ctConfig').innerHTML = `${capacity}<h2>${T('قطعه‌ها', 'Pieces')}${seats ? ` <small>${n(seats)} ${T('نفر نشیمن', 'seats')}</small>` : ''}</h2><ul class="ct-parts">${rules.map(partRow).join('')}</ul>${options}`;
       if (focus) {
@@ -290,20 +289,20 @@
       $('ctTotal').textContent = money(total);
       $('ctAdd').disabled = !any;
       $('ctSummary').innerHTML = any ? picked.map((x) => `<li>${esc(x)}</li>`).join('') : `<li>${T('حداقل یک قطعه انتخاب کنید.', 'Choose at least one piece.')}</li>`;
-      const text = [T('محصول: ', 'Product: ') + title(p) + ` (${p.id})`, T('کالکشن: ', 'Collection: ') + L(c), ...picked.map((x) => '• ' + x), T('لطفاً قیمت و زمان ساخت را اعلام کنید.', 'Please send me the price and lead time.')].join('\n');
-      const u = new URLSearchParams({ type: k.order, summary: text });
-      for (const [id, href] of [['ctOrder', mgUrl('custom-order.html?' + u)], ['ctWhatsapp', `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`]]) {
-        const a = $(id);
-        if (any) a.setAttribute('href', href); else a.removeAttribute('href');
-        a.setAttribute('aria-disabled', !any);
-      }
     }
 
     function act(key) {
       const [id, what, value] = key.split(':');
-      if (id === 'cap') sel.capacity = Number(what);
+      if (id === 'cap') {
+        const cap = Number(what), part = sel.parts[seat];
+        if (part && (p.cat === 'dining' || tableOn())) part.qty = part.qty === sel.capacity ? cap : Math.min(part.qty, cap);
+        sel.capacity = cap;
+      }
       else if (id === 'opt') sel.opts[what] = sel.opts[what] === Number(value) ? null : Number(value);
-      else if (what === '+' || what === '-') sel.parts[id].qty += what === '+' ? 1 : -1;
+      else if (what === '+' || what === '-') {
+        sel.parts[id].qty += what === '+' ? 1 : -1;
+        if (p.cat === 'chair' && id === 'table' && sel.parts.table.qty) sel.parts.self.qty = sel.capacity;
+      }
       else if (what === 'size') sel.parts[id].size = Number(value);
       render();
     }
@@ -313,8 +312,7 @@
     });
     $('ctConfig').addEventListener('change', (e) => {
       const [id, what] = (e.target.dataset.k || '').split(':');
-      if (what === 'on') sel.parts[id].qty = e.target.checked ? 1 : 0;
-      else if (what === 'model') sel.parts[id].model = e.target.value;
+      if (what === 'model') sel.parts[id].model = e.target.value;
       else return;
       render();
     });

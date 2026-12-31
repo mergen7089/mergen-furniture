@@ -17,7 +17,7 @@ if (!mgEN) {
   const fa = s => s.replace(/(?<![A-Za-z\d@._])\d+(?![A-Za-z\d@])/g, m => /^(19|20)\d\d$/.test(m) ? m : m.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])); /* سال میلادی لاتین می‌ماند */
   const fix = node => {
     if (node.nodeType === 3) {
-      if (node.parentElement && !node.parentElement.closest('script,style,textarea,[contenteditable]')) {
+      if (node.parentElement && !node.parentElement.closest('script,style,textarea,[contenteditable],[data-latin]')) {
         const v = fa(node.data);
         if (v !== node.data) node.data = v;
       }

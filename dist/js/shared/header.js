@@ -23,19 +23,25 @@ try {
     const sticky=document.getElementById('sticky');
     /* هدر چسبان: موقع اسکرول همراه صفحه بیرون می‌رود و وقتی ایستادی نرم از بالا برمی‌گردد */
     let hdrFrom=null,hdrTimer,lastY=scrollY;
+    const hide=()=>{sticky.style.transition='none';sticky.classList.remove('show');sticky.style.transform='';hdrFrom=null;};
     window.addEventListener('scroll',()=>{
         document.getElementById('backTop').classList.toggle('show',scrollY>650);
         if(sticky.classList.contains('show')){
-            if(hdrFrom===null)hdrFrom=lastY;
-            const h=sticky.offsetHeight,d=Math.min(h,Math.abs(scrollY-hdrFrom));
-            sticky.style.transition='none';sticky.style.transform=`translateY(${-d}px)`;
-            if(d>=h||scrollY<=150){sticky.classList.remove('show');sticky.style.transform='';}
+            if(scrollY<=2)hide();                                   /* رسیدیم بالای صفحه: هدر اصلی همان‌جاست */
+            else if(scrollY>lastY){                                 /* فقط اسکرول رو به پایین هدر را با خودش می‌برد */
+                if(hdrFrom===null)hdrFrom=lastY;
+                const h=sticky.offsetHeight,d=Math.min(h,scrollY-hdrFrom);
+                sticky.style.transition='none';sticky.style.transform=`translateY(${-d}px)`;
+                if(d>=h)hide();
+            }else if(hdrFrom!==null){                               /* برگشت رو به بالا: کامل و ثابت */
+                hdrFrom=null;sticky.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';sticky.style.transform='none';
+            }
         }
         lastY=scrollY;
         clearTimeout(hdrTimer);
         hdrTimer=setTimeout(()=>{
             hdrFrom=null;if(scrollY<=150)return;
-            sticky.style.transition='transform .8s cubic-bezier(.22,1,.36,1)';
+            sticky.style.transition='transform 1.2s cubic-bezier(.22,1,.36,1)';
             sticky.classList.add('show');sticky.style.transform='none';
         },350);
     },{passive:true});
@@ -128,15 +134,24 @@ SHARED.push(function () {
     let last = scrollY, down = false, held = false, timer, done;
     const snap = () => {
         if (held || !down || document.documentElement.style.overflow === 'hidden') return;
-        // هر سکشن فقط یک بار می‌چسبد؛ وگرنه با اسکرول‌های کوچک نمی‌شود از آن رد شد
+        // اگر از سکشنِ چسبیده باز رو به پایین برود، سکشن بعدی زیر هدر می‌آید؛ پس گیر نمی‌کند
         if (done && done.getBoundingClientRect().bottom > innerHeight + 2) done = null;
         for (const s of document.querySelectorAll('section')) {
             const r = s.getBoundingClientRect(), gap = innerHeight - r.bottom;
-            if (r.height >= innerHeight * .7 && gap > 2 && gap < innerHeight / 2) { if (s !== done) { done = s; scrollBy({ top: -gap, behavior: 'smooth' }); } return; }
+            if (r.height >= innerHeight * .7 && gap > 2 && gap < innerHeight / 2) { const again = s === done; done = s; scrollBy({ top: again ? r.bottom - document.getElementById('sticky').offsetHeight : -gap, behavior: 'smooth' }); return; }
         }
     };
     const later = () => { clearTimeout(timer); timer = setTimeout(snap, 220); };
     addEventListener('scroll', () => { if (scrollY !== last) down = scrollY > last; last = scrollY; later(); }, { passive: true });
     addEventListener('pointerdown', () => { held = true; });
     addEventListener('pointerup', () => { held = false; later(); });
+});
+
+/* ---- ماوس با خودش کمی نور دارد (همه‌ی صفحه‌ها) ---- */
+SHARED.push(function () {
+    if (!matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
+    const glow = document.body.appendChild(Object.assign(document.createElement('i'), { className: 'mg-glow' }));
+    glow.setAttribute('aria-hidden', 'true');
+    addEventListener('pointermove', (e) => { glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; glow.style.opacity = 1; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { glow.style.opacity = 0; });
 });

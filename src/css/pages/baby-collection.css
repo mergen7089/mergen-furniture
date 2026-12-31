@@ -103,9 +103,19 @@ html:not(.dark)[data-page="baby-collection"] main .piece-card:is(:hover, [aria-p
 html.dark[data-page="baby-collection"] .baby-cta { box-shadow: 0 40px 110px rgba(0,0,0,.6), 0 0 60px rgba(121,214,170,.14); }
 html:not(.dark)[data-page="baby-collection"] main .baby-cta { background: linear-gradient(120deg, #fff 0%, #ffe3da 30%, #fff6dc 55%, #e2f6ee 80%, #fff 100%) 0 0 / 300% 300%; animation: baby-aurora 10s ease-in-out infinite alternate; box-shadow: 0 30px 80px rgba(214,67,31,.16); }
 @keyframes baby-aurora { to { background-position: 100% 100%; } }
-[data-page="baby-collection"] main .baby-ask:hover { background: #e34d35; border-color: #e34d35; color: #fff !important; }
-[data-page="baby-collection"] main .baby-back { transition: color .3s, background-color .3s; }
-html.dark[data-page="baby-collection"] main .baby-back:hover { color: #06100c; background: #79d6aa; }
-html:not(.dark)[data-page="baby-collection"] main .baby-back:hover { color: #fff; background: var(--btn-red); }
 @media (prefers-reduced-motion: reduce) { [data-page="baby-collection"] .piece-card::after, .baby-frame, .baby-craft article, .baby-model, [data-page="baby-collection"] .baby-cta { animation: none !important; } }
 .baby-frame > div { background: var(--surface); } /* اگر عکس لود نشود، نوار چرخان جای آن دیده نشود */
+
+/* شروع مسیر (مدل یک، پررنگ‌تر) و لینک سیستم مبلمان (مدل سه) */
+[data-page="baby-collection"] .baby-start, [data-page="baby-collection"] .baby-link { font-weight: 800; }
+[data-page="baby-collection"] .baby-link { font-size: 13px; transition: color .3s, text-shadow .3s; }
+html.dark[data-page="baby-collection"] main .baby-link:hover { color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.45); }
+html:not(.dark)[data-page="baby-collection"] main .baby-link:hover { color: var(--btn-red-hover); }
+html:not(.dark)[data-page="baby-collection"] main .baby-start:hover { color: var(--btn-red-hover); border-color: var(--btn-red); background-color: color-mix(in srgb, var(--btn-red) 12%, transparent); }
+[data-page="baby-collection"] .baby-frame > div { background: #0a1510; }
+/* زوم عکس‌هایی که قبلاً زوم نمی‌شدند */
+[data-page="baby-collection"] .mg-hlayer { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+[data-page="baby-collection"] .mg-hlayer:hover { scale: 1.05; }
+[data-page="baby-collection"] .baby-model { overflow: hidden; }
+[data-page="baby-collection"] .baby-model img { transition: scale .6s; }
+[data-page="baby-collection"] .baby-model:hover img { scale: 1.08; }

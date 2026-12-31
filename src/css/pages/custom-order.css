@@ -3,3 +3,11 @@
    استایل صفحه با Tailwind داخل HTML است؛ فقط keyframes این‌جا می‌ماند.
    ========================================================================== */
 @keyframes co-fade { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+/* دکمه‌های اسلایدر: هم‌شکل اسلایدرهای صفحه‌ی اصلی، وسط */
+[data-page="custom-order"] :is(.co-prev, .co-next) { width: 48px; height: 48px; border-color: color-mix(in srgb, var(--accent) 45%, transparent); transition: .35s; }
+[data-page="custom-order"] :is(.co-prev, .co-next):hover { background: var(--accent); border-color: var(--accent); color: #04100b; transform: translateY(-3px); }
+/* انتخاب‌شده هم مثل هاور پر است */
+html.dark body input:checked + .mg-btn4 { background: #79d6aa; border-color: #79d6aa; color: #06100c; }
+html:not(.dark) body input:checked + .mg-btn4 { background: var(--btn-red); border-color: var(--btn-red); color: #fff; }
+html.dark[data-page="custom-order"] .co-error { color: #fff; }

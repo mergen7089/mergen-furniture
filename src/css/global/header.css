@@ -27,7 +27,7 @@
     @apply inline-flex items-center gap-[6px] py-[5px] px-[11px] rounded-full border border-(color:--line) bg-transparent text-[12px] font-bold tracking-[1px] cursor-pointer [transition:color_.25s,border-color_.25s,background_.25s] hover:text-(color:--accent) hover:border-(color:--accent);
   }
   .c-side-link {
-    @apply relative flex items-baseline gap-[16px] shrink-0 py-[11px] border-b border-(color:--line) text-[17px] font-semibold [transition:transform_.35s_cubic-bezier(.2,.8,.2,1),color_.25s] hover:-translate-x-[6px] hover:text-(color:--accent) after:content-[''] after:absolute after:-bottom-px after:right-0 after:h-[2px] after:w-full after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.4s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
+    @apply relative flex items-baseline gap-[16px] shrink-0 py-[11px] border-b border-(color:--line) text-[17px] font-semibold [transition:transform_.6s_cubic-bezier(.22,1,.36,1),color_.45s] hover:-translate-x-[6px] hover:text-(color:--accent) after:content-[''] after:absolute after:-bottom-px after:right-0 after:h-[2px] after:w-full after:bg-(color:--accent) after:scale-x-0 after:origin-right after:[transition:transform_.4s_cubic-bezier(.2,.8,.2,1)] hover:after:scale-x-100;
   }
   .c-side-num {
     @apply min-w-[24px] text-[11px] tracking-[2px] opacity-50 font-[family-name:Arial];
@@ -327,3 +327,5 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
   #sticky > div { width: calc(100% - 24px); gap: 8px; }
   #sticky .hdr-icons { gap: 2px; }
 }
+/* صفحه‌ی کوتاه: همه‌ی گزینه‌های منوی کشویی دیده شوند */
+@media (max-height: 850px) { #sideMenu .c-side-link { padding-block: 5px; font-size: 15px; } }

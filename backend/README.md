@@ -33,7 +33,7 @@ KAVENEGAR_DAILY_LIMIT=100
 
 روی هاست: ریشه‌ی دامنه باید پوشه‌ی `public` باشد، `APP_ENV=production`، `APP_DEBUG=false`، `SESSION_SECURE_COOKIE=true` و HTTPS روشن (HTTP به HTTPS منتقل شود).
 
-## فرم «اتاق خودت را بساز» و کد هدیه
+## فرم «اتاق خودت را بساز» و کارت هدیه (داخل footer-links.html#survey)
 پاسخ‌ها و کدها در جدول `surveys` می‌مانند (یک کد برای هر شماره، اعتبار ۳۰ روز) و در پنل مدیریت دیده می‌شوند. بعد از به‌روزرسانی `php artisan migrate` لازم است.
 کاتالوگ: فایل PDF را در `dist/files/mergen-catalog.pdf` بگذارید تا دکمه‌ی دانلود فعال شود.
 

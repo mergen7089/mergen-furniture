@@ -12,8 +12,7 @@
 .nf h1 { margin-top: 18px; font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; }
 .nf p { font-size: 14px; opacity: .75; }
 .nf nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
-.nf nav a { padding: 12px 24px; border: 1px solid #1d5c42; border-radius: 999px; font-size: 13px; transition: background .25s, color .25s, transform .25s; }
-.nf nav a:hover { background: #1d5c42; color: #fff; transform: translateY(-2px); }
-.nf nav a.nf-main { background: #1d5c42; color: #fff; }
+.nf nav a { padding: 12px 24px; border: 1px solid #1d5c42; border-radius: 999px; font-size: 13px; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.nf nav a:hover { background: #c94433; border-color: #c94433; color: #fff; transform: translateY(-2px); }
 html:not(.dark) .nf nav a { border-color: var(--btn-red); }
-html:not(.dark) .nf nav a:hover, html:not(.dark) .nf nav a.nf-main { background: var(--btn-red); color: #fff; }
+html:not(.dark) .nf nav a:hover { background: var(--btn-red); border-color: var(--btn-red); color: #fff; }

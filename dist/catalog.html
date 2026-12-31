@@ -29,14 +29,21 @@
             <div class="ct-tools">
                 <input id="ctSearch" type="search" placeholder="جستجوی محصول یا کالکشن…" aria-label="جستجوی محصول">
                 <select id="ctCol" aria-label="کالکشن"></select>
+                <select id="ctSort" aria-label="مرتب‌سازی">
+                    <option value="">مرتب‌سازی: پیش‌فرض</option>
+                    <option value="cheap">قیمت: کم به زیاد</option>
+                    <option value="dear">قیمت: زیاد به کم</option>
+                    <option value="sold">پرفروش‌ترین‌ها</option>
+                    <option value="liked">محبوب‌ترین‌ها</option>
+                </select>
+                <div id="ctPrice" class="ct-range" role="group" aria-label="بازه‌ی قیمت" hidden>
+                    <output id="ctRangeText"></output>
+                    <div id="ctSlider" class="ct-slider"><input id="ctLo" type="range" aria-label="کمترین قیمت"><input id="ctHi" type="range" aria-label="بیشترین قیمت"></div>
+                    <button id="ctRangeReset" type="button" class="ct-chip" aria-label="همه‌ی قیمت‌ها" title="همه‌ی قیمت‌ها" hidden>×</button>
+                </div>
             </div>
             <div id="ctGroups" class="ct-chips"></div>
             <div id="ctCats" class="ct-chips ct-sub"></div>
-        </section>
-        <section id="ctPrice" class="ct-range" aria-label="بازه‌ی قیمت" hidden>
-            <div class="ct-range-head"><b>بازه‌ی قیمت</b><output id="ctRangeText"></output><button id="ctRangeReset" type="button" class="ct-chip" hidden>همه‌ی قیمت‌ها</button></div>
-            <div id="ctBars" class="ct-bars" aria-hidden="true"></div>
-            <div id="ctSlider" class="ct-slider"><input id="ctLo" type="range" aria-label="کمترین قیمت"><input id="ctHi" type="range" aria-label="بیشترین قیمت"></div>
         </section>
         <p id="ctCount" class="ct-count" role="status"></p>
         <div id="ctGrid" class="ct-grid"></div>
@@ -47,7 +54,6 @@
 <script src="./js/vendor/swiper-bundle.min.js"></script>
 <script src="./js/core/boot.js"></script>
 <script src="./js/shared/header.js"></script>
-<script src="./js/shared/survey.js"></script>
 <script src="./js/shared/header-search.js"></script>
 <script src="./js/shared/footer-rooms.js"></script>
 <script src="./js/shared/footer-map.js"></script>
