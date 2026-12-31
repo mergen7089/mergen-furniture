@@ -323,20 +323,22 @@
     /* دکمه‌های مقایسه و علاقه‌مندی */
     const flag = (id, key, on, off, max, page, label) => {
       const b = $(id);
+      /* مقایسه سه جا دارد؛ چهارمی به بعد در «صف انتظار» می‌ماند */
+      const queued = () => key === mgStore.COMPARE && mgStore.known(key).indexOf(p.id) > 2;
       const paint = () => {
         const has = mgStore.known(key).includes(p.id);
         b.setAttribute('aria-pressed', has);
-        b.querySelector('span').textContent = has ? on : off;
+        b.querySelector('span').textContent = queued() ? T('در صف مقایسه', 'Queued') : has ? on : off;
       };
       b.addEventListener('click', () => {
         const added = mgStore.toggle(key, p.id, max);
         paint();
-        if (added === null) mgStore.toast(T('حداکثر سه محصول را می‌شود مقایسه کرد.', 'You can compare up to three products.'), page, label);
-        else if (added) mgStore.toast(T('اضافه شد.', 'Added.'), page, label);
+        if (added === null) mgStore.toast(T('فهرست پر است؛ اول چیزی را حذف کنید.', 'The list is full — remove something first.'), page, label);
+        else if (added) mgStore.toast(queued() ? T('سه جای مقایسه پر است؛ به صف انتظار رفت. در صفحه‌ی مقایسه می‌توانید جایگزینش کنید.', 'All three slots are taken — added to the waiting queue. Swap it in on the comparison page.') : T('اضافه شد.', 'Added.'), page, label);
       });
       paint();
     };
-    flag('ctCompare', mgStore.COMPARE, T('در فهرست مقایسه', 'In comparison'), T('مقایسه', 'Compare'), 3, 'compare.html', T('رفتن به مقایسه', 'Open comparison'));
+    flag('ctCompare', mgStore.COMPARE, T('در فهرست مقایسه', 'In comparison'), T('مقایسه', 'Compare'), 12, 'compare.html', T('رفتن به مقایسه', 'Open comparison'));
     flag('ctWish', mgStore.WISH, T('در علاقه‌مندی‌ها', 'In wishlist'), T('علاقه‌مندی', 'Wishlist'), 100, 'wishlist.html', T('مشاهده‌ی لیست', 'View list'));
     render();
 

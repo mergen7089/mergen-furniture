@@ -1,0 +1,68 @@
+/* صفحه‌ی کالکشن، هم‌زبان با بقیه‌ی سایت: زمینه‌ی تم، عنوان سریف رنگی، دکمه‌های مدل چهار و کارت‌های مدل یک */
+[data-page="collection"] .cl-wrap { width: min(1400px, calc(100% - 70px)); margin: 0 auto; padding: 70px 0 20px; }
+[data-page="collection"] .cl-eyebrow { display: block; text-align: start; font-size: 10px; font-weight: 800; letter-spacing: .24em; color: var(--accent); }
+[data-page="collection"] :is(.cl-head h2, .cl-cta h2) { margin-top: 10px; font: 500 clamp(30px, 4.4vw, 58px)/1.4 Georgia, Vazirmatn, serif; color: #ff6a4d; }
+[data-page="collection"] .cl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 34px; }
+[data-page="collection"] .cl-note { max-width: 420px; font-size: 13px; line-height: 2; color: var(--ink-soft); }
+[data-page="collection"] .cl-center { max-width: none; margin-top: 12px; text-align: center; }
+[data-page="collection"] :is(.cl-all, .cl-ghost, .room-tab) { display: inline-block; padding: 12px 26px; border-radius: 99px; font-size: 13px; }
+[data-page="collection"] .cl-all { margin-top: 14px; }
+[data-page="collection"] .cl-main { display: inline-block; padding: 13px 30px; border-radius: 99px; background: var(--brand-green, var(--accent)); color: #fff; font-size: 13px; font-weight: 800; transition: transform .35s, filter .35s; }
+[data-page="collection"].dark .cl-main { background: var(--accent); color: #06100c; }
+[data-page="collection"] .cl-main:hover { transform: translateY(-3px); filter: brightness(1.08); }
+
+/* بخش اول: تمام‌عرض؛ متن روی رنگ خود تم و عکس از سمت دیگر بیرون می‌آید */
+[data-page="collection"] .cl-hero #colHero { position: relative; height: clamp(540px, calc(100svh - 82px), 780px); background: var(--bg); }
+[data-page="collection"] .cl-shade { position: absolute; inset: 0; background: linear-gradient(to left, var(--bg) 26%, color-mix(in srgb, var(--bg) 78%, transparent) 44%, transparent 66%), linear-gradient(to top, var(--bg) 8%, transparent 34%); }
+[data-page="collection"] .cl-copy { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; height: 100%; max-width: 620px; padding: 0 clamp(20px, 6vw, 100px) 110px; color: var(--ink); text-align: start; }
+[data-page="collection"] .cl-tag { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+[data-page="collection"] .cl-title { font: 500 clamp(52px, 7.5vw, 116px)/1.15 Georgia, Vazirmatn, serif; color: #ff6a4d; }
+[data-page="collection"] .cl-title small { display: block; margin-top: 8px; font: 300 clamp(17px, 1.8vw, 26px)/1.7 Vazirmatn, sans-serif; color: var(--ink); }
+[data-page="collection"] .cl-text { font-size: 14px; line-height: 2.2; color: var(--ink-soft); }
+[data-page="collection"] .cl-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+[data-page="collection"] .cl-tabs { position: absolute; z-index: 10; inset-inline: clamp(20px, 6vw, 100px); bottom: 22px; display: flex; gap: 18px; }
+[data-page="collection"] .col-tab { flex: 1; min-width: 0; padding: 0; text-align: start; color: var(--ink-soft); cursor: pointer; transition: color .3s; }
+[data-page="collection"] .col-tab:is(:hover, [data-active]) { color: var(--ink); }
+[data-page="collection"] .col-tab :is(b, small) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-page="collection"] .col-tab b { font-size: 14px; }
+[data-page="collection"] .col-tab small { font-size: 11px; opacity: .75; }
+[data-page="collection"] .cl-track { display: block; height: 2px; margin-top: 10px; background: var(--line); }
+[data-page="collection"] .col-bar { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: right; }
+[data-page="collection"] .cl-arrow { position: absolute; z-index: 10; bottom: 100px; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; }
+[data-page="collection"] .col-prev { left: 76px; }
+[data-page="collection"] .col-next { left: 20px; }
+
+/* کارت‌ها: قاب طاقی مثل دروازه‌ی کارگاه */
+[data-page="collection"] .cl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+[data-page="collection"] .cl-card { display: block; padding: 12px; border-radius: 999px 999px 22px 22px / 190px 190px 22px 22px; }
+[data-page="collection"] .cl-card:hover { transform: translateY(-8px); }
+[data-page="collection"] .cl-shot { aspect-ratio: 1; overflow: hidden; border-radius: 999px 999px 12px 12px / 180px 180px 12px 12px; background: #fff; }
+[data-page="collection"] .cl-shot img { width: 100%; height: 100%; padding: 30px 14px 8px; object-fit: contain; transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+[data-page="collection"] .cl-card:hover img { transform: scale(1.07); }
+[data-page="collection"] .cl-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 10px 8px; }
+[data-page="collection"] .cl-info small { font-size: 12px; color: var(--ink-soft); }
+[data-page="collection"] .cl-info h3 { margin-top: 4px; font-size: 19px; font-weight: 800; color: var(--ink); }
+[data-page="collection"] .cl-go { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: background .3s, color .3s; }
+[data-page="collection"] .cl-card:hover .cl-go { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+[data-page="collection"] .cl-rooms { overflow: hidden; border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 30px 70px #0003; }
+[data-page="collection"] .room-tab { cursor: pointer; }
+[data-page="collection"] .room-tab[data-active] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+[data-page="collection"] #bespoke { padding-bottom: 90px; }
+[data-page="collection"] .cl-cta { display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-block: 1px solid var(--line); }
+[data-page="collection"] .cl-cta > img { width: 100%; height: 100%; min-height: 300px; max-height: 420px; object-fit: cover; }
+[data-page="collection"] .cl-cta > div { padding: 40px clamp(20px, 5vw, 70px); }
+[data-page="collection"] .cl-cta p { margin: 14px 0 28px; font-size: 14px; line-height: 2.2; color: var(--ink-soft); }
+
+@media (max-width: 1023px) { [data-page="collection"] .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-page="collection"] .cl-arrow { display: none; } }
+@media (max-width: 767px) {
+  [data-page="collection"] .cl-wrap { width: calc(100% - 28px); padding-top: 50px; }
+  [data-page="collection"] .cl-shade { background: linear-gradient(to top, var(--bg) 46%, transparent 78%); }
+  [data-page="collection"] .cl-copy { justify-content: flex-end; gap: 12px; padding-bottom: 76px; }
+  [data-page="collection"] .cl-title { font-size: 52px; }
+  [data-page="collection"] .cl-tabs { gap: 8px; }
+  [data-page="collection"] :is(.col-tab small, .cl-ghost) { display: none; }
+  [data-page="collection"] .cl-cta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) { [data-page="collection"] .cl-grid { grid-template-columns: minmax(0, 1fr); } }

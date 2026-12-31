@@ -10,7 +10,6 @@ try {
   const L = (o) => (mgEN ? o.en : o.fa);
   const n = (v) => Number(v).toLocaleString(mgEN ? 'en-US' : 'fa-IR');
   const link = (p) => mgUrl('catalog-product.html?id=' + p.id);
-  if (localStorage.getItem(KEY) === null) S.write(KEY, ['sofa-shamshad', 'dining-balout', 'bedroom-avin-1']);
   const list = () => S.known(KEY).slice(0, 3).map((id) => S.byId.get(id));
 
   const pieces = (p) => S.rules(p).reduce((s, r) => s + (p.cat === 'dining' && r.id === 'chair' ? S.cat(p).capacity[0] : r.def), 0);
@@ -124,13 +123,31 @@ try {
 
   /* ---- جستجو ---- */
   function search() {
-    const q = $('cpSearch').value.trim().toLowerCase(), chosen = list();
-    const found = q ? C.products.filter((p) => !chosen.includes(p) && `${S.cat(p).fa} ${p.fa} ${p.en} ${S.cat(p).en}`.toLowerCase().includes(q)).slice(0, 8) : [];
+    const q = $('cpSearch').value.trim().toLowerCase();
+    const found = q ? C.products.filter((p) => !S.known(KEY).includes(p.id) && `${S.cat(p).fa} ${p.fa} ${p.en} ${S.cat(p).en}`.toLowerCase().includes(q)).slice(0, 8) : [];
     $('cpResults').innerHTML = found.map((p) => `<button type="button" data-pick="${p.id}"><img src="img/${p.img[0]}" alt=""><span>${S.title(p)}</span><small>${S.money(S.price(p))}</small></button>`).join('')
       || (q ? `<p>${T('چیزی پیدا نشد.', 'Nothing found.')}</p>` : '');
   }
 
-  function render() { arena(); judge(); table(); }
+  /* ---- صف انتظار: چهارمی به بعد ---- */
+  function queue() {
+    const all = S.known(KEY).map((id) => S.byId.get(id)), wait = all.slice(3), box = $('cpQueue');
+    box.hidden = !wait.length;
+    box.innerHTML = wait.length ? `<h2>${T('صف انتظار', 'Waiting queue')} <small>${n(wait.length)}</small></h2>` + wait.map((p) => `<div class="cp-wait" data-id="${p.id}">
+      <img src="img/${p.img[0]}" alt=""><a href="${link(p)}">${S.title(p)}</a>
+      <div>${all.slice(0, 3).map((q, i) => `<button type="button" data-swap="${i}" style="--c:var(--c${i + 1})">${T('به‌جای', 'Replace')} «${S.title(q)}»</button>`).join('')}<button type="button" data-drop aria-label="${T('حذف از صف', 'Remove from queue')}">×</button></div>
+    </div>`).join('') : '';
+  }
+  $('cpQueue').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const ids = S.known(KEY), at = ids.indexOf(b.closest('.cp-wait').dataset.id), [item] = ids.splice(at, 1);
+    if (b.dataset.swap) ids[+b.dataset.swap] = item;
+    S.write(KEY, ids);
+    render();
+  });
+
+  function render() { arena(); judge(); table(); queue(); }
 
   $('cpWeights').innerHTML = CRITERIA.map((c) => `<label><span>${L(c)}</span><input type="range" min="0" max="100" value="${c.w}" data-w="${c.id}"></label>`).join('');
   $('cpWeights').addEventListener('input', (e) => { CRITERIA.find((c) => c.id === e.target.dataset.w).w = +e.target.value; judge(); });
@@ -152,7 +169,10 @@ try {
   $('cpResults').addEventListener('click', (e) => {
     const b = e.target.closest('[data-pick]');
     if (!b) return;
-    if (S.toggle(KEY, b.dataset.pick, 3) === null) { S.toast(T('سه جای مقایسه پر است؛ اول یکی را حذف کن.', 'All three slots are full — remove one first.')); return; }
+    if (!S.known(KEY).includes(b.dataset.pick)) {
+      if (S.toggle(KEY, b.dataset.pick, 12) === null) { S.toast(T('فهرست پر است؛ اول چیزی را حذف کن.', 'The list is full — remove something first.')); return; }
+      if (S.known(KEY).length > 3) S.toast(T('به صف انتظار اضافه شد.', 'Added to the waiting queue.'));
+    }
     $('cpSearch').value = '';
     search();
     render();

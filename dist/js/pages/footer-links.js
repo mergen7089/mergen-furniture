@@ -38,7 +38,7 @@ code.oninput=()=>code.setCustomValidity('');
 $('#in2').onmousemove=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--my',e.clientY-r.top+'px')};
 
 /* ===== nav, reveal, counters, deep links ===== */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
  if(e.target.id==='about')$$('[data-n]',e.target).forEach(b=>{if(b.done)return;b.done=1;const N=+b.dataset.n;let n=0;const t=setInterval(()=>{n+=Math.ceil(N/40);if(n>=N){n=N;clearInterval(t)}b.textContent=fa(n)},35)})}),{threshold:.35});
 $$('section').forEach(s=>io.observe(s));
 addEventListener('load',()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e)setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),60)});

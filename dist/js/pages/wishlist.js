@@ -8,7 +8,6 @@ const {cat,col,price:priceOf,title,cartId}=mgStore;
 const ITEMS=CATALOG.products.map(p=>{const key=(cat(p).options||[]).includes('color')?'color':'fabricColor';
  return {id:p.id,p,cat:cat(p).fa,name:title(p),mat:`کالکشن ${col(p).fa}`,img:p.img[0],price:priceOf(p),
  c:CATALOG.options[key].values.slice(0,3).map(v=>[v[2],mgEN?v[1]:v[0],v[0]])}});
-const SAMPLE=['bedroom-avin-1','sofa-shamshad','dining-balout','chair-saman','console-sepideh','wardrobe-avin','teen-nila','sofa-setareh'].filter(id=>mgStore.byId.has(id));
 const $=s=>document.querySelector(s),KEY='mergen-wishlist';
 const inCart=i=>mgStore.read('mergen-cart').some(x=>x.id===cartId(i.p,'رنگ: '+i.c[sel[i.id]??0][2]));
 const add=i=>{if(inCart(i))return;const c=i.c[sel[i.id]??0];mgStore.addCart(i.p,{detail:'رنگ: '+c[2],color:c[2],colorHex:c[0]})};
@@ -17,8 +16,7 @@ const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){retu
 /* واحد ورودی بودجه: میلیون تومان ، در انگلیسی دلار */
 const UNIT=mgEN?3e5:1e6;
 let ids=ls(KEY,null),sel={},filter='all',sort='new',budget=ls('mergen-budget',300);
-/* بار اول (یا داده‌ی نمونه‌ی قدیمی) چند کالای نمونه نشان داده می‌شود */
-if(!Array.isArray(ids)||ids.some(x=>!mgStore.byId.has(x))){ids=SAMPLE;sv(KEY,ids)}
+ids=Array.isArray(ids)?ids.filter(x=>mgStore.byId.has(x)):[];
 const heart='<svg width="20" height="20" viewBox="0 0 24 24" fill="var(--acc)" stroke="var(--acc)" stroke-width="1.5"><path d="M12 21s-7-4.6-9.3-9.2C1.200 8.700 3 5 6.500 5c2 0 3.600 1.100 5.500 3 1.900-1.900 3.500-3 5.500-3 3.500 0 5.300 3.700 3.800 6.800C19 16.400 12 21 12 21z"/></svg>';
 const list=()=>{let a=ITEMS.filter(i=>ids.includes(i.id));if(filter!=='all')a=a.filter(i=>i.cat===filter);
  if(sort==='new')a.sort((x,y)=>ids.indexOf(y.id)-ids.indexOf(x.id));else a.sort((x,y)=>sort==='lo'?x.price-y.price:y.price-x.price);return a};

@@ -28,7 +28,7 @@ const show = () => {
 /* کتاب فارسی: برگ بعد با کشیدن صفحه‌ی چپ به راست (در انگلیسی برعکس) */
 const start = (dir) => {
     const to = i + dir;
-    if (i === N || to < 0 || to === N) { i = i === N ? (dir > 0 ? 0 : N - 1) : Math.max(0, to); show(); return null; }
+    if (i === N || to < 0 || to === N) { i = i === N ? (dir > 0 ? 0 : N - 1) : N; show(); return null; }   // از هر دو سر بسته می‌شود
     const side = (dir > 0) !== mgEN ? 'l' : 'r';
     paint(front, i, side); paint(back, to, other(side)); paint(page[side], to, side);
     leaf.className = 'mg-leaf ' + side; leaf.hidden = false;

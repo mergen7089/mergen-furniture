@@ -996,7 +996,7 @@ html:not(.dark)[data-page="footer-links"] :is(.cd, .stage) { background-color:#f
 /* دو بخش در یک صفحه: (بالای صفحه + رهگیری) و (مرجوعی + حریم خصوصی) */
 #survey .sv { margin-top: 0; }
 @media (min-width: 900px) {
-  [data-page="footer-links"] .fl-pair { display: flex; flex-direction: column; min-height: calc(100svh - 154px); scroll-snap-align: start; }
+  [data-page="footer-links"] .fl-pair { display: flex; flex-direction: column; min-height: calc(100svh - 94px);  }
   [data-page="footer-links"] .fl-pair + .fl-pair { min-height: calc(100svh - 94px); }
   [data-page="footer-links"] .fl-pair > section:is(#top, #ordertracking, #returns, #privacy) { min-height: 0; flex: 1 1 auto; padding-block: 1.2svh; scroll-margin-top: 94px; }
   [data-page="footer-links"] .fl-pair :is(.orb) { width: min(17svh, 140px); height: min(17svh, 140px); margin-bottom: 0; }
@@ -1009,3 +1009,16 @@ html:not(.dark)[data-page="footer-links"] :is(.cd, .stage) { background-color:#f
   [data-page="footer-links"] #pv.privacy-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   [data-page="footer-links"] #pv :is(.flip, .flip-inner) { min-height: min(19svh, 160px); }
 }
+
+/* با مرگن کار کنید: ردیف‌های بلند به‌جای کارت */
+.wu { border-top: 1px solid var(--ln); }
+.wu > a { display: grid; grid-template-columns: 56px 260px 1fr auto; align-items: center; gap: 18px; padding: 24px 8px; border-bottom: 1px solid var(--ln); color: var(--tx); text-decoration: none; scroll-margin-top: 130px; background: linear-gradient(var(--g2), var(--g2)) right bottom / 0 2px no-repeat; transition: background-size .6s, padding .4s; }
+.wu > a:is(:hover, :focus-visible, :target) { background-size: 100% 2px; padding-inline-start: 22px; }
+.wu i { font-size: 22px; color: var(--g2); }
+.wu h3 { font-size: 20px; font-weight: 800; }
+.wu p { font-size: 13.5px; line-height: 1.9; color: var(--mut); }
+.wu span { font-size: 13px; color: var(--g2); white-space: nowrap; }
+.wu-more { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 26px; font-size: 13px; }
+.wu-more a { color: var(--mut); }
+.wu-more a:hover { color: var(--g2); }
+@media (max-width: 800px) { .wu > a { grid-template-columns: 40px 1fr; } .wu p, .wu span { grid-column: 2; } }

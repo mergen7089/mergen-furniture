@@ -84,7 +84,7 @@
                 </div>
                 <div class="border-t border-(color:--line) pt-[30px]">
                     <!-- نقشه + کارت‌های تماس -->
-                    <div class="grid grid-cols-[1.7fr_1fr] gap-4 mx900:grid-cols-1">
+                    <div id="find-us" class="scroll-mt-[100px] grid grid-cols-[1.7fr_1fr] gap-4 mx900:grid-cols-1">
                         <!-- نقشه -->
                         <div class="rounded-md border border-(color:--line) bg-white/[.035] p-4 light:bg-white/55">
                             <div class="mb-3 text-right text-[10px] tracking-[3px] text-(color:--accent) [direction:ltr]">FIND US / PLAN 01</div>
@@ -120,7 +120,7 @@
                                 <span class="grid size-[42px] shrink-0 place-items-center rounded-full border border-(color:--line) text-[19px] text-(color:--accent)"><i class="fa-solid fa-phone"></i></span>
                                 <span class="block"><strong class="block text-[14px] font-medium">تماس تلفنی</strong><span class="block text-[12px] text-(color:--ink-soft)"><bdi dir="ltr">0911 972 5419</bdi></span></span>
                             </a>
-                            <a href="https://wa.me/989119725419?text=${encodeURIComponent('نمایندگی‌ها')}" target="_blank" rel="noopener" class="flex items-center gap-4 rounded-md border border-(color:--line) bg-white/[.035] px-4 py-3 text-(color:--ink) no-underline light:bg-white/55 contact-card">
+                            <a href="footer-links.html#dealers" class="flex items-center gap-4 rounded-md border border-(color:--line) bg-white/[.035] px-4 py-3 text-(color:--ink) no-underline light:bg-white/55 contact-card">
                                 <span class="grid size-[42px] shrink-0 place-items-center rounded-full border border-(color:--line) text-[19px] text-(color:--accent)"><i class="fa-solid fa-store"></i></span>
                                 <span class="block"><strong class="block text-[14px] font-medium">نمایندگی‌ها</strong><span class="block text-[12px] text-(color:--ink-soft)">فهرست و درخواست نمایندگی</span></span>
                             </a>
@@ -135,11 +135,11 @@
                         </div>
                         <div>
                             <strong class="mb-2 block text-[14px] text-(color:--ink)">با مرگن</strong>
-                            <a href="https://wa.me/989119725419?text=${encodeURIComponent('فرم نظرسنجی')}" target="_blank" rel="noopener" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">فرم نظرسنجی</a>
-                            <a href="https://wa.me/989119725419?text=${encodeURIComponent('همکاری با ما')}" target="_blank" rel="noopener" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">همکاری با ما</a>
-                            <a href="https://wa.me/989119725419?text=${encodeURIComponent('جشنواره فروش')}" target="_blank" rel="noopener" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">جشنواره فروش</a>
-                            <a href="https://wa.me/989119725419?text=${encodeURIComponent('فروش سازمانی و پروژه‌ای')}" target="_blank" rel="noopener" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">فروش سازمانی و پروژه‌ای</a>
-                            <a href="https://wa.me/989119725419?text=${encodeURIComponent('بازدید از کارگاه')}" target="_blank" rel="noopener" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">بازدید از کارگاه</a>
+                            <a href="footer-links.html#survey" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">فرم نظرسنجی</a>
+                            <a href="footer-links.html#careers" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">همکاری با ما</a>
+                            <a href="footer-links.html#festival" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">جشنواره فروش</a>
+                            <a href="footer-links.html#b2b" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">فروش سازمانی و پروژه‌ای</a>
+                            <a href="footer-links.html#visit" class="block text-[13px] leading-[2.3] text-(color:--ink-soft) no-underline transition hover:text-(color:--accent)">بازدید از کارگاه</a>
                         </div>
                         <div>
                             <strong class="mb-2 block text-[14px] text-(color:--ink)">راهنما</strong>

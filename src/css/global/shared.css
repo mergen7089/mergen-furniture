@@ -308,7 +308,7 @@ html:not(.dark)::-webkit-scrollbar-thumb:hover { background: #ff2e1c; }
 [data-page="baby-collection"] main div:hover > img:not(#heroImage) { scale: 1.07; }
 
 /* نور دور ماوس: فقط روشن می‌کند و کلیک‌ها از آن رد می‌شوند */
-.mg-glow { position: fixed; top: -260px; left: -260px; width: 520px; height: 520px; z-index: 9995; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .4s; background: radial-gradient(closest-side, rgba(255,190,140,.16), transparent); mix-blend-mode: soft-light; }
+.mg-glow { position: fixed; top: -260px; left: -260px; width: 520px; height: 520px; z-index: 9995; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .4s; background: radial-gradient(closest-side, rgba(214,67,31,.17), transparent); mix-blend-mode: multiply; }
 html.dark .mg-glow { background: radial-gradient(closest-side, rgba(150,255,210,.13), transparent); mix-blend-mode: plus-lighter; }
 
 /* دکمه‌ی «مدل چهار»: کادر نازک و بی‌رنگ؛ هنگام هاور سبز (تم تاریک) یا قرمز (تم روشن) */

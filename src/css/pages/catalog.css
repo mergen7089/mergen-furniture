@@ -11,7 +11,7 @@
 
 .ct-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .ct-wrap input[type="search"], .ct-wrap select { min-width: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); padding: 10px 16px; font: inherit; font-size: 13px; }
-.ct-tools input[type="search"] { flex: 1 1 200px; }
+.ct-tools input[type="search"] { flex: 0 1 210px; }
 .ct-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ct-sub { margin-top: 8px; }
 .ct-chip, .ct-btn { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; transition: border-color .2s, background .2s; }
@@ -126,9 +126,9 @@ html.dark[data-page="catalog"] { --ct-fill: #1d5c42; --ct-fill-hover: #27755a; -
 [data-page="catalog"] :is(#ctCol, #ctSort) option { background: var(--surface); color: var(--ink); }
 
 /* بازه‌ی قیمت: کوچک، کنار جستجو */
-.ct-range { display: flex; align-items: center; gap: 10px; flex: 0 1 330px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.ct-range { display: flex; align-items: center; gap: 10px; flex: 1 1 400px; padding: 7px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .ct-range output { color: var(--accent); font-size: 11px; white-space: nowrap; }
-.ct-slider { flex: 1; min-width: 90px; }
+.ct-slider { flex: 1; min-width: 180px; }
 .ct-slider { position: relative; height: 22px; }
 .ct-slider::before, .ct-slider::after { content: ''; position: absolute; top: 9px; height: 4px; border-radius: 4px; background: var(--line); inset-inline: 0; }
 .ct-slider::after { background: var(--accent); inset-inline: calc(var(--a, 0) * (100% - 20px) + 10px) calc((1 - var(--b, 1)) * (100% - 20px) + 10px); }
@@ -136,12 +136,13 @@ html.dark[data-page="catalog"] { --ct-fill: #1d5c42; --ct-fill-hover: #27755a; -
 .ct-slider input::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border: 4px solid var(--accent); border-radius: 50%; background: #fff; box-shadow: 0 2px 8px #0005; pointer-events: auto; cursor: grab; }
 .ct-slider input::-moz-range-thumb { width: 12px; height: 12px; border: 4px solid var(--accent); border-radius: 50%; background: #fff; pointer-events: auto; cursor: grab; }
 
-@media (max-width: 550px) { .ct-range { flex: 1 1 100%; } }
+@media (max-width: 550px) { .ct-range { flex: 1 1 100%; } .ct-slider { min-width: 90px; } }
 
 /* سه دکمه‌ی محصول: کادر سبز/قرمز؛ سبد پر است، با رفتن روی علاقه‌مندی یا مقایسه آن‌ها پر و سبد بی‌رنگ می‌شود */
 [data-page="catalog-product"] { --three: #79d6aa; --three-ink: #06100c; }
 html:not(.dark)[data-page="catalog-product"] { --three: var(--btn-red); --three-ink: #fff; }
 .ct-three .ct-btn { flex: 1 1 130px; border-color: var(--three); }
 .ct-three #ctAdd { flex-grow: 1.4; background: var(--three); color: var(--three-ink); }
-.ct-three :is(#ctCompare, #ctWish):hover { background: var(--three); color: var(--three-ink); }
+.ct-three :is(#ctCompare, #ctWish):is(:hover, [aria-pressed="true"]) { background: var(--three); color: var(--three-ink); }
+.ct-three :is(#ctCompare, #ctWish)[aria-pressed="true"] span::before { content: "✓ "; }
 .ct-three:has(:is(#ctCompare, #ctWish):hover) #ctAdd { background: transparent; color: var(--ink); }

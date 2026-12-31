@@ -33,7 +33,7 @@
                     <div class="theme-seg" role="group" aria-label="تم سایت"><button type="button" data-theme-set="dark" aria-label="تم تاریک"><i class="fa-regular fa-moon"></i></button><button type="button" data-theme-set="light" aria-label="تم روشن"><i class="fa-solid fa-circle-half-stroke"></i></button></div>
                     <button data-href="wishlist.html" class="c-button hdr-opt"><i class="fa-regular fa-heart"></i></button>
                     <button data-href="login.html" class="c-button hdr-opt"><i class="fa-regular fa-user"></i></button>
-                    <button data-href="https://www.google.com/maps/search/?api=1&amp;query=Gonbad%20Kavus" data-blank class="c-button hdr-opt"><i class="fa-solid fa-location-dot"></i></button>
+                    <button data-href="#find-us" aria-label="مسیریابی و نقشه" class="c-button hdr-opt"><i class="fa-solid fa-location-dot"></i></button>
                     <button data-call="+989119725419" class="c-button"><i class="fa-solid fa-phone"></i></button>
                     <button data-href="cart.html" class="c-button"><i class="fa-solid fa-bag-shopping"></i>
                         <span class="absolute right-[-9px] top-[-8px] w-[15px] h-[15px] rounded-[50%] bg-(color:--brand-green) text-[#fff] not-italic font-normal text-[9px] leading-[normal] font-[family-name:Arial] grid place-items-center">0</span>
@@ -129,7 +129,7 @@
                     <div class="theme-seg" role="group" aria-label="تم سایت"><button type="button" data-theme-set="dark" aria-label="تم تاریک"><i class="fa-regular fa-moon"></i></button><button type="button" data-theme-set="light" aria-label="تم روشن"><i class="fa-solid fa-circle-half-stroke"></i></button></div>
                     <button data-href="wishlist.html" class="c-button hdr-opt"><i class="fa-regular fa-heart"></i></button>
                     <button data-href="login.html" class="c-button hdr-opt"><i class="fa-regular fa-user"></i></button>
-                    <button data-href="https://www.google.com/maps/search/?api=1&amp;query=Gonbad%20Kavus" data-blank class="c-button hdr-opt"><i class="fa-solid fa-location-dot"></i></button>
+                    <button data-href="#find-us" aria-label="مسیریابی و نقشه" class="c-button hdr-opt"><i class="fa-solid fa-location-dot"></i></button>
                     <button data-call="+989119725419" class="c-button"><i class="fa-solid fa-phone"></i></button>
                     <button data-href="cart.html" class="c-button"><i class="fa-solid fa-bag-shopping"></i>
                         <span class="absolute right-[-9px] top-[-8px] w-[15px] h-[15px] rounded-[50%] bg-(color:--brand-green) text-[#fff] not-italic font-normal text-[9px] leading-[normal] font-[family-name:Arial] grid place-items-center">0</span>

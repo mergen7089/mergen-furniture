@@ -35,6 +35,14 @@ html:not(.dark)[data-page="compare"] { --c1: #0e8f74; --c2: #c98a00; --c3: #d643
 .cp-empty { align-items: center; justify-content: center; min-height: 300px; border-style: dashed; cursor: pointer; font-size: 13px; color: var(--ink-soft); }
 .cp-empty span { font-size: 46px; color: var(--c); }
 
+.cp-queue { margin-top: 28px; padding: 20px; border: 1px dashed var(--accent); border-radius: 24px; background: var(--surface); }
+.cp-queue h2 small { font-size: 13px; color: var(--accent); }
+.cp-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.cp-wait img { width: 72px; height: 54px; border-radius: 10px; object-fit: cover; background: #fff; }
+.cp-wait div { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.cp-wait button { padding: 7px 14px; border: 1px solid var(--c, var(--line)); border-radius: 999px; font-size: 12px; cursor: pointer; transition: background .3s, color .3s; }
+.cp-wait button:hover { background: var(--c, var(--accent)); color: var(--bg); }
+
 .cp-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin: 40px 0; padding: 28px; border: 1px solid var(--line); border-radius: 30px; background: var(--surface); }
 .cp-judge p { margin: 6px 0 14px; font-size: 13px; color: var(--ink-soft); }
 #cpWeights label { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; padding: 7px 0; font-size: 13px; }
