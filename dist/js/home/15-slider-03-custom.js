@@ -9,11 +9,11 @@ $(function(){
             nav:true,dots:false,autoplay:true,autoplayTimeout:4500,
             autoplayHoverPause:true,smartSpeed:1700,dragEndSpeed:1200,
             responsive:{0:{items:1.1},600:{items:2},900:{items:3}}});
-    /* عکس‌ها قبل از رسیدن به اسلایدر بارگذاری شوند تا وسط حرکت ظاهر نشوند */
+    /* عکس‌ها از قبل بارگذاری و آماده‌ی رسم شوند؛ decoding=async کارت تازه‌وارد را یک لحظه خالی نشان می‌داد */
     const box = document.getElementById('customCarousel');
     new IntersectionObserver((e, o) => {
         if (!e[0].isIntersecting) return;
-        box.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+        box.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; img.decoding = 'sync'; img.decode().catch(() => {}); });
         o.disconnect();
     }, { rootMargin: '1200px' }).observe(box);
 });
