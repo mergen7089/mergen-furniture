@@ -71,13 +71,14 @@
   #mg-growing-room { padding-block: 10px 16px !important; justify-content: flex-start; }
   #mg-growing-room > .relative > div:first-child { margin-bottom: 8px; }
   #mg-growing-room .grid.items-center { column-gap: 48px; row-gap: 0; }
-  #mg-growing-room .grid.items-center > .order-1 { align-self: start; }
-  #mg-growing-room .grid.items-center > .order-1 > span:first-child { margin-bottom: 4px; }
-  #mg-growing-room h2 { font-size: clamp(28px, 5.4vh, 56px); line-height: 1.25; }
-  #mg-growing-room h2 + p { margin-top: clamp(10px, 2.4svh, 24px); line-height: 2; }
-  #mgGrowTimeline { margin-top: clamp(20px, 4.6svh, 48px); }
-  #mgGrowTeaser { margin-top: clamp(12px, 3svh, 30px); min-height: 0; padding-block: 8px; }
-  #mgGrowTimeline ~ a { margin-top: clamp(10px, 2.6svh, 26px); padding-block: 8px; margin-inline-start: 72px; } /* زیر دکمه‌ی پشتیبانی نرود */
+  /* ستون متن هم‌قد عکس می‌شود و فاصله‌ی خط‌ها فضای خالی را پر می‌کند */
+  #mg-growing-room .grid.items-center > .order-1 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-block: 4px; }
+  #mg-growing-room .grid.items-center > .order-1 > span:first-child { margin-bottom: 0; }
+  #mg-growing-room h2 { font-size: clamp(28px, 5.4vh, 56px); line-height: 1.35; }
+  #mg-growing-room h2 + p { margin-top: 0; line-height: 2.1; }
+  #mgGrowTimeline { margin-top: 0; }
+  #mgGrowTeaser { margin-top: 0; min-height: 0; padding-block: 10px; }
+  #mgGrowTimeline ~ a { margin-top: 0; padding-block: 8px; align-self: flex-start; margin-inline-start: 72px; } /* زیر دکمه‌ی پشتیبانی نرود */
   #mgGrowVisual { height: clamp(360px, calc(var(--vp) - 100px), 680px); }
   #mg-growing-room > .relative > div:last-child:not(.grid) { margin-top: 8px; }
 
