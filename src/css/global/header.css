@@ -329,3 +329,6 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
 }
 /* صفحه‌ی کوتاه: همه‌ی گزینه‌های منوی کشویی دیده شوند */
 @media (max-height: 850px) { #sideMenu .c-side-link { padding-block: 5px; } }
+
+/* مگامنو وقتی از هدر چسبان باز می‌شود */
+#megaMenu.from-sticky { position: fixed; top: 68px; z-index: 1499; max-height: calc(100svh - 68px); overflow-y: auto; }

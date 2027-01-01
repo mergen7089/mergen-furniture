@@ -9452,6 +9452,13 @@ html.dark .theme-seg [data-theme-set="dark"], html:not(.dark) .theme-seg [data-t
     padding-block: 5px;
   }
 }
+#megaMenu.from-sticky {
+  position: fixed;
+  top: 68px;
+  z-index: 1499;
+  max-height: calc(100svh - 68px);
+  overflow-y: auto;
+}
 @layer components {
   .c-mergen-slide {
     position: relative;

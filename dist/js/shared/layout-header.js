@@ -20,6 +20,7 @@
                     <a href="catalog.html" class="c-mega-nav">محصولات</a>
                     <button class="mega-nav c-mega-nav" data-mega="living">مبلمان</button>
                     <button class="mega-nav c-mega-nav" data-mega="bedroom">سرویس خواب</button>
+                    <button class="mega-nav c-mega-nav" data-mega="baby">سرویس نوزاد</button>
                     <button class="mega-nav c-mega-nav" data-mega="products">سرویس ناهارخوری</button>
                     <button class="mega-nav c-mega-nav" data-mega="tables">انواع میز</button>
                     <button class="mega-nav c-mega-nav" data-mega="interior">دیگر محصولات</button>
@@ -60,15 +61,16 @@
                 <a href="${H}#top" class="c-side-link"><span class="c-side-num">01</span><span>خانه</span></a>
                 <a href="catalog.html?group=seating" class="c-side-link"><span class="c-side-num">02</span><span>مبلمان</span></a>
                 <a href="catalog.html?group=sleep" class="c-side-link"><span class="c-side-num">03</span><span>سرویس خواب</span></a>
-                <a href="catalog.html?group=dining" class="c-side-link"><span class="c-side-num">04</span><span>سرویس ناهارخوری</span></a>
-                <a href="catalog.html?group=tables" class="c-side-link"><span class="c-side-num">05</span><span>انواع میز</span></a>
-                <a href="catalog.html?group=storage" class="c-side-link"><span class="c-side-num">06</span><span>دیگر محصولات</span></a>
-                <a href="custom-order.html" class="c-side-link"><span class="c-side-num">07</span><span>محصولات سفارشی</span></a>
-                <a href="footer-links.html#about" class="c-side-link"><span class="c-side-num">08</span><span>درباره‌ی مرگن</span></a>
-                <a href="${H}#faq" class="c-side-link"><span class="c-side-num">09</span><span>سوالات متداول</span></a>
-                <a href="${H}#contact" class="c-side-link"><span class="c-side-num">10</span><span>تماس با ما</span></a>
-                <a href="catalog.html" class="c-side-link"><span class="c-side-num">11</span><span>محصولات و کالکشن‌ها</span></a>
-                <a href="collection.html#shop-room" class="c-side-link"><span class="c-side-num">12</span><span>خرید از روی اتاق</span></a>
+                <a href="catalog.html?cat=baby" class="c-side-link"><span class="c-side-num">04</span><span>سرویس نوزاد</span></a>
+                <a href="catalog.html?group=dining" class="c-side-link"><span class="c-side-num">05</span><span>سرویس ناهارخوری</span></a>
+                <a href="catalog.html?group=tables" class="c-side-link"><span class="c-side-num">06</span><span>انواع میز</span></a>
+                <a href="catalog.html?group=storage" class="c-side-link"><span class="c-side-num">07</span><span>دیگر محصولات</span></a>
+                <a href="custom-order.html" class="c-side-link"><span class="c-side-num">08</span><span>محصولات سفارشی</span></a>
+                <a href="footer-links.html#about" class="c-side-link"><span class="c-side-num">09</span><span>درباره‌ی مرگن</span></a>
+                <a href="${H}#faq" class="c-side-link"><span class="c-side-num">10</span><span>سوالات متداول</span></a>
+                <a href="${H}#contact" class="c-side-link"><span class="c-side-num">11</span><span>تماس با ما</span></a>
+                <a href="catalog.html" class="c-side-link"><span class="c-side-num">12</span><span>محصولات و کالکشن‌ها</span></a>
+                <a href="collection.html#shop-room" class="c-side-link"><span class="c-side-num">13</span><span>خرید از روی اتاق</span></a>
             </nav>
             <div class="shrink-0 flex flex-col gap-[16px] p-[28px] border-t border-(color:--line) pb-[40px]!">
                 <a href="${H}#contact" class="side-cta c-side-cta">ارتباط با مدیریت</a>
@@ -113,11 +115,12 @@
                     href="${H}#top">MERGEN<img src="img/logo.jpg" alt="" class="h-[36px] w-[36px] rounded-full object-cover"></a>
                 <nav class="gap-[28px] [flex:1] flex justify-center mx1050:hidden">
                     <a href="catalog.html" class="c-sticky-link">محصولات</a>
-                    <a href="catalog.html?group=seating" class="c-sticky-link">مبلمان</a>
-                    <a href="catalog.html?group=sleep" class="c-sticky-link">سرویس خواب</a>
-                    <a href="catalog.html?group=dining" class="c-sticky-link">سرویس ناهارخوری</a>
-                    <a href="catalog.html?group=tables" class="c-sticky-link">انواع میز</a>
-                    <a href="catalog.html?group=storage" class="c-sticky-link">دیگر محصولات</a>
+                    <a href="catalog.html?group=seating" data-mega="living" class="c-sticky-link">مبلمان</a>
+                    <a href="catalog.html?group=sleep" data-mega="bedroom" class="c-sticky-link">سرویس خواب</a>
+                    <a href="catalog.html?cat=baby" data-mega="baby" class="c-sticky-link">سرویس نوزاد</a>
+                    <a href="catalog.html?group=dining" data-mega="products" class="c-sticky-link">سرویس ناهارخوری</a>
+                    <a href="catalog.html?group=tables" data-mega="tables" class="c-sticky-link">انواع میز</a>
+                    <a href="catalog.html?group=storage" data-mega="interior" class="c-sticky-link">دیگر محصولات</a>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr]">
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>

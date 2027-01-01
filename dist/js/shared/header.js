@@ -66,8 +66,10 @@ try {
     ,bedroom:['COLLECTION / 02','Bedroom<br>Collection',
     ['دونفره','تخت ۱۶۰|cat=bedroom','تخت ۱۸۰|cat=bedroom','تخت ۲۰۰|cat=bedroom'],
     ['نوجوان','تخت ۹۰|cat=teen','تخت ۱۲۰|cat=teen'],
-    ['نوزاد','کمد|cat=baby','کمد ویترین|cat=baby','دراور|cat=baby','تخت|cat=baby','شلف|cat=baby','اتاق کودک|baby-collection.html'],
     ['قطعات سرویس','میز آرایش|cat=bedroom','صندلی|cat=bedroom','پاتختی|cat=bedroom','پاف|cat=bedroom','قاب آینه|cat=bedroom','آینه قدی|cat=bedroom','دراور|cat=bedroom','تشک طبی فنری|cat=bedroom','تشک فنری|cat=bedroom']]
+    ,baby:['COLLECTION / NURSERY','Baby<br>Collection',
+    ['سرویس نوزاد','کمد|cat=baby','کمد ویترین|cat=baby','دراور|cat=baby','تخت|cat=baby','شلف|cat=baby'],
+    ['بیشتر','اتاق کودک|baby-collection.html']]
     ,tables:['COLLECTION / 03','Tables',
     ['انواع میز','میز ال‌سی‌دی|cat=tv','میز جلومبلی|cat=coffee','میز آرایش|cat=vanity','میز مدیریت|cat=manager','میز تحریر|cat=writing','میز کامپیوتر|cat=computer'],
     ['میزهای دیگر','میز پیشخوان|cat=counter','میز لپ‌تاپ|cat=laptop','میز تلفن|cat=phone','میز عسلی|cat=side','میز بار|cat=bar']]
@@ -95,7 +97,7 @@ try {
         megaKey=key;setActive(key);
     }
     function closeMega(){
-        clearTimeout(megaTimer);mega.classList.remove('open','swapping');overlay.classList.remove('open');
+        clearTimeout(megaTimer);mega.classList.remove('open','swapping','from-sticky');overlay.classList.remove('open');
         megaKey=null;setActive(null);
     }
     const scheduleOpen=key=>{clearTimeout(megaTimer);megaTimer=setTimeout(()=>openMega(key),mega.classList.contains('open')?0:80)};
@@ -105,6 +107,13 @@ try {
         b.addEventListener('mouseleave',scheduleClose);
         b.addEventListener('click',e=>{e.stopPropagation();openMega(b.dataset.mega)});
     });
+    /* هدر چسبان هم همان مگامنو را زیر خودش باز می‌کند (کلیک روی لینک مثل قبل به کاتالوگ می‌رود) */
+    sticky.querySelectorAll('[data-mega]').forEach(a=>{
+        a.addEventListener('mouseenter',()=>{mega.classList.add('from-sticky');scheduleOpen(a.dataset.mega)});
+        a.addEventListener('mouseleave',scheduleClose);
+    });
+    megaButtons.forEach(b=>b.addEventListener('mouseenter',()=>mega.classList.remove('from-sticky')));
+    addEventListener('scroll',()=>{if(mega.classList.contains('from-sticky'))closeMega()},{passive:true});
     mega.addEventListener('mouseenter',()=>clearTimeout(megaTimer));
     mega.addEventListener('mouseleave',scheduleClose);
     overlay.addEventListener('click',closeMega);
