@@ -15420,6 +15420,10 @@ html.dark .theme-seg button[data-theme-set="light"], html:not(.dark) .theme-seg 
 .owl-carousel .owl-stage {
   transition-timing-function: cubic-bezier(.22, .75, .2, 1) !important;
 }
+#customCarousel .owl-stage {
+  transition-timing-function: cubic-bezier(.45, .05, .25, 1) !important;
+  will-change: transform;
+}
 html.lenis, html.lenis body {
   height: auto;
 }

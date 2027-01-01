@@ -603,6 +603,8 @@ html:not(.dark) .theme-seg button[data-theme-set="dark"] {
 
 /* حرکت نرم اسلایدرها: شروع سریع و توقف آرام به‌جای حرکت خطی پیش‌فرض */
 .owl-carousel .owl-stage { transition-timing-function: cubic-bezier(.22, .75, .2, 1) !important; }
+/* اسلایدر میزها: شروع و توقف هر دو آرام */
+#customCarousel .owl-stage { transition-timing-function: cubic-bezier(.45, .05, .25, 1) !important; will-change: transform; }
 /* کتابخانه‌ی اسکرول نرم */
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto !important; }
