@@ -32,7 +32,8 @@
   #collection #heroContent { padding: 28px 36px; }
   #collection #title { font-size: clamp(30px, 6vh, 64px); margin-bottom: 8px; }
   #collection #description { margin-bottom: 14px; line-height: 1.9; }
-  #collectionList .c-collection { min-height: 0; height: clamp(46px, calc((var(--vp) - 250px) / 5), 90px); padding-block: 0; }
+  #collectionList .c-collection { min-height: 0; height: clamp(44px, calc((var(--vp) - 280px) / 6), 90px); padding-block: 0; }
+  #collection #hero + div > div:last-child { display: none; } /* با شش تب، برچسب MERGEN 2026 روی آخرین تب می‌افتاد */
 
   #tabs { min-height: 0; padding-block: 16px !important; }
   #tabs > div > div:first-of-type { margin-bottom: 12px; }

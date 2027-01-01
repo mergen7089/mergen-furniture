@@ -98,8 +98,8 @@ html:not(.dark) .mg-orbit-head h2 {
   border-radius: 24px;
   overflow: hidden;
   opacity: 0;
-  will-change: transform,opacity,filter;
-  box-shadow: 0 25px 70px rgba(0,0,0,.35);
+  will-change: transform,opacity;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
 }
 
 .mg-orbit-card div {

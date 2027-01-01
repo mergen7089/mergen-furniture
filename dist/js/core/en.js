@@ -2,6 +2,20 @@
    کلید = متن فارسی؛ هر عدد در کلید {n} است. برای اصلاح یک ترجمه، مقدار سمت راست را عوض کنید. */
 (() => {
 const D = {
+"دیگر محصولات": "More products",
+"استند": "Stands",
+"ساعت": "Clocks",
+"آباژور": "Table lamps",
+"کتیبه": "Wall plaques",
+"روکوب": "Wall panelling",
+"قرنیز": "Skirting boards",
+"ظروف چوبی": "Wooden tableware",
+"دکور و روشنایی": "Décor and lighting",
+"چوب و دیوار": "Wood and walls",
+"ظروف و پروژه": "Tableware and projects",
+"جاکفشی‌های مدرن و سفارشی برای ورودی مرتب و چشم‌نواز، متناسب با فضای شما.": "Modern, made-to-order shoe cabinets for a tidy, welcoming entrance.",
+"استندهای سفارشی برای چیدن دکور، گلدان و وسایل دوست‌داشتنی شما.": "Made-to-order stands for décor, vases and the things you love.",
+
   "علاقه‌مندی": "Wishlist",
   "پیام شما…": "Your message…",
   "پیام شما": "Your message",

@@ -71,10 +71,11 @@ try {
     ['میزها','میز ناهارخوری|cat=dining','میز کامپیوتر|cat=computer','میز تحریر|cat=writing','میز کنفرانس|cat=conference','میز پیشخوان|cat=counter'],
     ['میزهای کوچک','میز جلومبلی|cat=coffee','میز عسلی|cat=side','میز دکوراتیو|cat=deco','میز تلفن|cat=phone'],
     ['صندلی','صندلی ناهارخوری|cat=chair','صندلی چوبی|cat=woodchair','صندلی سفارشی']]
-    ,interior:['INTERIOR DESIGN','Architecture<br>of Living',
-    ['کنسول و استند','کنسول|cat=console','میز LCD|cat=tv','جاکفشی|cat=shoe','کتابخانه|cat=bookcase','کاور رادیاتور|cat=radiator'],
-    ['چوب و کف','درب چوبی','پارکت','قرنیز و روکوب'],
-    ['پروژه','طراحی داخلی','اجرای کامل','پروژه تجاری']]
+    ,interior:['MORE PRODUCTS','Architecture<br>of Living',
+    ['کنسول و استند','کنسول|cat=console','جاکفشی|cat=shoe','دراور','کمد لباس|cat=wardrobe','کاور رادیاتور|cat=radiator','استند','صندلی چوبی|cat=woodchair','کتابخانه|cat=bookcase'],
+    ['دکور و روشنایی','شلف','ساعت','آباژور'],
+    ['چوب و دیوار','کتیبه','روکوب','قرنیز','درب چوبی','پارکت'],
+    ['ظروف و پروژه','ظروف چوبی','طراحی داخلی','اجرای کامل','پروژه تجاری']]
     };function renderMega(key){const d=megaData[key]||megaData.products;document.getElementById('megaKicker').innerHTML=d[0];
     document.getElementById('megaTitle').innerHTML=d[1];
     ['megaCol1','megaCol2','megaCol3','megaCol4'].forEach((id,n)=>{const col=document.getElementById(id).parentElement;if(!d[n+2]){col.style.display='none';return}col.style.display='';document.getElementById(id+'Title').textContent=d[n+2][0];

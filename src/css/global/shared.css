@@ -328,3 +328,8 @@ html:not(.dark) body .mg-btn4:not(:disabled):is(:hover, [aria-pressed="true"]) {
 /* کلمه‌ی رنگی تیترها: در تم روشن قرمز، در تم تاریک سبز */
 h2 .mg-hl { color: var(--accent) !important; font-style: normal; }
 #supportClose { flex: none; width: 30px; height: 30px; padding: 0; line-height: 1; border-radius: 50%; }
+
+/* «دیگر محصولات» چهار ستون دارد (به‌علاوه‌ی کادر تصویر) */
+@media (min-width: 901px) {
+    #megaMenu .mega-inner:not(:has(.mega-col[style*="none"])) { grid-template-columns: 1.2fr repeat(4, 1fr); }
+}

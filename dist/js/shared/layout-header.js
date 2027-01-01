@@ -22,7 +22,7 @@
                     <button class="mega-nav c-mega-nav" data-mega="bedroom">سرویس خواب</button>
                     <button class="mega-nav c-mega-nav" data-mega="products">سرویس ناهارخوری</button>
                     <button class="mega-nav c-mega-nav" data-mega="tables">انواع میز</button>
-                    <button class="mega-nav c-mega-nav" data-mega="interior">کنسول و استند</button>
+                    <button class="mega-nav c-mega-nav" data-mega="interior">دیگر محصولات</button>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr] mx900:hidden">
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -62,7 +62,7 @@
                 <a href="catalog.html?group=sleep" class="c-side-link"><span class="c-side-num">03</span><span>سرویس خواب</span></a>
                 <a href="catalog.html?group=dining" class="c-side-link"><span class="c-side-num">04</span><span>سرویس ناهارخوری</span></a>
                 <a href="catalog.html?group=tables" class="c-side-link"><span class="c-side-num">05</span><span>انواع میز</span></a>
-                <a href="catalog.html?group=storage" class="c-side-link"><span class="c-side-num">06</span><span>کنسول و استند</span></a>
+                <a href="catalog.html?group=storage" class="c-side-link"><span class="c-side-num">06</span><span>دیگر محصولات</span></a>
                 <a href="custom-order.html" class="c-side-link"><span class="c-side-num">07</span><span>محصولات سفارشی</span></a>
                 <a href="footer-links.html#about" class="c-side-link"><span class="c-side-num">08</span><span>درباره‌ی مرگن</span></a>
                 <a href="${H}#faq" class="c-side-link"><span class="c-side-num">09</span><span>سوالات متداول</span></a>
@@ -117,7 +117,7 @@
                     <a href="catalog.html?group=sleep" class="c-sticky-link">سرویس خواب</a>
                     <a href="catalog.html?group=dining" class="c-sticky-link">سرویس ناهارخوری</a>
                     <a href="catalog.html?group=tables" class="c-sticky-link">انواع میز</a>
-                    <a href="catalog.html?group=storage" class="c-sticky-link">کنسول و جاکفشی</a>
+                    <a href="catalog.html?group=storage" class="c-sticky-link">دیگر محصولات</a>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr]">
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>

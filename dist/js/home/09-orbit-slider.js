@@ -22,12 +22,10 @@ try {
    * ============================
    */
 
-  const MOVE = 9600;       // حرکت کامل هر جفت
-  const GAP = 1400;        // فاصله کوتاه بین جفت‌ها
+  const MOVE = 11000;      // حرکت کامل هر جفت
+  const GAP = 0;           // جفت بعدی بلافاصله وارد می‌شود
   const PAIR = MOVE + GAP; // زمان هر جفت
   const TOTAL = PAIR * 6;
-
-  const EASE = 'cubic-bezier(.45,0,.25,1)';
 
   /*
    * ============================
@@ -71,314 +69,47 @@ try {
 
     /*
      * ============================
-     * POSITION
+     * PATH
      * ============================
-     *
-     * دو نقطه اصلی حرکت:
-     *
-     * LEFT  = حدود 12٪
-     * RIGHT = حدود 64٪
-     *
-     * بنابراین مرکز کلی حرکت
-     * تقریباً وسط مانیتور قرار می‌گیرد.
+     * یک مسیر پیوسته (منحنی Catmull-Rom) با سرعت ثابت؛ کارت سر هیچ گوشه‌ای مکث نمی‌کند.
+     * کارت دوم همین مسیر، آینه‌ی نقطه‌ای است. تاری و تغییر اندازه حذف شده چون باعث لرزش بود.
      */
 
-    const leftX = Math.round(S * .10);
+    const leftX = S * .10, rightX = S - cw - S * .10;
+    const topY = H * .015, bottomY = H - ch - H * .015;
 
-    const rightX = Math.round(
-      S - cw - S * .10
-    );
+    const pts = [
+      [S + 80, topY], [leftX, topY], [leftX, bottomY], [rightX, bottomY],
+      [rightX, topY], [leftX, topY], [-cw - 80, topY]
+    ];
 
-    /*
-     * فاصله عمودی بیشتر
-     */
-
-    const topY = Math.max(
-      0,
-      Math.round(H * .015)
-    );
-
-    const bottomY = Math.min(
-      H - ch,
-      Math.round(H - ch - H * .015)
-    );
-
-    /*
-     * ورود و خروج
-     */
-
-    const enterRight = S + 80;
-    const enterLeft = -cw - 80;
-
-    /*
-     * ============================
-     * PATH A
-     * کارت اول
-     * ============================
-     */
-
-    function pathA(start, end) {
-
-      const o = v => start + v * (end - start);
-
-      return [
-
-        /*
-         * ورود از راست بالا
-         */
-
-        {
-          offset: o(0) / TOTAL,
-          opacity: 0,
-          transform:
-            `translate3d(${enterRight}px,${topY}px,0) scale(.94)`,
-          filter: 'blur(22px)'
-        },
-
-        {
-          offset: o(.14) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * مکث بالا چپ
-         */
-
-        {
-          offset: o(.24) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * پایین
-         */
-
-        {
-          offset: o(.38) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * حرکت پایین به راست
-         */
-
-        {
-          offset: o(.56) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * مکث پایین راست
-         */
-
-        {
-          offset: o(.64) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * بالا
-         */
-
-        {
-          offset: o(.77) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * مکث بالا راست
-         */
-
-        {
-          offset: o(.83) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * خروج مستقیم به چپ
-         * بدون برگشت به راست
-         */
-
-        {
-          offset: o(.94) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${topY}px,0) scale(.98)`,
-          filter: 'blur(0)'
-        },
-
-        {
-          offset: o(.975) / TOTAL,
-          opacity: .55,
-          transform:
-            `translate3d(${Math.round((leftX + enterLeft) / 2)}px,${topY}px,0) scale(.96)`,
-          filter: 'blur(9px)'
-        },
-
-        {
-          offset: o(1) / TOTAL,
-          opacity: 0,
-          transform:
-            `translate3d(${enterLeft}px,${topY}px,0) scale(.92)`,
-          filter: 'blur(22px)'
-        }
-      ];
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const line = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      for (let k = i ? 1 : 0; k <= 24; k++) {
+        const t = k / 24;
+        const at = n => .5 * (2 * p1[n] + (p2[n] - p0[n]) * t
+          + (2 * p0[n] - 5 * p1[n] + 4 * p2[n] - p3[n]) * t * t
+          + (3 * p1[n] - p0[n] - 3 * p2[n] + p3[n]) * t * t * t);
+        line.push([at(0), clamp(at(1), topY, bottomY)]);
+      }
     }
+    const len = [0];
+    for (let i = 1; i < line.length; i++) {
+      len.push(len[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+    }
+    const full = len[len.length - 1];
 
-    /*
-     * ============================
-     * PATH B
-     * کارت دوم - کاملاً معکوس
-     * ============================
-     */
-
-    function pathB(start, end) {
-
-      const o = v => start + v * (end - start);
-
-      return [
-
-        /*
-         * ورود از چپ پایین
-         */
-
-        {
-          offset: o(0) / TOTAL,
-          opacity: 0,
-          transform:
-            `translate3d(${enterLeft}px,${bottomY}px,0) scale(.94)`,
-          filter: 'blur(22px)'
-        },
-
-        {
-          offset: o(.14) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * مکث پایین راست
-         */
-
-        {
-          offset: o(.24) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * بالا راست
-         */
-
-        {
-          offset: o(.38) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * بالا به چپ
-         */
-
-        {
-          offset: o(.56) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * مکث بالا چپ
-         */
-
-        {
-          offset: o(.64) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${topY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * پایین چپ
-         */
-
-        {
-          offset: o(.77) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * مکث پایین چپ
-         */
-
-        {
-          offset: o(.83) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${leftX}px,${bottomY}px,0) scale(1)`,
-          filter: 'blur(0)'
-        },
-
-        /*
-         * خروج مستقیم به راست
-         */
-
-        {
-          offset: o(.94) / TOTAL,
-          opacity: 1,
-          transform:
-            `translate3d(${rightX}px,${bottomY}px,0) scale(.98)`,
-          filter: 'blur(0)'
-        },
-
-        {
-          offset: o(.975) / TOTAL,
-          opacity: .55,
-          transform:
-            `translate3d(${Math.round((rightX + enterRight) / 2)}px,${bottomY}px,0) scale(.96)`,
-          filter: 'blur(9px)'
-        },
-
-        {
-          offset: o(1) / TOTAL,
-          opacity: 0,
-          transform:
-            `translate3d(${enterRight}px,${bottomY}px,0) scale(.92)`,
-          filter: 'blur(22px)'
-        }
-      ];
+    function path(start, mirror) {
+      return line.map(([x, y], i) => {
+        const p = len[i] / full;
+        return {
+          offset: Math.min(1, (start + p * MOVE) / TOTAL),
+          opacity: Math.max(0, Math.min(1, p / .1, (1 - p) / .07)),
+          transform: `translate3d(${mirror ? S - cw - x : x}px,${mirror ? H - ch - y : y}px,0)`
+        };
+      });
     }
 
     /*
@@ -402,7 +133,7 @@ try {
       const pairStart = pair * PAIR;
 
       const a = cards[first].animate(
-        pathA(pairStart, pairStart + MOVE),
+        path(pairStart, false),
         {
           duration: TOTAL,
           iterations: Infinity,
@@ -412,7 +143,7 @@ try {
       );
 
       const b = cards[second].animate(
-        pathB(pairStart, pairStart + MOVE),
+        path(pairStart, true),
         {
           duration: TOTAL,
           iterations: Infinity,

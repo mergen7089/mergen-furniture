@@ -613,9 +613,17 @@ html.lenis { scroll-behavior: auto !important; }
 
 /* حرکت نرم Signature: فقط جابه‌جایی و شفافیت انیمیت می‌شوند. انیمیت فیلتر و سایه‌ی بزرگ حرکت را تکه‌تکه می‌کرد؛
    تیره شدن کارت‌های کناری حالا با یک لایه‌ی مشکی انجام می‌شود */
-.signature-v3 .card { filter: none !important; will-change: transform, opacity; transition: transform 1.1s cubic-bezier(.45, .05, .25, 1), opacity 1.1s ease; }
-.signature-v3 .card::before { content: ""; position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.1s ease; }
+.signature-v3 .card { filter: none !important; will-change: transform, opacity; transition: transform 1.5s cubic-bezier(.45, .05, .25, 1), opacity 1.5s ease; }
+.signature-v3 .card::before { content: ""; position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.5s ease; }
 .signature-v3 .card:is(.pos1, .pos-1)::before { opacity: .33; }
 .signature-v3 .card:is(.pos2, .pos-2)::before { opacity: .58; }
 .signature-v3 .card:is(.pos3, .posm3)::before { opacity: .75; }
-.signature-v3 .card img { transition: transform 1.1s cubic-bezier(.45, .05, .25, 1); }
+.signature-v3 .card img { transition: transform 1.5s cubic-bezier(.45, .05, .25, 1); }
+/* سه خط پایین سمت راست: فاصله‌ی بیشتر */
+.signature-v3 .detail-copy h2 { margin: 0; line-height: 1.5; }
+.signature-v3 .detail-copy p { margin-top: 6px; line-height: 1.7; }
+.signature-v3 .detail-copy a { margin-top: 12px; }
+
+/* دکمه‌های روی عکس: متن همیشه سفید */
+#collection #heroContent a.collection-cta:hover { color: #fff; }
+html:not(.dark) #collection #heroContent a.projects-cta { color: #fff; }
