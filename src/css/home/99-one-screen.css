@@ -3,15 +3,15 @@
   :root { --vp: calc(100svh - 67px); }
 
   #slider01 { padding-block: 16px !important; }
-  #slider01 .max-w-1400 > div:first-child { margin-bottom: 0; }
+  #slider01 .max-w-1400 > div:first-child { margin-bottom: clamp(0px, 3svh, 30px); }
   #slider01 h2 { font-size: clamp(28px, 5.4vh, 56px); margin-top: 6px; }
   #furnitureCarousel .owl-stage-outer { padding: 30px 0; }
   #furnitureCarousel .owl-item.mg-on .furniture-card { transform: scale(1.12); }
-  #furnitureCarousel .furniture-card img { height: clamp(150px, calc(100svh - 385px), 330px); }
+  #furnitureCarousel .furniture-card img { height: clamp(150px, calc(100svh - 430px), 330px); }
   #furnitureCarousel .furniture-info { padding: 12px 18px; }
   #furnitureCarousel .furniture-info h3 { margin-top: 2px; }
   #furnitureCarousel .furniture-info p { line-height: 1.8; margin-top: 2px; }
-  #furnitureCarousel .owl-nav { margin-top: 12px; }
+  #furnitureCarousel .owl-nav { margin-top: clamp(16px, 4svh, 40px); }
 
   #orbit-slider { min-height: 0; padding: 18px 5vw !important; }
   #orbit-slider .mg-orbit-head { margin-bottom: 12px; }

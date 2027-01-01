@@ -56,21 +56,21 @@ try {
     /* هر گزینه: 'عنوان|آدرس'. بدون آدرس یعنی کار سفارشی (custom-order.html) */
     const megaData={
     products:['COLLECTION / DINING','Dining<br>Collection',
-    ['ناهارخوری','میز ناهارخوری|cat=dining','صندلی ناهارخوری|cat=chair','همه‌ی ناهارخوری|group=dining'],
-    ['تکمیل فضا','کنسول|cat=console','میز LCD|cat=tv','میز دکوراتیو|cat=deco'],
-    ['خدمات','طراحی سفارشی','اجرای پروژه','مشاوره']]
+    ['مدل','مدرن|cat=dining&style=modern','مینیمال|cat=dining&style=minimal','کلاسیک|cat=dining&style=classic'],
+    ['میز','میز ۴ نفره|cat=dining','میز ۶ نفره|cat=dining','میز ۸ نفره|cat=dining','میز ۱۰ نفره|cat=dining','میز ۱۲ نفره|cat=dining'],
+    ['صندلی','صندلی ناهارخوری|cat=chair']]
     ,living:['COLLECTION / 01','Living<br>Collection',
-    ['مبلمان','مبل|cat=sofa','صندلی چوبی|cat=woodchair','مجموعه‌ها|view=collections'],
-    ['تکمیل فضا','میز جلومبلی|cat=coffee','میز عسلی|cat=side','کنسول|cat=console','میز LCD|cat=tv'],
-    ['خدمات','طراحی سفارشی','اجرای پروژه','مشاوره']]
+    ['مدل','مدرن|cat=sofa&style=modern','مینیمال|cat=sofa&style=minimal','کلاسیک|cat=sofa&style=classic'],
+    ['مبل','مبل ۳ نفره|cat=sofa','مبل ۲ نفره|cat=sofa','مبل ۱ نفره|cat=sofa'],
+    ['میز','میز جلومبلی|cat=coffee','میز عسلی|cat=side']]
     ,bedroom:['COLLECTION / 02','Bedroom<br>Collection',
-    ['سرویس خواب','سرویس خواب|cat=bedroom','سرویس خواب نوجوان|cat=teen','سرویس خواب نوزاد|cat=baby','کمد لباس|cat=wardrobe'],
-    ['اتاق کودک','تخت کودک|cat=kidbed','کمد کودک|cat=kidwardrobe','دراور کودک|cat=kidchest','میز مطالعه کودک|cat=kidstudy'],
-    ['سفارش','طراحی اختصاصی','مشاوره','اندازه‌گیری']]
-    ,tables:['COLLECTION / 03','Tables<br>& Chairs',
-    ['میزها','میز ناهارخوری|cat=dining','میز کامپیوتر|cat=computer','میز تحریر|cat=writing','میز کنفرانس|cat=conference','میز پیشخوان|cat=counter'],
-    ['میزهای کوچک','میز جلومبلی|cat=coffee','میز عسلی|cat=side','میز دکوراتیو|cat=deco','میز تلفن|cat=phone'],
-    ['صندلی','صندلی ناهارخوری|cat=chair','صندلی چوبی|cat=woodchair','صندلی سفارشی']]
+    ['دونفره','تخت ۱۶۰|cat=bedroom','تخت ۱۸۰|cat=bedroom','تخت ۲۰۰|cat=bedroom'],
+    ['نوجوان','تخت ۹۰|cat=teen','تخت ۱۲۰|cat=teen'],
+    ['نوزاد','کمد|cat=baby','کمد ویترین|cat=baby','دراور|cat=baby','تخت|cat=baby','شلف|cat=baby','اتاق کودک|baby-collection.html'],
+    ['قطعات سرویس','میز آرایش|cat=bedroom','صندلی|cat=bedroom','پاتختی|cat=bedroom','پاف|cat=bedroom','قاب آینه|cat=bedroom','آینه قدی|cat=bedroom','دراور|cat=bedroom','تشک طبی فنری|cat=bedroom','تشک فنری|cat=bedroom']]
+    ,tables:['COLLECTION / 03','Tables',
+    ['انواع میز','میز ال‌سی‌دی|cat=tv','میز جلومبلی|cat=coffee','میز آرایش|cat=vanity','میز مدیریت|cat=manager','میز تحریر|cat=writing','میز کامپیوتر|cat=computer'],
+    ['میزهای دیگر','میز پیشخوان|cat=counter','میز لپ‌تاپ|cat=laptop','میز تلفن|cat=phone','میز عسلی|cat=side','میز بار|cat=bar']]
     ,interior:['MORE PRODUCTS','Architecture<br>of Living',
     ['کنسول و استند','کنسول|cat=console','جاکفشی|cat=shoe','دراور','کمد لباس|cat=wardrobe','کاور رادیاتور|cat=radiator','استند','صندلی چوبی|cat=woodchair','کتابخانه|cat=bookcase'],
     ['دکور و روشنایی','شلف','ساعت','آباژور'],
@@ -79,7 +79,7 @@ try {
     };function renderMega(key){const d=megaData[key]||megaData.products;document.getElementById('megaKicker').innerHTML=d[0];
     document.getElementById('megaTitle').innerHTML=d[1];
     ['megaCol1','megaCol2','megaCol3','megaCol4'].forEach((id,n)=>{const col=document.getElementById(id).parentElement;if(!d[n+2]){col.style.display='none';return}col.style.display='';document.getElementById(id+'Title').textContent=d[n+2][0];
-    document.getElementById(id).innerHTML=d[n+2].slice(1).map(x=>{const[t,q]=x.split('|');return `<a href="${q?'catalog.html?'+q:'custom-order.html'}">${t}</a>`}).join('')})}
+    document.getElementById(id).innerHTML=d[n+2].slice(1).map(x=>{const[t,q]=x.split('|');return `<a href="${!q?'custom-order.html':q.endsWith('.html')?q:'catalog.html?'+q}">${t}</a>`}).join('')})}
     /* ---- مگامنو: هاور روان (تأخیر کوتاه برای جلوگیری از پرش) + تعویض نرم محتوا ---- */
     let megaTimer=null,megaKey=null;
     const setActive=k=>megaButtons.forEach(b=>b.classList.toggle('active',b.dataset.mega===k));

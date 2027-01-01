@@ -12,7 +12,7 @@ try {
   const link = (p) => mgUrl('catalog-product.html?id=' + p.id);
   const list = () => S.known(KEY).slice(0, 3).map((id) => S.byId.get(id));
 
-  const pieces = (p) => S.rules(p).reduce((s, r) => s + (p.cat === 'dining' && r.id === 'chair' ? S.cat(p).capacity[0] : r.def), 0);
+  const pieces = (p) => S.rules(p).reduce((s, r) => s + (p.cat === 'dining' && r.id === 'chair' ? 6 : r.def), 0);
   const choices = (p) => S.cat(p).options || [];
   const variety = (p) => choices(p).reduce((s, k) => s + C.options[k].values.length, 0);
 

@@ -8,7 +8,7 @@ try {
 const vcCollections=[
     {number:'01',title:'جاکفشی',english:'ENTRYWAY COLLECTION',description:'جاکفشی‌های مدرن و سفارشی برای ورودی مرتب و چشم‌نواز، متناسب با فضای شما.',image:'./img/console.webp'},
     {number:'02',title:'کاور رادیاتور',english:'LIVING COLLECTION',description:'کاور رادیاتوز مدرن و لوکس برای ایجاد فضایی متفاوت، گرم و ماندگار.',image:'./img/coverradiator.webp'},
-    {number:'03',title:'میز و صندلی',english:'DINING COLLECTION',description:'میزهای غذاخوری، مدیریتی و سفارشی با تمرکز بر فرم، متریال و جزئیات.',image:'./img/chair.jpg'},
+    {number:'03',title:'صندلی چوبی',english:'DINING COLLECTION',description:'میزهای غذاخوری، مدیریتی و سفارشی با تمرکز بر فرم، متریال و جزئیات.',image:'./img/chair.jpg'},
     {number:'04',title:'کمد لباس',english:'CONSOLE COLLECTION',description:'کمد های لباس مینیمال و خاص برای کامل کردن هویت بصری فضای داخلی.',image:'./img/wardrobe.jpeg'},
     {number:'05',title:'کتابخانه',english:'INTERIOR DESIGN',description:'از ایده تا اجرا؛ طراحی فضاهای مسکونی و تجاری با نگاه یکپارچه.',image:'./img/library.jpeg'},
     {number:'06',title:'استند',english:'STAND COLLECTION',description:'استندهای سفارشی برای چیدن دکور، گلدان و وسایل دوست‌داشتنی شما.',image:'./img/sidetable.jpg'}

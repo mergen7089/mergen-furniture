@@ -71,7 +71,7 @@
   /* ===================== لیست محصولات و کالکشن‌ها ===================== */
   PAGES.catalog = function () {
     const q = new URLSearchParams(location.search);
-    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', s: '', sort: '', shown: 24, key: '', lo: null, hi: null };
+    const state = { view: q.get('view') || '', group: q.get('group') || '', cat: q.get('cat') || '', col: q.get('col') || '', style: q.get('style') || '', s: '', sort: '', shown: 24, key: '', lo: null, hi: null };
     if (state.cat && C.categories[state.cat]) state.group = C.categories[state.cat].group;
 
     const chip = (key, value, label, on) => `<button type="button" class="ct-chip" data-key="${key}" data-value="${value}" aria-pressed="${on}">${esc(label)}</button>`;
@@ -99,7 +99,7 @@
         : T('مدل را انتخاب کنید، قطعه‌ها را بچینید و درخواست ساخت بدهید.', 'Pick a model, choose your pieces and request a quote.');
       history.replaceState(null, '', location.pathname + (() => {
         const u = new URLSearchParams();
-        for (const k of ['view', 'col', state.cat ? 'cat' : 'group']) if (state[k]) u.set(k, state[k]);
+        for (const k of ['view', 'col', state.cat ? 'cat' : 'group', 'style']) if (state[k]) u.set(k, state[k]);
         return String(u) ? '?' + u : '';
       })());
       $('ctMore').hidden = true;
@@ -110,13 +110,14 @@
       $('ctGroups').innerHTML = chip('group', '', T('همه', 'All'), !state.group) + C.groups.map(([id, fa, en]) => chip('group', id, T(fa, en), state.group === id)).join('');
       const subs = Object.entries(C.categories).filter(([, v]) => v.group === state.group);
       $('ctCats').innerHTML = subs.length > 1 ? chip('cat', '', T('همه‌ی این بخش', 'All in section'), !state.cat) + subs.map(([k, v]) => chip('cat', k, L(v, 'plural'), state.cat === k)).join('') : '';
+      if (C.products.some((p) => p.cat === state.cat && p.style)) $('ctCats').innerHTML += chip('style', '', T('همه‌ی سبک‌ها', 'All styles'), !state.style) + C.styles.map(([id, fa, en]) => chip('style', id, T(fa, en), state.style === id)).join('');
       $('ctCol').value = state.col;
 
       const words = fold(state.s).split(/\s+/).filter(Boolean);
       const list = C.products.filter((p) =>
-        (!state.col || p.col === state.col) && (!state.cat || p.cat === state.cat) && (!state.group || cat(p).group === state.group) &&
+        (!state.col || p.col === state.col) && (!state.cat || p.cat === state.cat) && (!state.group || cat(p).group === state.group) && (!state.style || p.style === state.style) &&
         words.every((w) => fold(`${title(p)} ${L(col(p.col))} ${L(cat(p), 'plural')}`).includes(w)));
-      const key = [state.col, state.cat, state.group, state.s].join('|');
+      const key = [state.col, state.cat, state.group, state.style, state.s].join('|');
       if (key !== state.key) Object.assign(state, { key, lo: null, hi: null });
       priceBar(list);
       show(list);
@@ -186,6 +187,7 @@
       const { key, value } = b.dataset;
       state[key] = value;
       if (key === 'group') state.cat = '';
+      if (key !== 'style') state.style = '';
       state.shown = 24;
       render();
       $('ctFilters').querySelector(`[data-key="${key}"][data-value="${value}"]`)?.focus();
@@ -200,7 +202,7 @@
     const k = cat(p), c = col(p.col);
     const rules = mgStore.rules(p);
     const sel = {
-      capacity: k.capacity ? k.capacity[0] : 0,
+      capacity: k.capacity ? 6 : 0,
       opts: {},
       parts: Object.fromEntries(rules.map((r) => [r.id, {
         qty: r.def,

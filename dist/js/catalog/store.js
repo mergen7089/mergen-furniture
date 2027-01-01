@@ -23,7 +23,7 @@ const mgStore = (() => {
   };
   /* قیمت ترکیب پیش‌فرض */
   const price = (p) => rules(p).reduce((sum, r) => {
-    const qty = p.cat === 'dining' && r.id === 'chair' ? (r.def ? cat(p).capacity[0] : 0) : r.def;
+    const qty = p.cat === 'dining' && r.id === 'chair' ? (r.def ? 6 : 0) : r.def;
     return sum + (qty ? qty * partPrice(p, r, r.size ?? 0) : 0);
   }, 0);
 

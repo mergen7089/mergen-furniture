@@ -19833,7 +19833,7 @@ html:not(.dark) .nf nav a:hover {
     padding-block: 16px !important;
   }
   #slider01 .max-w-1400 > div:first-child {
-    margin-bottom: 0;
+    margin-bottom: clamp(0px, 3svh, 30px);
   }
   #slider01 h2 {
     font-size: clamp(28px, 5.4vh, 56px);
@@ -19846,7 +19846,7 @@ html:not(.dark) .nf nav a:hover {
     transform: scale(1.12);
   }
   #furnitureCarousel .furniture-card img {
-    height: clamp(150px, calc(100svh - 385px), 330px);
+    height: clamp(150px, calc(100svh - 430px), 330px);
   }
   #furnitureCarousel .furniture-info {
     padding: 12px 18px;
@@ -19859,7 +19859,7 @@ html:not(.dark) .nf nav a:hover {
     margin-top: 2px;
   }
   #furnitureCarousel .owl-nav {
-    margin-top: 12px;
+    margin-top: clamp(16px, 4svh, 40px);
   }
   #orbit-slider {
     min-height: 0;
