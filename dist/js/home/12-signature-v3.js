@@ -25,9 +25,12 @@ const v3Products=[
         t.className='thumb';t.innerHTML=`<img loading="lazy" decoding="async" src="${p.img}" alt="">`;
         t.addEventListener('click',()=>v3Select(i));v3Thumbs.appendChild(t)});
     function v3Wrap(n){return(n+v3Products.length)%v3Products.length}
-    function v3Position(){v3Cards.forEach((c,i)=>{let d=i-v3Current;
-        if(d>3)d-=v3Products.length;if(d<-3)d+=v3Products.length;
-        c.className='card '+(d===0?'pos0':d===1?'pos1':d===2?'pos2':d===3?'pos3':d===-1?'pos-1':d===-2?'pos-2':'posm3')+(d===0?' active':'')});
+    function v3Position(step){v3Cards.forEach((c,i)=>{const n=v3Products.length,d=(i-v3Current+n+3)%n-3;
+        const wrap=c.dataset.d!==undefined&&d-c.dataset.d!==-step;   // از این سر به آن سر: بی‌حرکت جابه‌جا و بعد محو-به-پیدا
+        if(wrap){c.style.transition='none';c.style.opacity='0'}
+        c.dataset.d=d;
+        c.className='card '+(d===0?'pos0':d===1?'pos1':d===2?'pos2':d===-1?'pos-1':d===-2?'pos-2':'posm3')+(d===0?' active':'');
+        if(wrap){void c.offsetWidth;c.style.transition='';c.style.opacity=''}});
         const v3name=v3Products[v3Current].title;   // کلمه‌ی آخر رنگی
         document.getElementById('v3title').innerHTML=(mgEN?mgT(v3name):v3name).replace(/\S+$/,'<span class="mg-hl">$&</span>');
         document.getElementById('v3desc').textContent=v3Products[v3Current].desc;
@@ -38,7 +41,7 @@ const v3Products=[
     if(d<-v3Products.length/2)d+=v3Products.length;v3Go(d)}
     function v3Go(step){if(v3Animating||step===0)return;
         v3Animating=true;v3Current=v3Wrap(v3Current+step);
-        v3Position();setTimeout(()=>v3Animating=false,1500)}
+        v3Position(step);setTimeout(()=>v3Animating=false,1500)}
     document.getElementById('next').onclick=()=>v3Go(1);
     document.getElementById('prev').onclick=()=>v3Go(-1);window.addEventListener('keydown',
     e=>{if(e.key==='ArrowRight')v3Go(1);if(e.key==='ArrowLeft')v3Go(-1)});

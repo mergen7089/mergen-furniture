@@ -42,7 +42,7 @@ try {
         function buildTrack(trackEl, items) {
             trackEl.innerHTML = tripled(items).map((it, i) => `
                 <article class="ms-card" data-i="${i}">
-                    <img src="${it.img}" alt="${it.title}" loading="eager" decoding="async">
+                    <img src="${it.img}" alt="${it.title}" loading="eager" decoding="sync">
                     <div class="ms-info">
                         <h3>${it.title}</h3>
                         <p>${it.desc}</p>
@@ -71,7 +71,11 @@ try {
         function render(trackEl, rowEl, idx, skipAnim = false) {
             if (skipAnim) trackEl.classList.add('ms-no-anim');
 
+            const focused = trackEl.querySelector('.ms-focused');
+            if (skipAnim && focused) focused.classList.remove('ms-focused');
+
             trackEl.querySelectorAll('.ms-card').forEach((card, i) => {
+                if (skipAnim && focused && i === idx) card.classList.add('ms-focused');
                 card.classList.remove('ms-center', 'ms-neighbor');
                 if (i === idx) card.classList.add('ms-center');
                 else if (i === idx - 1 || i === idx + 1) card.classList.add('ms-neighbor');
@@ -122,7 +126,7 @@ try {
                 }
                 /* بعد از پرش به کپی دیگر، کلاس فوکوس باید روی کارت وسط جدید هم بنشیند (علت چشمک زدن) */
                 if (focusedRow === rowKey) setFocus(rowKey);
-            }, 1000);
+            }, 1600);
         }
 
         function tick() {
@@ -134,12 +138,12 @@ try {
                 if (paused) return;
                 focusedRow = next;
                 setFocus(next);
-            }, 1000);
+            }, 1500);
         }
 
         function start() {
             clearInterval(timer);
-            timer = setInterval(tick, 2700);
+            timer = setInterval(tick, 3600);
         }
 
         scene.querySelectorAll('.ms-row').forEach(row => {

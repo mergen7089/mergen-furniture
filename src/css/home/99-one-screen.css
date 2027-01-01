@@ -6,7 +6,7 @@
   #slider01 .max-w-1400 > div:first-child { margin-bottom: 0; }
   #slider01 h2 { font-size: clamp(28px, 5.4vh, 56px); margin-top: 6px; }
   #furnitureCarousel .owl-stage-outer { padding: 30px 0; }
-  #furnitureCarousel .owl-item.center .furniture-card { transform: scale(1.12); }
+  #furnitureCarousel .owl-item.mg-on .furniture-card { transform: scale(1.12); }
   #furnitureCarousel .furniture-card img { height: clamp(150px, calc(100svh - 385px), 330px); }
   #furnitureCarousel .furniture-info { padding: 12px 18px; }
   #furnitureCarousel .furniture-info h3 { margin-top: 2px; }
