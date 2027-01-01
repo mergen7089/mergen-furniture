@@ -291,9 +291,7 @@ html:not(.dark) #meVisualTitle .me-product-word { color: #e34d35; }
 
 /* Growing Room: clear section kicker and brighter supporting labels */
 #mg-growing-room .mb-12 > div:first-child { color: #70d5ae !important; }
-#mg-growing-room .mb-12 > div:first-child > span:first-child { background: #70d5ae !important; }
 html:not(.dark) #mg-growing-room .mb-12 > div:first-child { color: #e34d35 !important; }
-html:not(.dark) #mg-growing-room .mb-12 > div:first-child > span:first-child { background: #e34d35 !important; }
 #mg-growing-room .text-white\/35,
 #mg-growing-room .text-white\/40 { color: rgba(255,255,255,.72) !important; }
 html:not(.dark) #mg-growing-room .text-white\/35,

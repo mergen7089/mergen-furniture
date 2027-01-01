@@ -1131,9 +1131,6 @@
   .h-80 {
     height: calc(var(--spacing) * 80);
   }
-  .h-\[1px\] {
-    height: 1px;
-  }
   .h-\[2px\] {
     height: 2px;
   }
@@ -1400,9 +1397,6 @@
   }
   .w-\[36px\] {
     width: 36px;
-  }
-  .w-\[40px\] {
-    width: 40px;
   }
   .w-\[42\%\] {
     width: 42%;
@@ -2587,9 +2581,6 @@
   }
   .bg-\(color\:--brand-green\) {
     background-color: var(--brand-green);
-  }
-  .bg-\(color\:--emerald\) {
-    background-color: var(--emerald);
   }
   .bg-\(color\:--surface\) {
     background-color: var(--surface);
@@ -5486,17 +5477,9 @@
     content: var(--tw-content);
     width: 22px;
   }
-  .before\:w-\[42px\]::before {
-    content: var(--tw-content);
-    width: 42px;
-  }
   .before\:flex-1::before {
     content: var(--tw-content);
     flex: 1;
-  }
-  .before\:bg-\(color\:--brand-green\)::before {
-    content: var(--tw-content);
-    background-color: var(--brand-green);
   }
   .before\:bg-\[rgba\(32\,217\,154\,\.35\)\]::before {
     content: var(--tw-content);
@@ -6617,9 +6600,6 @@
   .dark\:bg-\[\#050b09\]:where(.dark, .dark *) {
     background-color: #050b09;
   }
-  .dark\:bg-\[\#79D6AA\]:where(.dark, .dark *) {
-    background-color: #79D6AA;
-  }
   .dark\:bg-\[\#07100D\]:where(.dark, .dark *) {
     background-color: #07100D;
   }
@@ -6716,10 +6696,6 @@
       color: color-mix(in oklab, var(--color-white) 50%, transparent);
     }
   }
-  .dark\:before\:bg-\(color\:--accent\):where(.dark, .dark *)::before {
-    content: var(--tw-content);
-    background-color: var(--accent);
-  }
   .dark\:before\:text-\(color\:--accent\):where(.dark, .dark *)::before {
     content: var(--tw-content);
     color: var(--accent);
@@ -6792,9 +6768,6 @@
   }
   .light\:border-l-\(color\:--line\):where(html:not(.dark), html:not(.dark) *) {
     border-left-color: var(--line);
-  }
-  .light\:bg-\(color\:--accent2\):where(html:not(.dark), html:not(.dark) *) {
-    background-color: var(--accent2);
   }
   .light\:bg-\(color\:--bg\):where(html:not(.dark), html:not(.dark) *) {
     background-color: var(--bg);
@@ -7033,10 +7006,6 @@
   }
   .light\:placeholder\:text-\[\#929992\]:where(html:not(.dark), html:not(.dark) *)::placeholder {
     color: #929992;
-  }
-  .light\:before\:bg-\(color\:--accent2\):where(html:not(.dark), html:not(.dark) *)::before {
-    content: var(--tw-content);
-    background-color: var(--accent2);
   }
   .light\:before\:bg-\[\#5a3b24\]\!:where(html:not(.dark), html:not(.dark) *)::before {
     content: var(--tw-content);
@@ -10074,7 +10043,7 @@ html:not(.dark) .mg-hlayer small {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
 }
 #slider02 .ms-row-title {
   color: rgba(142, 232, 200, .48);
@@ -10092,29 +10061,14 @@ html:not(.dark) .mg-hlayer small {
 #slider02 .ms-row {
   position: relative;
   width: 100%;
-  height: 360px;
+  height: 400px;
   margin: 0 auto;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   display: flex;
   align-items: center;
   direction: ltr;
-}
-#slider02 .ms-row::before, #slider02 .ms-row::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 110px;
-  z-index: 8;
-  pointer-events: none;
-}
-#slider02 .ms-row::before {
-  left: 0;
-  background: linear-gradient(to left, transparent, #06100c 85%);
-}
-#slider02 .ms-row::after {
-  right: 0;
-  background: linear-gradient(to right, transparent, #06100c 85%);
 }
 #slider02 .ms-track {
   display: flex;
@@ -10190,23 +10144,19 @@ html:not(.dark) .mg-hlayer small {
   transform: translateY(0);
 }
 #slider02 .ms-card.ms-center.ms-focused {
-  box-shadow: 0 0 0 1.5px rgba(53, 217, 162, .42), 0 0 44px 8px rgba(32, 180, 134, .28), 0 22px 55px rgba(0, 0, 0, .72);
+  box-shadow: 0 0 0 1.5px rgba(53, 217, 162, .42), 0 0 18px 2px rgba(32, 180, 134, .3);
 }
 #slider02 .ms-scene::before {
   content: "";
   position: absolute;
-  inset: 22% 15%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(600px 400px at 20% 25%, rgba(32, 180, 134, .12), transparent 60%), radial-gradient(600px 400px at 80% 75%, rgba(20, 110, 78, .10), transparent 60%), radial-gradient(800px 500px at 50% 50%, rgba(53, 217, 162, .055), transparent 65%);
-  filter: blur(4px);
+  background: radial-gradient(closest-side, rgba(53, 217, 162, .09), transparent);
 }
 @media (max-width:900px) {
   #slider02 .ms-row {
     height: 400px;
-  }
-  #slider02 .ms-row::before, #slider02 .ms-row::after {
-    width: 80px;
   }
 }
 @media (max-width:600px) {
@@ -10230,9 +10180,6 @@ html:not(.dark) .mg-hlayer small {
   #slider02 .ms-card.ms-neighbor {
     transform: scale(.76);
   }
-  #slider02 .ms-row::before, #slider02 .ms-row::after {
-    width: 60px;
-  }
 }
 html:not(.dark) #slider02.ms-slider02 {
   background: radial-gradient(ellipse at 50% 0%, #E9F5F1 0%, transparent 48%), radial-gradient(ellipse at 15% 100%, #FFF1DA 0%, transparent 50%), radial-gradient(ellipse at 85% 100%, #FDEAF0 0%, transparent 45%), var(--bg);
@@ -10243,12 +10190,6 @@ html:not(.dark) #slider02 .ms-row-title {
 }
 html:not(.dark) #slider02 .ms-row-title.focused {
   color: var(--accent2);
-}
-html:not(.dark) #slider02 .ms-row::before {
-  background: linear-gradient(to left, transparent, var(--bg) 85%);
-}
-html:not(.dark) #slider02 .ms-row::after {
-  background: linear-gradient(to right, transparent, var(--bg) 85%);
 }
 html:not(.dark) #slider02 .ms-card {
   background: #fff;
@@ -10272,10 +10213,10 @@ html:not(.dark) #slider02 .ms-info p {
   color: var(--ink-soft);
 }
 html:not(.dark) #slider02 .ms-card.ms-center.ms-focused {
-  box-shadow: 0 0 0 1.5px rgba(255,106,77,.45), 0 0 40px 6px rgba(255,106,77,.2), 0 18px 45px rgba(36,28,21,.18);
+  box-shadow: 0 0 0 1.5px rgba(255,106,77,.45), 0 0 18px 2px rgba(255,106,77,.25);
 }
 html:not(.dark) #slider02 .ms-scene::before {
-  background: radial-gradient(600px 400px at 20% 25%, rgba(255,182,39,.16), transparent 60%), radial-gradient(600px 400px at 80% 75%, rgba(14,168,147,.13), transparent 60%), radial-gradient(800px 500px at 50% 50%, rgba(255,106,77,.08), transparent 65%);
+  background: radial-gradient(closest-side, rgba(255,182,39,.14), transparent);
 }
 html:not(.dark) #slider02 .ms-row-title {
   color: rgba(74,44,23,.55);
@@ -15148,14 +15089,8 @@ html:not(.dark) #meVisualTitle .me-product-word {
 #mg-growing-room .mb-12 > div:first-child {
   color: #70d5ae !important;
 }
-#mg-growing-room .mb-12 > div:first-child > span:first-child {
-  background: #70d5ae !important;
-}
 html:not(.dark) #mg-growing-room .mb-12 > div:first-child {
   color: #e34d35 !important;
-}
-html:not(.dark) #mg-growing-room .mb-12 > div:first-child > span:first-child {
-  background: #e34d35 !important;
 }
 #mg-growing-room .text-white\/35, #mg-growing-room .text-white\/40 {
   color: rgba(255,255,255,.72) !important;
@@ -20032,34 +19967,42 @@ html:not(.dark) .nf nav a:hover {
     width: 100%;
   }
   #mg-growing-room {
-    padding-block: 16px !important;
+    padding-block: 10px 16px !important;
+    justify-content: flex-start;
   }
   #mg-growing-room > .relative > div:first-child {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
   #mg-growing-room .grid.items-center {
     column-gap: 48px;
     row-gap: 0;
   }
+  #mg-growing-room .grid.items-center > .order-1 {
+    align-self: start;
+  }
+  #mg-growing-room .grid.items-center > .order-1 > span:first-child {
+    margin-bottom: 4px;
+  }
   #mg-growing-room h2 {
-    font-size: clamp(28px, 6vh, 62px);
+    font-size: clamp(28px, 5.4vh, 56px);
     line-height: 1.25;
   }
   #mg-growing-room h2 + p {
-    margin-top: 10px;
-    line-height: 1.9;
+    margin-top: clamp(10px, 2.4svh, 24px);
+    line-height: 2;
   }
   #mgGrowTimeline {
-    margin-top: 20px;
+    margin-top: clamp(20px, 4.6svh, 48px);
   }
   #mgGrowTeaser {
-    margin-top: 10px;
+    margin-top: clamp(12px, 3svh, 30px);
     min-height: 0;
-    padding-block: 6px;
+    padding-block: 8px;
   }
   #mgGrowTimeline ~ a {
-    margin-top: 8px;
+    margin-top: clamp(10px, 2.6svh, 26px);
     padding-block: 8px;
+    margin-inline-start: 72px;
   }
   #mgGrowVisual {
     height: clamp(360px, calc(var(--vp) - 100px), 680px);
