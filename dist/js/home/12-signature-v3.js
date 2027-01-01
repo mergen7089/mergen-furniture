@@ -38,7 +38,7 @@ const v3Products=[
     if(d<-v3Products.length/2)d+=v3Products.length;v3Go(d)}
     function v3Go(step){if(v3Animating||step===0)return;
         v3Animating=true;v3Current=v3Wrap(v3Current+step);
-        v3Position();setTimeout(()=>v3Animating=false,870)}
+        v3Position();setTimeout(()=>v3Animating=false,1100)}
     document.getElementById('next').onclick=()=>v3Go(1);
     document.getElementById('prev').onclick=()=>v3Go(-1);window.addEventListener('keydown',
     e=>{if(e.key==='ArrowRight')v3Go(1);if(e.key==='ArrowLeft')v3Go(-1)});

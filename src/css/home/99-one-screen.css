@@ -49,7 +49,7 @@
   #slider03 .custom-card > div { padding: 12px 18px; }
   #slider03 .custom-card h3 { font-size: 20px; margin-block: 2px; }
   #slider03 .custom-card p { line-height: 1.8; }
-  #slider03 .custom-carousel .owl-nav { margin-top: 22px; }
+  #slider03 .custom-carousel .owl-nav { margin-top: 22px; position: relative; top: 12px; }
 
   /* سیگنیچر */
   #mergen-v3 { min-height: 600px; height: var(--vp); padding-block: 0; }
@@ -57,9 +57,9 @@
   #mergen-v3 .v3-intro { top: 56px; }
   #mergen-v3 .v3-intro h2 { font-size: clamp(26px, 4.6vh, 39px); margin-top: 2px; }
   #mergen-v3 .v3-intro p { margin: 0; }
-  #mergen-v3 .stage-wrap { top: 126px; height: calc(100% - 242px); }
+  #mergen-v3 .stage-wrap { top: 114px; height: calc(100% - 242px); }
   #mergen-v3 .carousel { top: 0; height: 100%; }
-  #mergen-v3 .details { bottom: 32px; padding-inline: 90px; }
+  #mergen-v3 .details { bottom: 48px; padding-inline: 90px; }
   #mergen-v3 .drag-hint { display: none; }
 
   /* محتوا وسط صفحه */
