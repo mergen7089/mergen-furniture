@@ -5,13 +5,13 @@
   #slider01 { padding-block: 16px !important; }
   #slider01 .max-w-1400 > div:first-child { margin-bottom: 0; }
   #slider01 h2 { font-size: clamp(28px, 5.4vh, 56px); margin-top: 6px; }
-  #furnitureCarousel .owl-stage-outer { padding: 30px 0 22px; }
+  #furnitureCarousel .owl-stage-outer { padding: 30px 0; }
   #furnitureCarousel .owl-item.center .furniture-card { transform: scale(1.12); }
   #furnitureCarousel .furniture-card img { height: clamp(150px, calc(100svh - 385px), 330px); }
   #furnitureCarousel .furniture-info { padding: 12px 18px; }
   #furnitureCarousel .furniture-info h3 { margin-top: 2px; }
   #furnitureCarousel .furniture-info p { line-height: 1.8; margin-top: 2px; }
-  #furnitureCarousel .owl-nav { margin-top: 0; }
+  #furnitureCarousel .owl-nav { margin-top: 12px; }
 
   #orbit-slider { min-height: 0; padding: 18px 5vw !important; }
   #orbit-slider .mg-orbit-head { margin-bottom: 12px; }
@@ -43,13 +43,13 @@
   #tabs [class*="group/me-visual"] { min-height: 0; height: clamp(300px, calc(var(--vp) - 220px), 640px); }
 
   #slider03 { padding-block: 16px !important; }
-  #slider03 > .max-w-1400 > div:first-child { margin-bottom: 14px; }
+  #slider03 > .max-w-1400 > div:first-child { margin-bottom: 28px; }
   #slider03 h2 { font-size: clamp(28px, 5.4vh, 56px); margin-top: 4px; }
   #slider03 .custom-card img { height: clamp(170px, calc(100svh - 350px), 400px); }
   #slider03 .custom-card > div { padding: 12px 18px; }
   #slider03 .custom-card h3 { font-size: 20px; margin-block: 2px; }
   #slider03 .custom-card p { line-height: 1.8; }
-  #slider03 .custom-carousel .owl-nav { margin-top: 8px; }
+  #slider03 .custom-carousel .owl-nav { margin-top: 22px; }
 
   /* سیگنیچر */
   #mergen-v3 { min-height: 600px; height: var(--vp); padding-block: 0; }
@@ -57,9 +57,9 @@
   #mergen-v3 .v3-intro { top: 56px; }
   #mergen-v3 .v3-intro h2 { font-size: clamp(26px, 4.6vh, 39px); margin-top: 2px; }
   #mergen-v3 .v3-intro p { margin: 0; }
-  #mergen-v3 .stage-wrap { top: 140px; height: calc(100% - 232px); }
+  #mergen-v3 .stage-wrap { top: 126px; height: calc(100% - 242px); }
   #mergen-v3 .carousel { top: 0; height: 100%; }
-  #mergen-v3 .details { bottom: 8px; padding-inline: 90px; }
+  #mergen-v3 .details { bottom: 32px; padding-inline: 90px; }
   #mergen-v3 .drag-hint { display: none; }
 
   /* محتوا وسط صفحه */

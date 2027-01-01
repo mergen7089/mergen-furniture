@@ -13994,7 +13994,7 @@ html:not(.dark) .mgc-card {
   bottom: 0;
   width: 50%;
 }
-.mg-page, .mg-leaf b {
+.mg-page, .mg-leaf > b {
   background: #fdfbf6 no-repeat;
   background-size: 200% 100%;
 }
@@ -14025,13 +14025,13 @@ html:not(.dark) .mgc-card {
 .mg-leaf.r {
   transform-origin: left center;
 }
-.mg-leaf b {
+.mg-leaf > b {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
   box-shadow: 0 0 30px rgba(0, 0, 0, .25);
 }
-.mg-leaf b + b {
+.mg-leaf > b + b {
   transform: rotateY(180deg);
 }
 .mg-cover, .mg-leaf b.mg-face-cover {
@@ -19790,7 +19790,7 @@ html:not(.dark) .nf nav a:hover {
     margin-top: 6px;
   }
   #furnitureCarousel .owl-stage-outer {
-    padding: 30px 0 22px;
+    padding: 30px 0;
   }
   #furnitureCarousel .owl-item.center .furniture-card {
     transform: scale(1.12);
@@ -19809,7 +19809,7 @@ html:not(.dark) .nf nav a:hover {
     margin-top: 2px;
   }
   #furnitureCarousel .owl-nav {
-    margin-top: 0;
+    margin-top: 12px;
   }
   #orbit-slider {
     min-height: 0;
@@ -19904,7 +19904,7 @@ html:not(.dark) .nf nav a:hover {
     padding-block: 16px !important;
   }
   #slider03 > .max-w-1400 > div:first-child {
-    margin-bottom: 14px;
+    margin-bottom: 28px;
   }
   #slider03 h2 {
     font-size: clamp(28px, 5.4vh, 56px);
@@ -19924,7 +19924,7 @@ html:not(.dark) .nf nav a:hover {
     line-height: 1.8;
   }
   #slider03 .custom-carousel .owl-nav {
-    margin-top: 8px;
+    margin-top: 22px;
   }
   #mergen-v3 {
     min-height: 600px;
@@ -19946,15 +19946,15 @@ html:not(.dark) .nf nav a:hover {
     margin: 0;
   }
   #mergen-v3 .stage-wrap {
-    top: 140px;
-    height: calc(100% - 232px);
+    top: 126px;
+    height: calc(100% - 242px);
   }
   #mergen-v3 .carousel {
     top: 0;
     height: 100%;
   }
   #mergen-v3 .details {
-    bottom: 8px;
+    bottom: 32px;
     padding-inline: 90px;
   }
   #mergen-v3 .drag-hint {

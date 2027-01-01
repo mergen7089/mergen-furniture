@@ -80,7 +80,7 @@
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-[18px]">
                     <h3 class="m-0 text-[17px] font-light light:text-(color:--ink)">یک پروژه جدید در ذهن دارید؟</h3>
-                    <a href="${H}#guide" class="text-[13px] text-(color:--accent) no-underline">شروع یک پروژه <b>↙</b></a>
+                    <a href="custom-order.html" class="text-[13px] text-(color:--accent) no-underline">شروع یک پروژه <b>↙</b></a>
                 </div>
                 <div class="border-t border-(color:--line) pt-[30px]">
                     <!-- نقشه + کارت‌های تماس -->
