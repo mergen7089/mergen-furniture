@@ -10,7 +10,6 @@ function updateLayers(){const vh=innerHeight;
         let p=next?Math.max(0,Math.min(1,(vh-next.getBoundingClientRect().top)/vh)):0;
         let outgoing=p>0&&p<1;s.style.transform=`scale(${1-p*.055})`;
         s.style.opacity=1-p*.88;
-        s.style.filter=`blur(${p*2.8}px)`;
         s.classList.toggle('outgoing',outgoing);
         s.classList.toggle('is-current',p<.05);
         const bg=s.querySelector('.layer-bg');

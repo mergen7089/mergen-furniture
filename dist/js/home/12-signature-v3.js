@@ -28,7 +28,8 @@ const v3Products=[
     function v3Position(){v3Cards.forEach((c,i)=>{let d=i-v3Current;
         if(d>3)d-=v3Products.length;if(d<-3)d+=v3Products.length;
         c.className='card '+(d===0?'pos0':d===1?'pos1':d===2?'pos2':d===3?'pos3':d===-1?'pos-1':d===-2?'pos-2':'posm3')+(d===0?' active':'')});
-        document.getElementById('v3title').textContent=v3Products[v3Current].title;
+        const v3name=v3Products[v3Current].title;   // کلمه‌ی آخر رنگی
+        document.getElementById('v3title').innerHTML=(mgEN?mgT(v3name):v3name).replace(/\S+$/,'<span class="mg-hl">$&</span>');
         document.getElementById('v3desc').textContent=v3Products[v3Current].desc;
         document.getElementById('v3counter').textContent=String(v3Current+1).padStart(2,'0');
         document.getElementById('v3progress').style.width=((v3Current+1)/v3Products.length*100)+'%';

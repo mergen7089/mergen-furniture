@@ -36,6 +36,8 @@
 </tr>
 @endforeach
 </table>
+<h2>پیام‌های پشتیبانی</h2>
+<table>@foreach ($messages as $m)<tr><td>{{ $m->phone }}</td><td class="d">{{ $m->message }}</td><td dir="ltr">{{ $m->created_at }}</td></tr>@endforeach</table>
 <h2>کاربران</h2>
 <table>@foreach ($users as $u)<tr><td>{{ $u->name }}</td><td>{{ $u->phone }}</td><td>{{ $u->email }}</td></tr>@endforeach</table>
 <h2>خبرنامه</h2>

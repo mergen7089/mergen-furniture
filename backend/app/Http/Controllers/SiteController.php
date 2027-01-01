@@ -217,6 +217,14 @@ class SiteController extends Controller
         return back();
     }
 
+    public function message(Request $r)
+    {
+        $d = $this->input($r, ['phone' => self::PHONE, 'message' => 'required|string|max:1000']);
+        DB::table('messages')->insert([...$d, 'created_at' => now(), 'updated_at' => now()]);
+
+        return ['ok' => true];
+    }
+
     public function subscribe(Request $r)
     {
         $d = $this->input($r, ['phone' => self::PHONE, 'email' => 'required|email|max:255']);
@@ -234,6 +242,7 @@ class SiteController extends Controller
             'orders' => DB::table('orders')->latest('id')->paginate(50),
             'users' => User::latest('id')->limit(100)->get(),
             'subscribers' => DB::table('subscribers')->latest('id')->limit(100)->get(),
+            'messages' => DB::table('messages')->latest('id')->limit(200)->get(),
             'surveys' => DB::table('surveys')->latest('id')->limit(200)->get(),
         ])->withHeaders(['X-Frame-Options' => 'DENY', 'X-Content-Type-Options' => 'nosniff']);
     }

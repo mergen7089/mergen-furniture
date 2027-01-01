@@ -154,3 +154,10 @@ html:not(.dark) .mg-hlayer small {
   }
 }
 
+
+.mg-hlayer-head { position: absolute; z-index: 2; top: 84px; inset-inline-start: 7vw; pointer-events: none; }
+.mg-hlayer-head small { font-size: 10px; letter-spacing: .24em; color: var(--accent); }
+.mg-hlayer-head h2 { margin-top: 6px; font-size: clamp(24px, 3.4vw, 46px); font-weight: 300; line-height: 1.5; }
+.mg-hlayer-sticky { padding-top: 150px; }
+.mg-hlayer-sticky .mg-hlayer { height: min(62svh, 600px); min-height: 320px; }
+@media (max-width: 700px) { .mg-hlayer-head { position: static; padding: 40px 20px 0; } .mg-hlayer-sticky { display: block; padding-top: 0; } }

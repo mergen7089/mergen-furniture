@@ -19,6 +19,11 @@ try {
      supBtn.addEventListener('click',()=>supToggle(!supPanel.classList.contains('open')));
      supClose&&supClose.addEventListener('click',()=>supToggle(false));
      document.addEventListener('click',e=>{if(supPanel.classList.contains('open')&&!supPanel.contains(e.target)&&!supBtn.contains(e.target))supToggle(false);});}
+    document.getElementById('supportForm')?.addEventListener('submit',async e=>{
+     e.preventDefault();const f=e.target,b=f.querySelector('button'),out=f.querySelector('p');b.disabled=true;out.textContent='';
+     try{await mgApi('message',{phone:f.phone.value,message:f.message.value});f.reset();out.textContent=mgEN?'Sent — we will call you.':'پیام رسید؛ با شما تماس می‌گیریم.';}
+     catch(err){out.textContent=err.message;}
+     b.disabled=false;});
     document.querySelectorAll('[data-theme-set]').forEach(btn=>btn.addEventListener('click',()=>setTheme(btn.dataset.themeSet)));
     const sticky=document.getElementById('sticky');
     /* هدر چسبان: موقع اسکرول همراه صفحه بیرون می‌رود و وقتی ایستادی نرم از بالا برمی‌گردد */
@@ -132,15 +137,21 @@ try {
 SHARED.push(function () {
     if (!matchMedia('(min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
     let last = scrollY, down = false, held = false, timer, done;
+    /* در صفحه‌ی اصلی همان موتور اسکرول نرم حرکت می‌دهد تا دو حرکت با هم نجنگند */
+    const move = (d) => window.mgLenis ? mgLenis.scrollTo(scrollY + d, { duration: .9 }) : scrollBy({ top: d, behavior: 'smooth' });
     const snap = () => {
-        if (held || !down || document.documentElement.style.overflow === 'hidden') return;
+        if (!byUser || held || !down || document.documentElement.style.overflow === 'hidden') return;
         // اگر از سکشنِ چسبیده باز رو به پایین برود، سکشن بعدی زیر هدر می‌آید؛ پس گیر نمی‌کند
         if (done && done.getBoundingClientRect().bottom > innerHeight + 2) done = null;
         for (const s of document.querySelectorAll('section')) {
             const r = s.getBoundingClientRect(), gap = innerHeight - r.bottom;
-            if (r.height >= innerHeight * .7 && gap > 2 && gap < innerHeight / 2) { const again = s === done; done = s; scrollBy({ top: again ? r.bottom - document.getElementById('sticky').offsetHeight : -gap, behavior: 'smooth' }); return; }
+            if (r.height >= innerHeight * (window.mgLenis ? .45 : .7) && gap > 2 && gap < innerHeight / 2) { const again = s === done; done = s; move(again ? r.bottom - document.getElementById('sticky').offsetHeight : -gap); return; }
         }
     };
+    /* فقط بعد از اسکرول خود کاربر؛ تا حرکت دکمه‌ها (مثلاً رفتن به نقشه) وسط راه قطع نشود */
+    let byUser = false;
+    for (const e of ['wheel', 'keydown']) addEventListener(e, () => { byUser = true; }, { passive: true });
+    addEventListener('click', () => { byUser = false; });
     const later = () => { clearTimeout(timer); timer = setTimeout(snap, 220); };
     addEventListener('scroll', () => { if (scrollY !== last) down = scrollY > last; last = scrollY; later(); }, { passive: true });
     addEventListener('pointerdown', () => { held = true; });

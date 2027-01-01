@@ -328,4 +328,4 @@ html:not(.dark) .theme-seg [data-theme-set="light"] { display: none; }
   #sticky .hdr-icons { gap: 2px; }
 }
 /* صفحه‌ی کوتاه: همه‌ی گزینه‌های منوی کشویی دیده شوند */
-@media (max-height: 850px) { #sideMenu .c-side-link { padding-block: 5px; font-size: 15px; } }
+@media (max-height: 850px) { #sideMenu .c-side-link { padding-block: 5px; } }

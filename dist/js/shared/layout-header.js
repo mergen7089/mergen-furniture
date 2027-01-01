@@ -23,7 +23,6 @@
                     <button class="mega-nav c-mega-nav" data-mega="products">سرویس ناهارخوری</button>
                     <button class="mega-nav c-mega-nav" data-mega="tables">انواع میز</button>
                     <button class="mega-nav c-mega-nav" data-mega="interior">کنسول و استند</button>
-                    <a href="${H}#collection" class="c-mega-nav">محصولات سفارشی</a>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr] mx900:hidden">
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -119,7 +118,6 @@
                     <a href="catalog.html?group=dining" class="c-sticky-link">سرویس ناهارخوری</a>
                     <a href="catalog.html?group=tables" class="c-sticky-link">انواع میز</a>
                     <a href="catalog.html?group=storage" class="c-sticky-link">کنسول و جاکفشی</a>
-                    <a href="${H}#faq" class="c-sticky-link">محصولات سفارشی</a>
                 </nav>
                 <div class="hdr-icons gap-[20px] flex items-center [direction:ltr]">
                     <button data-search class="c-button"><i class="fa-solid fa-magnifying-glass"></i></button>

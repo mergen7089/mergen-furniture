@@ -2,6 +2,12 @@
    کلید = متن فارسی؛ هر عدد در کلید {n} است. برای اصلاح یک ترجمه، مقدار سمت راست را عوض کنید. */
 (() => {
 const D = {
+  "علاقه‌مندی": "Wishlist",
+  "پیام شما…": "Your message…",
+  "پیام شما": "Your message",
+  "ارسال پیام": "Send message",
+  "کاتالوگ محصولات": "Product catalogue",
+  "گنبدکاووس": "Gonbad-e Kavus",
   "نظرسنجی": "Survey",
   "خانه‌ی شما، به روایت خودتان": "Your home, in your words",
   "پنج پرسش کوتاه؛ سلیقه‌ی شما مسیر طراحی‌های بعدی مرگن را می‌سازد.": "Five short questions; your taste shapes what Mergen designs next.",

@@ -3,10 +3,9 @@
 .mg-book-copy small { letter-spacing: .2em; font-size: 11px; color: var(--accent); }
 .mg-book-copy h2 { font-size: clamp(28px, 3vw, 46px); line-height: 1.5; margin: 10px 0; }
 .mg-book-copy p { line-height: 2; opacity: .75; margin-bottom: 26px; }
-.mg-book-btn { display: inline-block; padding: 14px 30px; border-radius: 99px; border: 1px solid var(--accent); background: linear-gradient(var(--accent), var(--accent)) right / 100% 100% no-repeat; color: #fff; cursor: pointer; transition: transform .35s, background-color .35s, box-shadow .35s; }
-.mg-book-btn:hover { transform: translateY(-3px); background-image: linear-gradient(color-mix(in srgb, var(--accent) 72%, #000), color-mix(in srgb, var(--accent) 72%, #000)); box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 35%, transparent); }
 .mg-book-wrap { width: 100%; max-width: 900px; margin-inline: auto; }
-.mg-book-3d { position: relative; direction: ltr; aspect-ratio: 16 / 9; perspective: 2200px; touch-action: pan-y; user-select: none; cursor: grab; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .35)); }
+.mg-book-3d { position: relative; direction: ltr; aspect-ratio: 16 / 9; perspective: 2200px; touch-action: pan-y; user-select: none; cursor: grab; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .35)); transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.mg-book-3d.closed { filter: none; }
 .mg-book-3d:active { cursor: grabbing; }
 .mg-page, .mg-leaf { position: absolute; top: 0; bottom: 0; width: 50%; }
 .mg-page, .mg-leaf b { background: #fdfbf6 no-repeat; background-size: 200% 100%; }
@@ -20,16 +19,19 @@
 .mg-leaf.r { transform-origin: left center; }
 .mg-leaf b { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 0 30px rgba(0, 0, 0, .25); }
 .mg-leaf b + b { transform: rotateY(180deg); }
-.mg-cover { position: absolute; z-index: 3; top: 0; bottom: 0; left: 25%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 4px 14px 14px 4px; background: linear-gradient(135deg, #1f4a3a, #0c241b); color: #e9c47b; box-shadow: inset 14px 0 0 rgba(0, 0, 0, .25), inset 0 0 0 10px transparent, 7px 7px 0 #d8d0bf; visibility: hidden; opacity: 0; transform: rotateY(-75deg); transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .5s, visibility .9s; }
-.mg-cover img { width: 30%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid #e9c47b; }
-.mg-cover strong { font: 700 clamp(24px, 3.4vw, 46px)/1.2 Arial; letter-spacing: 6px; }
-.mg-cover span { font: 13px Arial; letter-spacing: 6px; }
-.mg-book-3d.closed { filter: none; }
-.mg-book-3d.closed .mg-page { visibility: hidden; }
-.mg-book-3d.closed .mg-cover { visibility: visible; opacity: 1; transform: none; }
+.mg-cover, .mg-leaf b.mg-face-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(135deg, #1f4a3a, #0c241b); color: #e9c47b; border-radius: 14px 4px 4px 14px; }
+.mg-cover { position: absolute; z-index: 1; top: 0; bottom: 0; width: 50%; box-shadow: inset -14px 0 0 rgba(0, 0, 0, .25), -7px 7px 0 #d8d0bf; visibility: hidden; }
+.mg-cover.on { visibility: visible; }
+.mg-cover-back { border-radius: 4px 14px 14px 4px; box-shadow: inset 14px 0 0 rgba(0, 0, 0, .25), 7px 7px 0 #d8d0bf; }
+.mg-leaf b.mg-face-end { border-radius: 4px 14px 14px 4px; }
+:is(.mg-cover, .mg-face-cover) em { font-style: normal; font-size: 13px; opacity: .85; }
+:is(.mg-cover, .mg-face-cover) b { font: 700 15px/1.6 Arial; letter-spacing: 2px; }
+:is(.mg-cover, .mg-face-cover) img { width: 30%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid #e9c47b; }
+:is(.mg-cover, .mg-face-cover) strong { font: 700 clamp(24px, 3.4vw, 46px)/1.2 Arial; letter-spacing: 6px; }
+:is(.mg-cover, .mg-face-cover) span { font: 13px Arial; letter-spacing: 6px; }
 .mg-book-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 18px; direction: rtl; }
 html[dir="ltr"] .mg-book-nav { direction: ltr; }
 .mg-book-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: none; color: inherit; font-size: 22px; transition: .3s; }
 .mg-book-nav button:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 900px) { .mg-book { grid-template-columns: minmax(0, 1fr); text-align: center; } }
-@media (prefers-reduced-motion: reduce) { .mg-cover { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mg-book-3d { transition: none; } }

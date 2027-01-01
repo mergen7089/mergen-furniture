@@ -17,20 +17,39 @@ const leaf = book.querySelector('.mg-leaf'), [front, back] = leaf.children;
 const other = (s) => (s === 'l' ? 'r' : 'l');
 /* هر عکس روی دو صفحه پخش است: نیمه‌ی چپ و نیمه‌ی راست */
 const paint = (el, i, side) => { el.style.backgroundImage = `url("img/${PHOTOS[i]}")`; el.style.backgroundPosition = side === 'l' ? 'left center' : 'right center'; };
-let i = 0, turn = null;                       // i === N یعنی کتاب بسته است
+/* i: ‎-1 جلد رو (پیش‌فرض) · 0…N-1 صفحه‌ها · N جلد پشت. هر جلد روی همان نیمه‌ای می‌ماند که ورق رویش می‌نشیند */
+let i = -1, turn = null;
+const front1 = mgEN ? 'r' : 'l', isCover = (k) => k < 0 || k >= N;
+const covers = [book.querySelector('.mg-cover-front'), book.querySelector('.mg-cover-back')];
+/* محتوای یک نیمه برای وضعیت k؛ اگر کتاب بسته است و این نیمه خالی، false */
+const fill = (el, k, side) => {
+    const cover = isCover(k) ? covers[k < 0 ? 0 : 1] : null;
+    el.innerHTML = cover ? cover.innerHTML : '';
+    el.classList.toggle('mg-face-cover', !!cover);
+    el.classList.toggle('mg-face-end', k >= N);
+    if (cover) el.style.backgroundImage = ''; else paint(el, k, side);
+};
+const has = (k, side) => !isCover(k) || side === (k < 0 ? front1 : other(front1));
+const half = (k, side) => { page[side].style.visibility = has(k, side) && !isCover(k) ? '' : 'hidden'; if (!isCover(k)) paint(page[side], k, side); };
+/* کتاب بسته وسط قاب می‌نشیند */
+const center = (k) => { book.style.transform = isCover(k) ? `translateX(${(k < 0 ? front1 : other(front1)) === 'l' ? 25 : -25}%)` : ''; };
 
 const show = () => {
-    book.classList.toggle('closed', i === N);
+    book.classList.toggle('closed', isCover(i));
     leaf.hidden = true;
-    if (i < N) { paint(page.l, i, 'l'); paint(page.r, i, 'r'); new Image().src = 'img/' + PHOTOS[(i + 1) % N]; }
-    document.getElementById('bookNo').textContent = i === N ? (mgEN ? 'Cover' : 'جلد') : `${i + 1} / ${N}`;
+    half(i, 'l'); half(i, 'r'); center(i);
+    covers.forEach((c, n) => { c.style.left = (n ? other(front1) : front1) === 'l' ? '0' : '50%'; c.classList.toggle('on', i === (n ? N : -1)); });
+    if (i < N) new Image().src = 'img/' + PHOTOS[(i + 1) % N];
+    document.getElementById('bookNo').textContent = i < 0 ? (mgEN ? 'Cover' : 'جلد') : i === N ? (mgEN ? 'Back cover' : 'پشت جلد') : `${i + 1} / ${N}`;
 };
 /* کتاب فارسی: برگ بعد با کشیدن صفحه‌ی چپ به راست (در انگلیسی برعکس) */
 const start = (dir) => {
     const to = i + dir;
-    if (i === N || to < 0 || to === N) { i = i === N ? (dir > 0 ? 0 : N - 1) : N; show(); return null; }   // از هر دو سر بسته می‌شود
+    if (to < -1 || to > N) return null;
     const side = (dir > 0) !== mgEN ? 'l' : 'r';
-    paint(front, i, side); paint(back, to, other(side)); paint(page[side], to, side);
+    fill(front, i, side); fill(back, to, other(side)); half(to, side); half(i, other(side));
+    covers.forEach((c) => c.classList.remove('on'));
+    center(to);
     leaf.className = 'mg-leaf ' + side; leaf.hidden = false;
     return { to, sign: side === 'l' ? 1 : -1, p: 0 };
 };
@@ -69,7 +88,7 @@ const up = (e) => {
     if (!drag) return;
     const d = drag; drag = null;
     if (turn) finish(turn, turn.p > .2);
-    else if (e.type === 'pointerup') flip((d.side === 'l') !== mgEN ? 1 : -1);   // کلیک ساده هم ورق می‌زند
+    else if (e.type === 'pointerup') flip(i < 0 ? 1 : i === N ? -1 : (d.side === 'l') !== mgEN ? 1 : -1);   // کلیک ساده هم ورق می‌زند
 };
 book.addEventListener('pointerup', up);
 book.addEventListener('pointercancel', up);

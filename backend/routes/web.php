@@ -18,6 +18,7 @@ Route::prefix('api')->middleware('auth.session')->group(function () {
     Route::post('reset', [C::class, 'reset'])->middleware('throttle:10,10,reset');
     Route::post('orders', [C::class, 'order'])->middleware(['throttle:5,1,orders', 'throttle:20,1440,orders-day']);
     Route::post('survey', [C::class, 'survey'])->middleware(['throttle:5,1,survey', 'throttle:10,1440,survey-day']);
+    Route::post('message', [C::class, 'message'])->middleware(['throttle:3,1,message', 'throttle:10,1440,message-day']);
     Route::post('subscribe', [C::class, 'subscribe'])->middleware('throttle:5,1,subscribe');
 });
 

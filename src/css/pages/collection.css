@@ -1,7 +1,7 @@
 /* صفحه‌ی کالکشن، هم‌زبان با بقیه‌ی سایت: زمینه‌ی تم، عنوان سریف رنگی، دکمه‌های مدل چهار و کارت‌های مدل یک */
 [data-page="collection"] .cl-wrap { width: min(1400px, calc(100% - 70px)); margin: 0 auto; padding: 70px 0 20px; }
 [data-page="collection"] .cl-eyebrow { display: block; text-align: start; font-size: 10px; font-weight: 800; letter-spacing: .24em; color: var(--accent); }
-[data-page="collection"] :is(.cl-head h2, .cl-cta h2) { margin-top: 10px; font: 500 clamp(30px, 4.4vw, 58px)/1.4 Georgia, Vazirmatn, serif; color: #ff6a4d; }
+[data-page="collection"] :is(.cl-head h2, .cl-cta h2) { margin-top: 10px; font: 500 clamp(30px, 4.4vw, 58px)/1.4 Georgia, Vazirmatn, serif; color: var(--ink); }
 [data-page="collection"] .cl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 34px; }
 [data-page="collection"] .cl-note { max-width: 420px; font-size: 13px; line-height: 2; color: var(--ink-soft); }
 [data-page="collection"] .cl-center { max-width: none; margin-top: 12px; text-align: center; }
@@ -16,7 +16,7 @@
 [data-page="collection"] .cl-shade { position: absolute; inset: 0; background: linear-gradient(to left, var(--bg) 26%, color-mix(in srgb, var(--bg) 78%, transparent) 44%, transparent 66%), linear-gradient(to top, var(--bg) 8%, transparent 34%); }
 [data-page="collection"] .cl-copy { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; height: 100%; max-width: 620px; padding: 0 clamp(20px, 6vw, 100px) 110px; color: var(--ink); text-align: start; }
 [data-page="collection"] .cl-tag { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
-[data-page="collection"] .cl-title { font: 500 clamp(52px, 7.5vw, 116px)/1.15 Georgia, Vazirmatn, serif; color: #ff6a4d; }
+[data-page="collection"] .cl-title { font: 500 clamp(52px, 7.5vw, 116px)/1.15 Georgia, Vazirmatn, serif; color: var(--accent); }
 [data-page="collection"] .cl-title small { display: block; margin-top: 8px; font: 300 clamp(17px, 1.8vw, 26px)/1.7 Vazirmatn, sans-serif; color: var(--ink); }
 [data-page="collection"] .cl-text { font-size: 14px; line-height: 2.2; color: var(--ink-soft); }
 [data-page="collection"] .cl-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -32,11 +32,11 @@
 [data-page="collection"] .col-prev { left: 76px; }
 [data-page="collection"] .col-next { left: 20px; }
 
-/* کارت‌ها: قاب طاقی مثل دروازه‌ی کارگاه */
+/* کارت‌ها */
 [data-page="collection"] .cl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-[data-page="collection"] .cl-card { display: block; padding: 12px; border-radius: 999px 999px 22px 22px / 190px 190px 22px 22px; }
+[data-page="collection"] .cl-card { display: block; padding: 12px; border-radius: 18px; }
 [data-page="collection"] .cl-card:hover { transform: translateY(-8px); }
-[data-page="collection"] .cl-shot { aspect-ratio: 1; overflow: hidden; border-radius: 999px 999px 12px 12px / 180px 180px 12px 12px; background: #fff; }
+[data-page="collection"] .cl-shot { aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #fff; }
 [data-page="collection"] .cl-shot img { width: 100%; height: 100%; padding: 30px 14px 8px; object-fit: contain; transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
 [data-page="collection"] .cl-card:hover img { transform: scale(1.07); }
 [data-page="collection"] .cl-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 10px 8px; }
@@ -66,3 +66,9 @@
   [data-page="collection"] .cl-cta { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) { [data-page="collection"] .cl-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* جفت‌دکمه: یکی پر است؛ وقتی دومی هاور شود، رنگ به او می‌رسد */
+[data-page="collection"] .cl-main { border: 1px solid transparent; transition: background .3s, color .3s, border-color .3s, transform .35s; }
+[data-page="collection"] .cl-actions:has(> :not(.cl-main):hover) .cl-main,
+[data-page="collection"] .cl-actions:has(.room-tab:not([data-active]):hover) .room-tab[data-active] { background: transparent; color: var(--ink); border-color: var(--line); }
+[data-page="collection"] .cl-actions > :is(.cl-ghost, .room-tab:not([data-active])):hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }

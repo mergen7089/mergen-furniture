@@ -188,4 +188,13 @@ class SecurityTest extends TestCase
     {
         $this->postJson('/api/subscribe', ['phone' => ['a'], 'email' => 'a@example.com'])->assertStatus(422);
     }
+
+    public function test_support_message_is_stored_escaped_and_seen_only_by_admin(): void
+    {
+        $this->postJson('/api/message', ['phone' => self::PHONE])->assertStatus(422);
+        $this->postJson('/api/message', ['phone' => self::PHONE, 'message' => '<script>x</script>'])->assertOk();
+        $this->get('/admin')->assertForbidden();
+        $this->actingAs($this->user('09120000009', admin: true));
+        $this->get('/admin')->assertOk()->assertDontSee('<script>x</script>', false)->assertSee('&lt;script&gt;', false);
+    }
 }
