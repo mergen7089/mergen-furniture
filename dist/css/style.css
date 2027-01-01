@@ -15422,7 +15422,7 @@ html.dark .theme-seg button[data-theme-set="light"], html:not(.dark) .theme-seg 
 .owl-carousel .owl-stage {
   transition-timing-function: cubic-bezier(.22, .75, .2, 1) !important;
 }
-#customCarousel .owl-stage {
+#customCarousel .owl-stage, #furnitureCarousel .owl-stage {
   transition-timing-function: cubic-bezier(.45, .05, .25, 1) !important;
   will-change: transform;
 }
@@ -15483,6 +15483,9 @@ html.lenis {
 }
 html:not(.dark) #collection #heroContent a.projects-cta {
   color: #fff;
+}
+#furnitureCarousel .furniture-card {
+  transition: transform 1.8s cubic-bezier(.45, .05, .25, 1), opacity 1.8s ease;
 }
 @property --a {
   syntax: '<angle>';

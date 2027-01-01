@@ -604,7 +604,7 @@ html:not(.dark) .theme-seg button[data-theme-set="dark"] {
 /* حرکت نرم اسلایدرها: شروع سریع و توقف آرام به‌جای حرکت خطی پیش‌فرض */
 .owl-carousel .owl-stage { transition-timing-function: cubic-bezier(.22, .75, .2, 1) !important; }
 /* اسلایدر میزها: شروع و توقف هر دو آرام */
-#customCarousel .owl-stage { transition-timing-function: cubic-bezier(.45, .05, .25, 1) !important; will-change: transform; }
+#customCarousel .owl-stage, #furnitureCarousel .owl-stage { transition-timing-function: cubic-bezier(.45, .05, .25, 1) !important; will-change: transform; }
 /* کتابخانه‌ی اسکرول نرم */
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto !important; }
@@ -627,3 +627,6 @@ html.lenis { scroll-behavior: auto !important; }
 /* دکمه‌های روی عکس: متن همیشه سفید */
 #collection #heroContent a.collection-cta:hover { color: #fff; }
 html:not(.dark) #collection #heroContent a.projects-cta { color: #fff; }
+
+/* Famous slider: کارت هم‌زمان و با همان آهنگ حرکت ردیف بزرگ می‌شود (قبلاً در نیم ثانیه می‌پرید) */
+#furnitureCarousel .furniture-card { transition: transform 1.8s cubic-bezier(.45, .05, .25, 1), opacity 1.8s ease; }
